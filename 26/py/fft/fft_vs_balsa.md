@@ -1,4 +1,4 @@
-# Zhe, notes from yesterday
+# Zhi, notes from yesterday
 
 i rushed you through things yesterday so i coded some stuff. for you,
 the immediate thing is
