@@ -73,14 +73,29 @@ def mean(nums):  return F.Sums(nums).mean()
 # ---- arms: each returns (its guess for every test row, CPU seconds) ----
 def balsa(trees, tbl, train, tests, y):
   "Write the rows with one goal column, y; let fft_vs_balsa.lua do the rest."
+  name = tmpcsv(tbl, train, tests, y)
+  cmd = ["luajit", HERE + "/fft_vs_balsa.lua", BALSA, name,
+         str(len(train)), str(trees)]
+  out = subprocess.run(cmd, capture_output=True, text=True, check=True)
+  os.remove(name)
+  *guesses, _, secs = out.stdout.split()
+  return [float(s) for s in guesses], float(secs)
+
+def tmpcsv(tbl, train, tests, y):
+  "The rows, x columns then y (as `D-`), in a temp file; its name."
   with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
     f.write(",".join([tbl.names[at] for at in tbl.x] + ["D-"]) + "\n")
     for r in train + tests:
       f.write(",".join(str(r[at]) for at in tbl.x) + ",%r\n" % y(r))
-  cmd = ["luajit", HERE + "/fft_vs_balsa.lua", BALSA, f.name,
-         str(len(train)), str(trees)]
+  return f.name
+
+def fftlua(task, tbl, train, tests, y):
+  "fft.lua: fft.py ported to Lua (same guesses), 16 bins. For timing."
+  name = tmpcsv(tbl, train, tests, y)
+  cmd = ["luajit", HERE + "/fft.lua", name, str(len(train)), str(BINS),
+         "mixed" if task == "reg" else "lucky", str(DEPTH)]
   out = subprocess.run(cmd, capture_output=True, text=True, check=True)
-  os.remove(f.name)
+  os.remove(name)
   *guesses, _, secs = out.stdout.split()
   return [float(s) for s in guesses], float(secs)
 
@@ -120,6 +135,7 @@ def run(task, tbl, train, tests, y, gap):
     for a in ARMS:
       guesses, out[a + "s"] = arm(a, "reg", tbl, train, tests, y)
       out[a] = mean(abs(g - y(r)) for g, r in zip(guesses, tests)) / base
+    out["luas"] = fftlua("reg", tbl, train, tests, y)[1]
     return out
   few   = random.sample(train, min(LABELS, len(train)))
   lucky = random.sample(tests, min(CHECK, len(tests)))
@@ -127,6 +143,7 @@ def run(task, tbl, train, tests, y, gap):
     guesses, out[a + "s"] = arm(a, "opt", tbl, few, tests, y)
     top = sorted(range(len(tests)), key=lambda j: guesses[j])[:CHECK]
     out[a] = gap(min(y(tests[j]) for j in top))   # label top CHECK, keep best
+  out["luas"] = fftlua("opt", tbl, few, tests, y)[1]
   return out | dict(rand=gap(min(map(y, lucky))))
 
 def quality(s):
@@ -222,16 +239,22 @@ def draw(data):
 
   def timing(box, sets, title, named):     # runtimes, and the key
     ax = fig.add_axes(box)
-    for k, a in enumerate(ARMS):
-      ax.barh(k, secs(sets, a), height=.72, color=COLOR[a])
-      ax.plot(0, k, marker=MARK[a], color=COLOR[a], ms=6, mec="white",
-              mew=1, clip_on=False, zorder=3)
+    bars = ARMS[:3] + ["lua"] + ARMS[3:]     # fft.lua sits under fft.py
+    for k, a in enumerate(bars):
+      lua = a == "lua"
+      ax.barh(k, secs(sets, a), height=.72, color="white" if lua else
+              COLOR[a], ec=COLOR["fft"] if lua else "none", hatch="////"
+              if lua else None, lw=1)
+      if not lua:
+        ax.plot(0, k, marker=MARK[a], color=COLOR[a], ms=6, mec="white",
+                mew=1, clip_on=False, zorder=3)
       ax.text(secs(sets, a), k, " %.2f" % secs(sets, a), va="center",
               color=INK, fontsize=8.5)
     ax.invert_yaxis()
-    ax.set_xlim(0, 1.3 * max(secs(sets, a) for a in ARMS))
-    ax.set_xticks([]); ax.set_yticks(range(len(ARMS)))
-    ax.set_yticklabels([LABEL[a] for a in ARMS] if named else [],
+    ax.set_xlim(0, 1.3 * max(secs(sets, a) for a in bars))
+    ax.set_xticks([]); ax.set_yticks(range(len(bars)))
+    names = LABEL | dict(lua="... the same FFT, ported to LuaJIT")
+    ax.set_yticklabels([names[a] for a in bars] if named else [],
                        color=INK, fontsize=8.5)
     ax.tick_params(length=0, pad=8)
     ax.set_title(title, loc="left", color=INK, fontsize=9.5, pad=4)
@@ -266,10 +289,10 @@ def draw(data):
                                         for a in ARMS + ["rand"]]),
                  loc="left", color=INK, fontsize=9, pad=8)
   allopt = [s for g in OPT.values() for s in g]
-  timing([.66, .815, .13, .1], REG,
+  timing([.66, .805, .13, .12], REG,
          "total runtime (secs, 1 core), regression",
          True)
-  timing([.82, .815, .13, .1], allopt,
+  timing([.82, .805, .13, .12], allopt,
          "total runtime (secs, 1 core), optimization", False)
 
   keys = [plt.Line2D([], [], color=SOFT, lw=1.3, ls=(0, (4, 3)),
@@ -297,9 +320,9 @@ def draw(data):
   for group, sets in OPT.items():
     print("%-8s" % group, "  ".join("%s %.3f" % (a, grand(sets, a))
                                    for a in ARMS + ["rand"]))
-  print("secs reg", "  ".join("%s %.2f" % (a, secs(REG, a)) for a in ARMS))
-  print("secs opt", "  ".join("%s %.2f" % (a, secs(allopt, a))
-                             for a in ARMS))
+  for name, sets in (("reg", REG), ("opt", allopt)):
+    print("secs", name, "  ".join("%s %.2f" % (a, secs(sets, a))
+                                  for a in ARMS + ["lua"]))
   print(PDF)
 
 if __name__ == "__main__":
