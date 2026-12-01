@@ -1,0 +1,202 @@
+{
+ "paper": "online_and_interactive_bayesian_infe",
+ "kind": "debugging, probabilistic programs",
+ "n_claims": 53,
+ "n_expressible_clean": 38,
+ "fails": [
+  {
+   "claim": "To the best of our knowledge, we are the first to realize online analysis of the Bayesian inference process.",
+   "locus": "p11 l10-12, p11 l20-22, p11 l32-34",
+   "class": "NO-VERB",
+   "nearest_dsl": "debugging(online, inference, Holmes) ? @ §9 p11 l10-12 §8 p11 l20-22 p11 l32-34 -- novelty: ... -- SPECFAIL:NO-VERB",
+   "what_is_missing": "A novelty claim (first to do X, prior systems DEPP/ShinyStan lack it) has no verb in v1.1; propose is for instruments and provide/enable read as a guarantee, so it degrades to an unquantified ? under improve(debugging).",
+   "proposal": "Add a verb novel(...) or first(...) whose evidence is the related-work contrast (vs Name list of prior systems that lack the property)."
+  },
+  {
+   "claim": "Without the tool the average user has a 20% chance of solving a given issue in Task C (Bayesian model).",
+   "locus": "p8 l54-56",
+   "class": "OTHER",
+   "nearest_dsl": "solved(issues, probability, taskC, Baseline) = 20% @ §6.1 p8 l54-56  (child of solved(issues, probability, taskC, Holmes) = +49 pp vs Baseline)",
+   "what_is_missing": "COMPARATOR-VALUE: the comparator's own number belongs under the comparison it evidences, but nesting it makes the checker warn 'system changes from Holmes to Baseline'; every Table 3/5/6 row prints both arm means and the Baseline mean has no slot except the gloss.",
+   "proposal": "Let a comparison line carry the comparator's value (= 69% vs Baseline = 20%), or exempt a child whose subject is the parent's vs reference from the system-change rule."
+  },
+  {
+   "claim": "Without the tool the chance of having detected an issue within the first 5 minutes is only 5.6% (Kaplan-Meier).",
+   "locus": "p8 l53-55, fig7",
+   "class": "OTHER",
+   "nearest_dsl": "detected(issue, minutes=5, pooled, Baseline) = 5.6% @ §6.2 fig7 p8 l53-55  (child of detected(issue, minutes=5, pooled, Holmes) = 83.3% vs Baseline)",
+   "what_is_missing": "COMPARATOR-VALUE, as above: the baseline arm's Kaplan-Meier value is the other half of the 83.3% claim and can only sit under it with a system-change warning.",
+   "proposal": "Same: a value slot for the vs reference, or exempt the vs-reference subject from the system-change rule."
+  },
+  {
+   "claim": "Participants considered the selection of visualizations overwhelmingly positive; only a few were missing certain visualizations.",
+   "locus": "p9 l51-55, fig8",
+   "class": "NO-NUMBER",
+   "nearest_dsl": "satisfaction(visualizations, selection, Holmes) ? @ §7.1.1 fig8 p9 l51-55 -- ... -- SPECFAIL:NO-NUMBER",
+   "what_is_missing": "The finding is a Likert distribution evidenced by Fig. 8 but summarised only in words; ? says 'quantified by nobody', a quoted value would need a coded: line (raters, agreement) that does not fit a questionnaire, and there is no distribution value.",
+   "proposal": "Add a distribution value for ordinal scales (satisfaction(...) ~ likert{sd:0, d:0, n:1, a:5, sa:12}) or allow a quoted summary value licensed by an instrument: line instead of coded:."
+  },
+  {
+   "claim": "Participants considered the selection of visualizations overwhelmingly positive (counts only in Fig. 8).",
+   "locus": "fig8 p10 l17",
+   "class": "LOCUS",
+   "nearest_dsl": "satisfaction(visualizations, selection, Holmes) ? @ §7.1.1 fig8 p9 l51-55",
+   "what_is_missing": "The response counts for this item and for 'warnings helped me solve issues' exist only as bar lengths in Fig. 8/9, which pdftotext does not extract; no line of text prints them, so no l-token can point at the number.",
+   "proposal": "Allow a locus token figure-only (fig8!) that says the number is graphical and unextractable, distinct from a figure that a text line restates."
+  },
+  {
+   "claim": "Three visualizations were missed by one participant each: posterior summary table, formulas/shapes in the graph view, per-plot explanations.",
+   "locus": "p9 l55-63, p10 l4-8",
+   "class": "OTHER",
+   "nearest_dsl": "themes(visualizations, selection, missing, Holmes) = {posterior-summary-table, graph-formulas-and-shapes, per-plot-explanations} @ §7.1.1 p9 l55-63 p10 l4-8  (child of satisfaction(visualizations, selection, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: rule 1 lets a child refine its parent only if its measure equals the parent's or is in the parent's family; families are one level deep, so the evidence for a perception measure (themes, count of responses) cannot nest under satisfaction/trust without a 'does not refine parent measure' warning.",
+   "proposal": "Let family: declare sub-measures of a measure (family: satisfaction — count, themes) or let rule 1 accept any child whose measure is in the same family as the parent's measure."
+  },
+  {
+   "claim": "Online visualizations helped detect issues faster: 1 somewhat disagreed, 2 neutral, all others (15) agreed.",
+   "locus": "p10 l20-23, fig8",
+   "class": "OTHER",
+   "nearest_dsl": "count(visualizations, online, response=agree, Holmes) = 15 participants @ §7.1.2 p10 l20-23 -- derived: 18 − 1 − 2  (child of satisfaction(visualizations, online, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: the three response-count lines are the evidence for the satisfaction summary above them, and each warns 'measure count does not refine parent measure satisfaction'; the 15 is also derived by subtraction because only the disagreeing counts are printed.",
+   "proposal": "As above; and a value form for 'all but k' (= 18 − 3) so a derived count is marked as derived."
+  },
+  {
+   "claim": "Participants said online visualizations are nice to see developing, comfortable, and save waiting for long PyMC runs.",
+   "locus": "p10 l23-33",
+   "class": "NO-NUMBER",
+   "nearest_dsl": "enjoyment(visualizations, online, Holmes) ? @ §7.1.2 p10 l23-33 -- quotes: ... -- SPECFAIL:NO-NUMBER",
+   "what_is_missing": "The evidence is five verbatim participant statements recorded during the tasks; ? says unevidenced, a quoted value requires coded: (no coding was done), and with no artifact package the transcript class cannot be used.",
+   "proposal": "Allow a quoted value licensed by a quotes: n=5 detail (or an instrument:/transcript detail without a path) instead of coded:."
+  },
+  {
+   "claim": "A clear majority strongly agreed warnings helped detect issues; 'helped me solve issues' drew less strong agreement but is still positive.",
+   "locus": "p10 l41-47, fig9",
+   "class": "NO-NUMBER",
+   "nearest_dsl": "trust(warnings, general, Holmes) ? @ §7.2.1 fig9 p10 l41-47 -- ... -- SPECFAIL:NO-NUMBER",
+   "what_is_missing": "The 'solve issues' item is summarised as 'less strong agrees' with its counts only in Fig. 9; the 'detect issues' item's counts are printed and sit below as children, but the summary itself has no number and no distribution value.",
+   "proposal": "Distribution value for ordinal items, as above."
+  },
+  {
+   "claim": "Warnings helped detect issues: 15 strongly agreed, 2 agreed, 1 somewhat agreed.",
+   "locus": "p10 l42-45, fig9",
+   "class": "OTHER",
+   "nearest_dsl": "count(warnings, general, detect, response=strongly-agree, Holmes) = 15 participants @ §7.2.1 p10 l42-45  (child of trust(warnings, general, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: three count lines warn 'measure count does not refine parent measure trust'; the 15 is derived (18 − 2 − 1).",
+   "proposal": "As above."
+  },
+  {
+   "claim": "The majority agreed or strongly agreed that warnings helped them understand issues and made issues clearer.",
+   "locus": "p10 l48-51, fig9",
+   "class": "OTHER",
+   "nearest_dsl": "share(warnings, general, understand, response=agree-or-strongly-agree, Holmes) > 50% @ §7.2.1 fig9 p10 l48-51  (child of trust(warnings, general, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: 'majority' had to become > 50% and the line warns 'measure share does not refine parent measure trust'.",
+   "proposal": "As above; plus a quantifier value (most, few) with a declared threshold."
+  },
+  {
+   "claim": "Participants found the warnings quite informative, very helpful with nice explanations, and tried the funnel suggestion on the tool's word.",
+   "locus": "p10 l51-61",
+   "class": "NO-NUMBER",
+   "nearest_dsl": "enjoyment(warnings, Holmes) ? @ §7.2.1 p10 l51-61 -- quotes: ... -- SPECFAIL:NO-NUMBER",
+   "what_is_missing": "Four verbatim quotes from the post-study free-text field and from task C; same gap as the RQ2 quotes.",
+   "proposal": "quotes: n=4 detail licensing a quoted value."
+  },
+  {
+   "claim": "Warnings during inference were agreed to less strongly than warnings in general; their usefulness during inference is less clear than after inference.",
+   "locus": "p10 l15-19, p10 l27-29, fig9",
+   "class": "OTHER",
+   "nearest_dsl": "trust(warnings, during-inference, Holmes) ? vs Holmes[after-inference] @ §7.2.2 fig9 p10 l15-19 p10 l27-29 -- lower: ... -- SPECFAIL:OTHER",
+   "what_is_missing": "DIRECTION-ONLY: the claim compares two items of the same questionnaire about the same tool and states only the direction (less); ? drops the direction, and a relation needs a value the paper never gives.",
+   "proposal": "Allow a relation with an unstated magnitude (trust(...) < ? vs Holmes[after-inference]) meaning direction known, magnitude unstated."
+  },
+  {
+   "claim": "Warnings helped detect issues early: 1 disagreed, 1 somewhat disagreed, 3 neutral, 4 somewhat agreed, 9 agreed or strongly agreed.",
+   "locus": "p10 l15-21, fig9",
+   "class": "OTHER",
+   "nearest_dsl": "count(warnings, during-inference, early, response=neutral, Holmes) = 3 participants @ §7.2.2 p10 l20-21  (child of trust(warnings, during-inference, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: five count lines warn 'measure count does not refine parent measure trust'; the 9 is derived (18 − 1 − 1 − 3 − 4) and its agree/strongly-agree split is figure-only.",
+   "proposal": "As above."
+  },
+  {
+   "claim": "Most disagreed they felt misguided (1 somewhat agreed); asked when, 4 said during inference, 1 after, 14 never.",
+   "locus": "p10 l33-41, fig9",
+   "class": "OTHER",
+   "nearest_dsl": "count(warnings, misguided, phase=during-inference, Holmes) = 4 participants @ §7.2.3 p10 l36-41  (child of trust(warnings, misguided, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: four count lines warn 'measure count does not refine parent measure trust'; the multiple-choice counts (4/1/14) are the paper's evidence that 'the warnings system might need adjustments'.",
+   "proposal": "As above."
+  },
+  {
+   "claim": "Two participants named concrete warning shortcomings: a reformulation suggestion without its consequence, and the same warning repeated 8 times for a dim=8 variable.",
+   "locus": "p10 l42-51",
+   "class": "OTHER",
+   "nearest_dsl": "themes(warnings, misguided, feedback, Holmes) = {suggestion-without-consequence, duplicate-warning-per-dimension} @ §7.2.3 p10 l42-51  (child of trust(warnings, misguided, Holmes) ?)",
+   "what_is_missing": "FAMILY-DEPTH: the themes line warns 'measure themes does not refine parent measure trust'.",
+   "proposal": "As above."
+  }
+ ],
+ "checker_warnings": [
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:50: system changes from Holmes to Baseline",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:70: system changes from Holmes to Baseline",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:121: measure \"themes\" does not refine parent measure \"satisfaction\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:123: measure \"count\" does not refine parent measure \"satisfaction\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:124: measure \"count\" does not refine parent measure \"satisfaction\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:125: measure \"count\" does not refine parent measure \"satisfaction\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:128: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:129: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:130: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:131: measure \"share\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:134: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:135: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:136: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:137: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:138: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:140: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:141: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:142: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:143: measure \"count\" does not refine parent measure \"trust\"",
+  "icse26_testing/online_and_interactive_bayesian_infe.dsl:144: measure \"themes\" does not refine parent measure \"trust\""
+ ],
+ "v11_used": {
+  "stat": 27,
+  "set_subject": 0,
+  "variadic_vs": 0,
+  "family": 4,
+  "pop": 1,
+  "n": 27,
+  "ns": 2,
+  "coded": 0,
+  "new_verb": 3,
+  "new_relation": 0
+ },
+ "because": 6,
+ "unless": 1,
+ "assume": 1,
+ "new_measures_used": [
+  "debugging (family)",
+  "solved",
+  "hazard",
+  "detected",
+  "cancellations",
+  "runs",
+  "design (family)",
+  "requirements",
+  "insights",
+  "warnings",
+  "support",
+  "tools",
+  "population (family)",
+  "count (added to perception)",
+  "themes (added to perception)",
+  "unit pp",
+  "unit participants",
+  "unit warnings",
+  "stat effect=hazard-ratio",
+  "stat fit=concordance",
+  "stat model=bayesian-logistic-regression",
+  "stat model=kaplan-meier"
+ ],
+ "new_verbs_wanted": [
+  "novel/first (a novelty claim against named prior systems)",
+  "direction-only comparison: relation with unstated magnitude (< ? vs X)"
+ ],
+ "notes": "v1.1 carries the quantitative half of the paper cleanly: all 22 Table 3-6 rows and the 4 Cox rows are one statement plus stat: lines (test, p, Cliff's delta or hazard ratio, CI, concordance, n), the two null results are = ns with a stat: line, and pop:/family: remove every 'not in the family table' notice; what remains is structural: the comparator arm's own value cannot nest under the comparison (system-change warning, 2 lines), Likert-count evidence cannot nest under the perception it supports because families are one level deep (18 rule-1 warnings over 7 grouped claims), and quotes, figure-only Likert bars, a novelty claim and a direction-only comparison still have no slot; per-arm n (12 vs 6) is inferred from Table 5 means, the paper never prints it; 6 because:, 1 unless:, 1 assume: added where §6 and §5.5 give the mechanism and the threat."
+}

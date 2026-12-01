@@ -1,0 +1,92 @@
+[
+ {
+  "title": "Are \u201cSolved Issues\u201d in SWE-bench Really Solved Correctly? An Empirical Study",
+  "slug": "are_solved_issues_in_swe_bench_reall",
+  "arxiv": "2503.15223",
+  "kind": "empirical audit of a benchmark (SWE-bench)",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/are_solved_issues_in_swe_bench_reall.pdf"
+ },
+ {
+  "title": "Abstain and Validate: A Dual-LLM Policy for Reducing Noise in Agentic Program Repair",
+  "slug": "abstain_and_validate_a_dual_llm_poli",
+  "arxiv": "2510.03217",
+  "kind": "industrial LLM policy, agentic program repair",
+  "pdf": true,
+  "pages": "17",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/abstain_and_validate_a_dual_llm_poli.pdf"
+ },
+ {
+  "title": "LLM-Based Automated Diagnosis Of Integration Test Failures At Google",
+  "slug": "llm_based_automated_diagnosis_of_int",
+  "arxiv": "2604.12108",
+  "kind": "industrial deployment, test-failure diagnosis at Google",
+  "pdf": true,
+  "pages": "12",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/llm_based_automated_diagnosis_of_int.pdf"
+ },
+ {
+  "title": "CASCADE: LLM-powered JavaScript Deobfuscator at Google",
+  "slug": "cascade_llm_powered_javascript_deobf",
+  "arxiv": "2507.17691",
+  "kind": "industrial LLM tool, JS deobfuscation at Google",
+  "pdf": true,
+  "pages": "11",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/cascade_llm_powered_javascript_deobf.pdf"
+ },
+ {
+  "title": "On the Effectiveness of LLM-as-a-judge for Code Generation and Summarization",
+  "slug": "on_the_effectiveness_of_llm_as_a_jud",
+  "arxiv": "2507.16587",
+  "kind": "empirical evaluation methodology",
+  "pdf": true,
+  "pages": "17",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/on_the_effectiveness_of_llm_as_a_jud.pdf"
+ },
+ {
+  "title": "CREME: Robustness Enhancement of Code LLMs via Layer-Aware Model Editing",
+  "slug": "creme_robustness_enhancement_of_code",
+  "arxiv": "2507.16407",
+  "kind": "model editing, code-LLM robustness",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/creme_robustness_enhancement_of_code.pdf"
+ },
+ {
+  "title": "On LLMs\u2019 Internal Representation of Code Correctness",
+  "slug": "on_llms_internal_representation_of_c",
+  "arxiv": "2512.07404",
+  "kind": "interpretability, probing",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/on_llms_internal_representation_of_c.pdf"
+ },
+ {
+  "title": "Order Matters! An Empirical Study on Large Language Models' Input Order Bias in Software Fault Localization",
+  "slug": "order_matters_an_empirical_study_on",
+  "arxiv": "2412.18750",
+  "kind": "empirical bias study, input order",
+  "pdf": true,
+  "pages": "12",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/order_matters_an_empirical_study_on.pdf"
+ },
+ {
+  "title": "EvoC2Rust: A Skeleton-guided Framework for Project-Level C-to-Rust Translation",
+  "slug": "evoc2rust_a_skeleton_guided_framewor",
+  "arxiv": "2508.04295",
+  "kind": "tool, project-level code translation",
+  "pdf": true,
+  "pages": "12",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/evoc2rust_a_skeleton_guided_framewor.pdf"
+ },
+ {
+  "title": "Mapping the Trust Terrain: LLMs in Software Engineering \u2014 Insights and Perspectives",
+  "slug": "mapping_the_trust_terrain_llms_in_so",
+  "arxiv": "2503.13793",
+  "kind": "survey and qualitative, trust in LLMs",
+  "pdf": true,
+  "pages": "38",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_ai4se/mapping_the_trust_terrain_llms_in_so.pdf"
+ }
+]

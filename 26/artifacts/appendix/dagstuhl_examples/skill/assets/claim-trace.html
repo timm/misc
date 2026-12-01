@@ -1,0 +1,1035 @@
+<title>Claim Trace</title>
+<meta name="description" content="Links each artifact appendix's major claims to its experiments and to the figures, tables and sections of the paper, and marks where the links break.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400;1,500&display=swap">
+<style>
+:root {
+  --ground: #F2F4F7;
+  --surface: #FFFFFF;
+  --sunken: #E7EBF0;
+  --ink: #172131;
+  --ink-2: #435064;
+  --muted: #677386;
+  --rule: #D5DBE3;
+  --rule-strong: #A9B4C3;
+  --accent: #2B59A3;
+  --accent-soft: #DDE6F4;
+  --accent-ink: #1D447F;
+  --edge: #A3AFBF;
+  --crit: #B3372A;
+  --crit-soft: #F5E0DC;
+  --warn: #8F6210;
+  --warn-soft: #F2E7CE;
+  --note: #586478;
+  --note-soft: #E5E9EF;
+  --good: #2A7552;
+  --good-soft: #DAEEE2;
+  --acm-functional: #D4254B;
+  --acm-available: #1F8745;
+  --acm-reproduced: #213F8C;
+  --shadow: 0 1px 2px rgba(23, 33, 49, 0.06), 0 8px 24px rgba(23, 33, 49, 0.06);
+
+  --serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Public Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.84rem;
+  --fs-base: 0.94rem;
+  --fs-md: 1.06rem;
+  --fs-lg: 1.32rem;
+  --fs-xl: 1.8rem;
+  --fs-xxl: 2.6rem;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0E131A;
+    --surface: #151C25;
+    --sunken: #1B2430;
+    --ink: #E3E8EF;
+    --ink-2: #B6C0CD;
+    --muted: #8894A6;
+    --rule: #27313E;
+    --rule-strong: #3C4859;
+    --accent: #88AAE6;
+    --accent-soft: #1C2A42;
+    --accent-ink: #AEC6F1;
+    --edge: #465367;
+    --crit: #EE8676;
+    --crit-soft: #3A201C;
+    --warn: #E2B35E;
+    --warn-soft: #342A16;
+    --note: #9AA5B6;
+    --note-soft: #222B36;
+    --good: #6FC49C;
+    --good-soft: #15302A;
+    --acm-functional: #F0708B;
+    --acm-available: #5EC180;
+    --acm-reproduced: #7F9DE2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0E131A;
+  --surface: #151C25;
+  --sunken: #1B2430;
+  --ink: #E3E8EF;
+  --ink-2: #B6C0CD;
+  --muted: #8894A6;
+  --rule: #27313E;
+  --rule-strong: #3C4859;
+  --accent: #88AAE6;
+  --accent-soft: #1C2A42;
+  --accent-ink: #AEC6F1;
+  --edge: #465367;
+  --crit: #EE8676;
+  --crit-soft: #3A201C;
+  --warn: #E2B35E;
+  --warn-soft: #342A16;
+  --note: #9AA5B6;
+  --note-soft: #222B36;
+  --good: #6FC49C;
+  --good-soft: #15302A;
+  --acm-functional: #F0708B;
+  --acm-available: #5EC180;
+  --acm-reproduced: #7F9DE2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  padding-inline: clamp(16px, 3.5vw, 48px);
+  padding-block: 28px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1480px; margin-inline: auto; display: grid; gap: 40px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow {
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Masthead ---------------------------------------------------------------- */
+.masthead { display: grid; gap: 10px; max-width: 72ch; }
+.masthead h1 {
+  font-family: var(--serif); font-weight: 600; font-size: var(--fs-xxl); line-height: 1.05; letter-spacing: -0.01em;
+}
+.masthead h1 .notation { font-family: var(--mono); font-weight: 400; font-size: 0.42em; color: var(--muted); letter-spacing: 0; vertical-align: 0.5em; margin-left: 0.5em; }
+.masthead .lede { color: var(--ink-2); font-size: var(--fs-md); max-width: 66ch; }
+
+/* Paper tabs -------------------------------------------------------------- */
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.paper-tab {
+  display: grid; gap: 6px; text-align: left; cursor: pointer;
+  background: transparent; border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.paper-tab:hover { border-color: var(--rule-strong); background: var(--surface); }
+.paper-tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.paper-tab .tab-title { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); line-height: 1.1; }
+.paper-tab .tab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--fs-xs); color: var(--muted); }
+.badges { display: inline-flex; gap: 4px; align-items: center; }
+.badge-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.badge-dot.available { background: var(--acm-available); }
+.badge-dot.functional { background: var(--acm-functional); }
+.badge-dot.reproduced { background: var(--acm-reproduced); }
+.tab-counts { display: inline-flex; gap: 6px; }
+
+/* Severity chips ---------------------------------------------------------- */
+.sev {
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 3px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; line-height: 1; padding: 3px 5px; white-space: nowrap;
+}
+.sev-critical { background: var(--crit); color: var(--surface); }
+.sev-warning { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 35%, transparent); }
+.sev-note { background: transparent; color: var(--note); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.sev-strength { background: var(--good-soft); color: var(--good); }
+
+/* Paper head -------------------------------------------------------------- */
+.paper-head { display: grid; gap: 22px; }
+.paper-title-row { display: grid; gap: 8px; }
+.paper-head h2 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-xl); line-height: 1.15; max-width: 40ch; }
+.authors { color: var(--ink-2); }
+.paper-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-sm); color: var(--muted); }
+.paper-links span b { font-weight: 600; color: var(--ink-2); margin-right: 6px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; padding-block: 14px; border-block: 1px solid var(--rule); }
+.stats div { display: grid; gap: 2px; }
+.stats dt { font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.stats dd { margin: 0; font-family: var(--mono); font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
+.stats dd small { font-size: var(--fs-xs); color: var(--muted); margin-left: 4px; }
+.stats dd .tab-counts { vertical-align: 2px; }
+
+/* Page strip */
+.pages { display: grid; gap: 6px; }
+.pages-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--muted); }
+.page-strip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.page-cell {
+  position: relative; min-height: 58px; border-radius: 2px; background: var(--surface);
+  border: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding: 4px 0 3px; gap: 3px;
+}
+.page-cell.refs { background: var(--sunken); }
+.page-cell.appendix { border-color: var(--accent); background: var(--accent-soft); }
+.page-cell .pno { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); line-height: 1; }
+.page-marks { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.mark {
+  width: 10px; height: 10px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid var(--accent); background: var(--accent);
+}
+.mark.unreached { background: var(--surface); border-color: var(--crit); }
+.mark.elided { background: var(--rule-strong); border-color: var(--rule-strong); }
+.mark[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pages-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-xs); color: var(--muted); align-items: center; }
+.pages-key span { display: inline-flex; gap: 6px; align-items: center; }
+.key-swatch { width: 14px; height: 10px; border-radius: 2px; border: 1px solid var(--rule); background: var(--surface); display: inline-block; }
+.key-swatch.refs { background: var(--sunken); }
+.key-swatch.appendix { background: var(--accent-soft); border-color: var(--accent); }
+.pages-key .mark { cursor: default; width: 9px; height: 9px; }
+
+/* Trace ------------------------------------------------------------------- */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; margin-bottom: 14px; }
+.section-head h2 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); }
+.section-head p { color: var(--muted); font-size: var(--fs-sm); max-width: 70ch; }
+.trace-layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1180px) { .trace-layout { grid-template-columns: minmax(0, 1fr) 400px; } }
+.trace-scroll { overflow-x: auto; padding-bottom: 6px; }
+.trace {
+  position: relative; min-width: 780px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; align-items: start;
+}
+.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
+.edge.flag-critical { stroke: var(--crit); stroke-dasharray: 5 4; }
+.edge.flag-warning { stroke: var(--warn); stroke-dasharray: 5 4; }
+.trace.has-selection .edge { opacity: 0.18; }
+.trace.has-selection .edge.active { opacity: 1; stroke-width: 2.2; }
+.trace.has-selection .edge.active:not(.flag-critical):not(.flag-warning) { stroke: var(--accent); }
+.col { position: relative; display: grid; gap: 10px; align-content: start; }
+.col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 2px; }
+.col-head h3 { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.02em; }
+.col-head span { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+
+.node {
+  position: relative; display: grid; gap: 6px; width: 100%; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 12px;
+}
+.node:hover { border-color: var(--rule-strong); }
+.node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.trace.has-selection .node:not(.linked) { opacity: 0.42; }
+.node-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.nid { font-family: var(--mono); font-weight: 500; font-size: var(--fs-sm); color: var(--accent-ink); flex: none; }
+.nlabel { font-weight: 600; font-size: var(--fs-sm); line-height: 1.3; min-width: 0; }
+.npage { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; flex: none; }
+.flags { margin-left: auto; display: inline-flex; gap: 3px; flex: none; }
+.nquote {
+  font-family: var(--serif); font-style: italic; font-size: 0.93rem; line-height: 1.4; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ncaption {
+  font-family: var(--serif); font-size: 0.9rem; line-height: 1.38; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.node-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-xs); color: var(--muted); }
+.tag {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 2px 5px; border-radius: 3px; background: var(--note-soft); color: var(--note); white-space: nowrap;
+}
+.tag.unreached { background: var(--crit-soft); color: var(--crit); }
+.tag.missing { background: var(--warn-soft); color: var(--warn); }
+.node.evidence.unreached { border-style: dashed; border-color: color-mix(in srgb, var(--crit) 55%, var(--rule)); }
+.node.evidence.elided { background: var(--sunken); }
+
+.timebar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.timebar .track { position: relative; height: 5px; background: var(--sunken); border-radius: 3px; overflow: hidden; }
+.timebar .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
+.timebar .fill.human { background: var(--warn); opacity: 0.8; }
+.timebar .ttext { font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: var(--fs-xs); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { flex: none; }
+.legend .lg-node { display: inline-block; width: 16px; height: 11px; border-radius: 3px; border: 1px solid var(--rule-strong); background: var(--surface); }
+.legend .lg-node.unreached { border: 1px dashed var(--crit); }
+.legend .lg-node.elided { background: var(--sunken); }
+
+/* Detail panel */
+.detail {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 20px 20px; display: grid; gap: 16px; align-content: start;
+}
+@media (min-width: 1180px) {
+  .detail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); max-height: calc(100vh - 32px); overflow-y: auto; }
+}
+.detail-kicker { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: var(--fs-xs); color: var(--muted); }
+.detail h3 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); line-height: 1.2; }
+.source-quote {
+  margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.55; color: var(--ink);
+  padding-left: 14px; border-left: 2px solid var(--rule-strong);
+}
+.source-quote.claim { font-style: italic; border-left-color: var(--accent); }
+.field { display: grid; gap: 6px; }
+.field-label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: baseline; gap: 6px; cursor: pointer; text-align: left;
+  border: 1px solid var(--rule); background: var(--ground); border-radius: 4px; padding: 3px 8px; font-size: var(--fs-sm);
+}
+.chip:hover { border-color: var(--accent); }
+.chip .nid { font-size: var(--fs-xs); }
+.chip.static { cursor: default; }
+.chip.static:hover { border-color: var(--rule); }
+pre.cmd {
+  margin: 0; overflow-x: auto; background: var(--sunken); border-radius: 4px; padding: 10px 12px;
+  font-family: var(--mono); font-size: 0.8rem; line-height: 1.6; color: var(--ink);
+}
+pre.cmd .prompt { color: var(--muted); user-select: none; }
+.callout { border-radius: 4px; padding: 10px 12px; font-size: var(--fs-sm); display: grid; gap: 6px; }
+.callout.warn { background: var(--warn-soft); color: var(--ink); }
+.callout.crit { background: var(--crit-soft); color: var(--ink); }
+.callout.muted { background: var(--sunken); color: var(--ink-2); }
+.callout b { font-weight: 600; }
+.mini-findings { display: grid; gap: 10px; }
+.mini-finding { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.mini-finding p { font-size: var(--fs-sm); }
+.mini-finding .mf-head { display: flex; gap: 8px; align-items: center; }
+
+/* Findings ---------------------------------------------------------------- */
+.checks-layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .checks-layout { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.filter {
+  cursor: pointer; border: 1px solid var(--rule); background: transparent; border-radius: 999px; padding: 4px 11px; font-size: var(--fs-sm);
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.filter .count { font-family: var(--mono); font-size: var(--fs-xs); opacity: 0.75; }
+.finding-list { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.finding { display: grid; gap: 8px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.finding-head .fid { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.finding-head .fcat { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.finding-head .chips { margin-left: auto; }
+.finding-summary { font-weight: 600; max-width: 75ch; line-height: 1.42; }
+.finding-detail { color: var(--ink-2); max-width: 75ch; font-size: var(--fs-sm); }
+.citations { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.citations li { display: grid; grid-template-columns: 4.2em 1fr; gap: 8px; align-items: baseline; }
+.citations .cpage { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); text-align: right; }
+.citations q { font-family: var(--serif); font-style: italic; color: var(--ink-2); font-size: 0.95rem; max-width: 70ch; }
+.derived { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.derived-item { display: grid; gap: 6px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.derived-item .dmsg { font-size: var(--fs-sm); font-weight: 600; }
+.derived-item .dcode { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.empty { color: var(--muted); font-size: var(--fs-sm); padding-block: 12px; }
+
+/* Appendix ---------------------------------------------------------------- */
+.checklist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.checklist span {
+  display: inline-flex; gap: 6px; align-items: baseline; font-size: var(--fs-sm); padding: 4px 9px; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--rule);
+}
+.checklist span .mono { font-size: var(--fs-xs); color: var(--accent-ink); }
+.checklist span.absent { background: var(--warn-soft); border-color: transparent; color: var(--warn); text-decoration: line-through; text-decoration-thickness: 1px; }
+.checklist span.absent .mono { color: var(--warn); }
+.appendix-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.apx-block { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.apx-block summary {
+  cursor: pointer; list-style: none; padding: 12px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  font-weight: 600; font-size: var(--fs-sm);
+}
+.apx-block summary::-webkit-details-marker { display: none; }
+.apx-block summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+.apx-block[open] summary::after { content: "\2212"; }
+.apx-block summary .mono { font-weight: 400; font-size: var(--fs-xs); color: var(--muted); margin-left: auto; }
+.apx-body { padding: 0 16px 16px; display: grid; gap: 10px; }
+.apx-body p { font-family: var(--serif); font-size: 0.98rem; line-height: 1.58; color: var(--ink); max-width: 68ch; }
+
+footer.prov { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 6px; font-size: var(--fs-xs); color: var(--muted); max-width: 90ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .node, .edge, .chip, .paper-tab { transition: opacity 160ms ease, border-color 160ms ease, stroke 160ms ease; }
+}
+@media (max-width: 560px) {
+  .masthead h1 { font-size: 2rem; }
+  .masthead h1 .notation { display: block; margin: 6px 0 0; vertical-align: 0; }
+  .page-cell { min-height: 46px; }
+  .page-cell .pno { font-size: 0.5rem; }
+  .finding-head .chips { margin-left: 0; }
+}
+</style>
+
+<div class="wrap" id="app">
+  <header class="masthead">
+    <p class="eyebrow">Triple-A &middot; Agentic Artifact Appendices</p>
+    <h1>Claim Trace <span class="notation">P, A &rArr; L</span></h1>
+    <p class="lede">An artifact appendix states the paper&rsquo;s major claims, names the experiments that test them, and points to the figures, tables and sections where the results appear. This page draws those links for each paper and marks where they break.</p>
+  </header>
+
+  <nav class="papers" id="papers" role="tablist" aria-label="Papers"></nav>
+
+  <section class="paper-head" id="paper-head" aria-live="polite"></section>
+
+  <section id="trace-section" aria-labelledby="trace-title">
+    <div class="section-head">
+      <h2 id="trace-title">Claims, experiments, evidence</h2>
+      <p>Select any item to follow its links. Every link comes from a statement in the appendix; none are inferred.</p>
+    </div>
+    <div class="trace-layout">
+      <div>
+        <div class="trace-scroll">
+          <div class="trace" id="trace">
+            <svg class="edges" id="edges" aria-hidden="true"></svg>
+            <div class="col" id="col-claims">
+              <div class="col-head"><h3>Major claims</h3><span>A.4.1</span></div>
+            </div>
+            <div class="col" id="col-experiments">
+              <div class="col-head"><h3>Experiments</h3><span>A.4.2 &middot; log time</span></div>
+            </div>
+            <div class="col" id="col-evidence">
+              <div class="col-head"><h3>Paper evidence</h3><span>by page</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend" aria-label="Legend">
+          <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--edge)" stroke-width="1.6"/></svg>Link stated in the appendix</span>
+          <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--crit)" stroke-width="1.8" stroke-dasharray="5 4"/></svg>Both ends named in one critical finding</span>
+          <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/></svg>&hellip; in one warning</span>
+          <span><i class="lg-node unreached"></i>Result no experiment reproduces</span>
+          <span><i class="lg-node elided"></i>Result the authors elided</span>
+        </div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite" aria-label="Selected item"></aside>
+    </div>
+  </section>
+
+  <section id="checks-section" aria-labelledby="checks-title">
+    <div class="section-head">
+      <h2 id="checks-title">Findings</h2>
+      <p>Reviewer findings cite the printed page and quote the source. Link checks are computed from the links alone.</p>
+    </div>
+    <div class="checks-layout">
+      <div>
+        <div class="filters" id="filters" role="group" aria-label="Filter findings by severity"></div>
+        <div class="finding-list" id="findings"></div>
+      </div>
+      <div>
+        <h3 class="field-label" style="margin-bottom:10px">Link checks</h3>
+        <div class="derived" id="derived"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appendix-section" aria-labelledby="appendix-title">
+    <div class="section-head">
+      <h2 id="appendix-title">The appendix as written</h2>
+      <p id="appendix-sub"></p>
+    </div>
+    <div class="checklist" id="checklist" aria-label="Template sections"></div>
+    <div class="appendix-grid" id="appendix-grid"></div>
+  </section>
+
+  <footer class="prov" id="prov"></footer>
+</div>
+
+<script type="application/json" id="claim-map-data">__CLAIM_MAP_DATA__</script>
+<script>
+(function () {
+  "use strict";
+
+  var SEVERITIES = ["critical", "warning", "note", "strength"];
+  var SEV_LABEL = { critical: "Critical", warning: "Warning", note: "Note", strength: "Strength" };
+  var BADGE_LABEL = { available: "Artifacts Available", functional: "Artifacts Evaluated \u2013 Functional", reproduced: "Results Reproduced" };
+  var KIND_LABEL = { figure: "Figure", table: "Table", section: "Section" };
+  var LOG_MAX = Math.log10(36000);
+
+  var payload;
+  try {
+    payload = JSON.parse(document.getElementById("claim-map-data").textContent);
+  } catch (err) {
+    document.getElementById("paper-head").textContent =
+      "No claim-map data is embedded. Render this template with claim_map.py render.";
+    return;
+  }
+  var maps = payload.maps || [];
+  if (!maps.length) return;
+
+  var state = { index: 0, selected: null, filter: "all" };
+  var model = null;
+
+  // ---------------------------------------------------------------- helpers
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        var value = attrs[key];
+        if (value === null || value === undefined || value === false) return;
+        if (key === "class") el.className = value;
+        else if (key === "text") el.textContent = value;
+        else if (key.slice(0, 2) === "on") el.addEventListener(key.slice(2), value);
+        else el.setAttribute(key, value === true ? "" : value);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, child) {
+    if (child === null || child === undefined || child === false) return;
+    if (Array.isArray(child)) { child.forEach(function (c) { append(el, c); }); return; }
+    el.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function firstSentence(text) {
+    var m = text.match(/^.*?[.!?](?=\s+[A-Z(])/);
+    return m ? m[0] : text;
+  }
+  function fmtDuration(s) {
+    if (!s) return "\u2013";
+    s = Math.round(s);
+    if (s < 60) return s + " s";
+    if (s < 3600) { var m = Math.floor(s / 60), r = s % 60; return r ? m + " min " + r + " s" : m + " min"; }
+    var hr = Math.floor(s / 3600), mn = Math.round((s % 3600) / 60);
+    return mn ? hr + " h " + mn + " min" : hr + " h";
+  }
+  function logPct(s) {
+    if (!s) return 0;
+    return Math.max(3, Math.min(100, (Math.log10(Math.max(s, 1)) / LOG_MAX) * 100));
+  }
+  function pageRange(p) { return p.first === p.last ? "p. " + p.first : "pp. " + p.first + "\u2013" + p.last; }
+  function sevChip(sev, text) { return h("span", { class: "sev sev-" + sev, text: text || SEV_LABEL[sev] }); }
+  function worst(findings) {
+    for (var i = 0; i < SEVERITIES.length; i++) {
+      for (var j = 0; j < findings.length; j++) if (findings[j].severity === SEVERITIES[i]) return SEVERITIES[i];
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ model
+  function buildModel(map) {
+    var m = { map: map, byId: {}, type: {}, claimsOfExp: {}, expsOfEv: {}, claimsCiting: {}, findingsOf: {}, edges: [], reached: {} };
+    map.claims.forEach(function (c) { m.byId[c.id] = c; m.type[c.id] = "claim"; });
+    map.experiments.forEach(function (e) { m.byId[e.id] = e; m.type[e.id] = "experiment"; m.claimsOfExp[e.id] = []; });
+    map.evidence.forEach(function (v) { m.byId[v.id] = v; m.type[v.id] = "evidence"; m.expsOfEv[v.id] = []; m.claimsCiting[v.id] = []; });
+    map.claims.forEach(function (c) {
+      c.experiments.forEach(function (x) { m.claimsOfExp[x].push(c.id); m.edges.push({ from: c.id, to: x }); });
+      c.cites.forEach(function (v) { m.claimsCiting[v].push(c.id); });
+    });
+    map.experiments.forEach(function (e) {
+      e.evidence.forEach(function (v) { m.expsOfEv[v].push(e.id); m.reached[v] = true; m.edges.push({ from: e.id, to: v }); });
+    });
+    map.findings.forEach(function (f) {
+      (f.targets || []).forEach(function (t) { (m.findingsOf[t] = m.findingsOf[t] || []).push(f); });
+    });
+    m.edges.forEach(function (edge) {
+      var shared = map.findings.filter(function (f) {
+        return (f.severity === "critical" || f.severity === "warning") &&
+          f.targets.indexOf(edge.from) !== -1 && f.targets.indexOf(edge.to) !== -1;
+      });
+      edge.flag = worst(shared);
+    });
+    return m;
+  }
+
+  function linkedSet(id) {
+    var set = {}, edges = {};
+    function add(x) { set[x] = true; }
+    function edge(a, b) { edges[a + ">" + b] = true; }
+    var t = model.type[id];
+    add(id);
+    if (t === "claim") {
+      var c = model.byId[id];
+      c.experiments.forEach(function (x) {
+        add(x); edge(id, x);
+        model.byId[x].evidence.forEach(function (v) { add(v); edge(x, v); });
+      });
+      c.cites.forEach(add);
+    } else if (t === "experiment") {
+      model.claimsOfExp[id].forEach(function (c) { add(c); edge(c, id); });
+      model.byId[id].evidence.forEach(function (v) { add(v); edge(id, v); });
+    } else {
+      model.expsOfEv[id].forEach(function (x) {
+        add(x); edge(x, id);
+        model.claimsOfExp[x].forEach(function (c) { add(c); edge(c, x); });
+      });
+      model.claimsCiting[id].forEach(add);
+    }
+    return { nodes: set, edges: edges };
+  }
+
+  // ------------------------------------------------------------ paper tabs
+  function renderTabs() {
+    var nav = document.getElementById("papers");
+    clear(nav);
+    maps.forEach(function (map, i) {
+      var s = map.stats.findings;
+      nav.appendChild(h("button", {
+        class: "paper-tab", role: "tab", id: "tab-" + map.example_id,
+        "aria-selected": i === state.index ? "true" : "false",
+        onclick: function () { selectPaper(i, null, true); }
+      },
+        h("span", { class: "tab-title", text: map.paper.short_title }),
+        h("span", { class: "tab-meta" },
+          h("span", { text: map.paper.venue }),
+          h("span", { class: "badges", "aria-label": "ACM badges: " + map.artifact.badges.map(function (b) { return BADGE_LABEL[b] || b; }).join(", ") },
+            map.artifact.badges.map(function (b) { return h("i", { class: "badge-dot " + b, title: BADGE_LABEL[b] || b }); })),
+          h("span", { class: "tab-counts" },
+            s.critical ? sevChip("critical", s.critical + " critical") : null,
+            s.warning ? sevChip("warning", s.warning + " warning" + (s.warning > 1 ? "s" : "")) : null)
+        )
+      ));
+    });
+  }
+
+  // ------------------------------------------------------------ paper head
+  function renderHead() {
+    var map = model.map, p = map.paper, a = map.artifact, st = map.stats;
+    var el = document.getElementById("paper-head");
+    clear(el);
+
+    el.appendChild(h("div", { class: "paper-title-row" },
+      h("p", { class: "eyebrow", text: p.venue + " \u00b7 " + (a.award || "Evaluated artifact") }),
+      h("h2", { text: p.title }),
+      h("p", { class: "authors", text: p.authors.join(", ") }),
+      h("p", { class: "paper-links" },
+        h("span", null, h("b", { text: "Paper" }), h("a", { href: "https://doi.org/" + p.doi, target: "_blank", rel: "noopener", text: p.doi })),
+        h("span", null, h("b", { text: "Artifact" }), h("a", { href: "https://doi.org/" + a.doi, target: "_blank", rel: "noopener", text: a.doi })),
+        a.repository ? h("span", null, h("b", { text: "Repository" }), h("a", { href: a.repository, target: "_blank", rel: "noopener", text: a.repository.replace(/^https?:\/\//, "") })) : null,
+        a.commit ? h("span", null, h("b", { text: "Commit" }), h("span", { class: "mono", text: a.commit.slice(0, 12) })) : null
+      )
+    ));
+
+    var f = st.findings;
+    var timeText = fmtDuration(st.compute_seconds);
+    el.appendChild(h("dl", { class: "stats" },
+      h("div", null, h("dt", { text: "Claims" }), h("dd", { text: String(st.claims) })),
+      h("div", null, h("dt", { text: "Experiments" }), h("dd", { text: String(st.experiments) })),
+      h("div", null, h("dt", { text: "Results with an experiment" }),
+        h("dd", null, st.evidence_reached + " of " + st.evidence_total,
+          st.evidence_elided ? h("small", { text: "+" + st.evidence_elided + " elided" }) : null)),
+      h("div", null, h("dt", { text: "Compute time stated" }),
+        h("dd", null, timeText, st.human_seconds ? h("small", { text: "+ " + fmtDuration(st.human_seconds) + " hands-on" }) : null)),
+      h("div", null, h("dt", { text: "Findings" }),
+        h("dd", null, h("span", { class: "tab-counts" },
+          SEVERITIES.map(function (sv) { return f[sv] ? sevChip(sv, f[sv] + " " + SEV_LABEL[sv].toLowerCase()) : null; }))))
+    ));
+
+    // Page strip: the printed proceedings pages.
+    var first = p.pages.first, last = p.pages.last, n = last - first + 1;
+    var byPage = {};
+    map.evidence.forEach(function (v) { (byPage[v.page] = byPage[v.page] || []).push(v); });
+    var strip = h("div", { class: "page-strip", style: "--n:" + n, role: "list" });
+    for (var pg = first; pg <= last; pg++) {
+      var isApx = pg >= map.appendix.pages.first && pg <= map.appendix.pages.last;
+      var isRefs = p.references_pages && pg >= p.references_pages.first && pg <= p.references_pages.last;
+      var items = byPage[pg] || [];
+      var cell = h("div", {
+        class: "page-cell" + (isApx ? " appendix" : isRefs ? " refs" : ""), role: "listitem",
+        title: "p. " + pg + (isApx ? " \u2014 artifact appendix" : isRefs ? " \u2014 references" : "")
+      },
+        h("span", { class: "page-marks" }, items.map(function (v) {
+          var status = v.elided ? "elided" : model.reached[v.id] ? "reached" : "unreached";
+          return h("button", {
+            class: "mark " + status, "data-mark": v.id, "aria-pressed": "false",
+            "aria-label": v.label + ", p. " + v.page + (status === "unreached" ? ", no experiment" : status === "elided" ? ", elided" : ""),
+            title: v.label + " (p. " + v.page + ")",
+            onclick: function (id) { return function () { select(id, true); }; }(v.id)
+          });
+        })),
+        h("span", { class: "pno", text: String(pg).slice(-2) })
+      );
+      strip.appendChild(cell);
+    }
+    el.appendChild(h("div", { class: "pages" },
+      h("div", { class: "pages-head" },
+        h("span", { class: "mono", text: "p. " + first }),
+        h("span", { text: "Printed proceedings pages, with the appendix on " + pageRange(map.appendix.pages) }),
+        h("span", { class: "mono", text: "p. " + last })),
+      strip,
+      h("div", { class: "pages-key" },
+        h("span", null, h("i", { class: "key-swatch" }), "Body"),
+        h("span", null, h("i", { class: "key-swatch refs" }), "References"),
+        h("span", null, h("i", { class: "key-swatch appendix" }), "Artifact appendix"),
+        h("span", null, h("i", { class: "mark reached" }), "Result with an experiment"),
+        h("span", null, h("i", { class: "mark unreached" }), "Result without one"),
+        h("span", null, h("i", { class: "mark elided" }), "Elided"))
+    ));
+  }
+
+  // ----------------------------------------------------------------- trace
+  function flagChips(id) {
+    var list = model.findingsOf[id] || [];
+    var crit = list.filter(function (f) { return f.severity === "critical"; }).length;
+    var warn = list.filter(function (f) { return f.severity === "warning"; }).length;
+    if (!crit && !warn) return null;
+    return h("span", { class: "flags" },
+      crit ? h("span", { class: "sev sev-critical", "aria-label": crit + " critical finding" + (crit > 1 ? "s" : ""), text: "!" + (crit > 1 ? crit : "") }) : null,
+      warn ? h("span", { class: "sev sev-warning", "aria-label": warn + " warning" + (warn > 1 ? "s" : ""), text: String(warn) }) : null);
+  }
+
+  function nodeButton(id, cls, children) {
+    return h("button", {
+      class: "node " + cls, "data-node": id, "aria-pressed": "false",
+      onclick: function () { select(id, false); }
+    }, children);
+  }
+
+  function renderTrace() {
+    var map = model.map;
+    ["col-claims", "col-experiments", "col-evidence"].forEach(function (colId) {
+      var col = document.getElementById(colId);
+      while (col.children.length > 1) col.removeChild(col.lastChild);
+    });
+
+    var colC = document.getElementById("col-claims");
+    map.claims.forEach(function (c) {
+      colC.appendChild(nodeButton(c.id, "claim", [
+        h("span", { class: "node-top" }, h("span", { class: "nid", text: c.id }), h("span", { class: "nlabel", text: c.label || "" }), flagChips(c.id)),
+        h("span", { class: "nquote", text: firstSentence(c.text) })
+      ]));
+    });
+
+    var colE = document.getElementById("col-experiments");
+    map.experiments.forEach(function (e) {
+      var t = e.time || {};
+      colE.appendChild(nodeButton(e.id, "experiment", [
+        h("span", { class: "node-top" }, h("span", { class: "nid", text: e.id }), h("span", { class: "nlabel", text: e.title }), flagChips(e.id)),
+        h("span", { class: "timebar", title: "Stated time: " + t.text },
+          h("span", { class: "track" },
+            h("span", { class: "fill", style: "width:" + logPct(t.compute_seconds) + "%" })),
+          h("span", { class: "ttext", text: t.text })),
+        (!e.expected || e.interactive) ? h("span", { class: "node-foot" },
+          !e.expected ? h("span", { class: "tag missing", text: "No expected result" }) : null,
+          e.interactive ? h("span", { class: "tag", text: "Interactive" }) : null) : null
+      ]));
+    });
+
+    var colV = document.getElementById("col-evidence");
+    map.evidence.slice().sort(function (a, b) { return a.page - b.page; }).forEach(function (v) {
+      var status = v.elided ? "elided" : model.reached[v.id] ? "reached" : "unreached";
+      var flags = flagChips(v.id);
+      colV.appendChild(nodeButton(v.id, "evidence " + status, [
+        h("span", { class: "node-top" },
+          h("span", { class: "nlabel", text: v.label }),
+          flags,
+          h("span", { class: "mono npage", style: "margin-left:" + (flags ? "0" : "auto"), text: "p. " + v.page })),
+        h("span", { class: "ncaption", text: v.caption }),
+        status !== "reached" ? h("span", { class: "node-foot" },
+          status === "unreached" ? h("span", { class: "tag unreached", text: "No experiment" }) : h("span", { class: "tag", text: "Elided in artifact" })) : null
+      ]));
+    });
+  }
+
+  function drawEdges() {
+    var trace = document.getElementById("trace");
+    var svg = document.getElementById("edges");
+    if (!trace.offsetWidth) return;
+    var box = trace.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+    svg.setAttribute("width", box.width);
+    svg.setAttribute("height", box.height);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var linked = state.selected ? linkedSet(state.selected) : null;
+    var ns = "http://www.w3.org/2000/svg";
+    model.edges.forEach(function (edge) {
+      var a = trace.querySelector('[data-node="' + cssEscape(edge.from) + '"]');
+      var b = trace.querySelector('[data-node="' + cssEscape(edge.to) + '"]');
+      if (!a || !b) return;
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top;
+      var x2 = rb.left - box.left, y2 = rb.top + rb.height / 2 - box.top;
+      var dx = (x2 - x1) * 0.55;
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M" + x1 + "," + y1 + " C" + (x1 + dx) + "," + y1 + " " + (x2 - dx) + "," + y2 + " " + x2 + "," + y2);
+      var cls = "edge";
+      if (edge.flag) cls += " flag-" + edge.flag;
+      if (linked && linked.edges[edge.from + ">" + edge.to]) cls += " active";
+      path.setAttribute("class", cls);
+      svg.appendChild(path);
+    });
+    // Draw active edges last so they sit on top.
+    Array.prototype.slice.call(svg.querySelectorAll(".edge.active")).forEach(function (p) { svg.appendChild(p); });
+  }
+  function cssEscape(s) { return window.CSS && CSS.escape ? CSS.escape(s) : s.replace(/["\\]/g, "\\$&"); }
+
+  // ---------------------------------------------------------------- detail
+  function refChip(id) {
+    var item = model.byId[id], t = model.type[id];
+    var label = t === "evidence" ? item.label : t === "experiment" ? item.title : (item.label || "");
+    return h("button", { class: "chip", onclick: function () { select(id, true); } },
+      t !== "evidence" ? h("span", { class: "nid", text: id }) : null,
+      h("span", { text: label }),
+      t === "evidence" ? h("span", { class: "mono", style: "font-size:var(--fs-xs);color:var(--muted)", text: "p. " + item.page }) : null);
+  }
+  function field(label, body) { return h("div", { class: "field" }, h("span", { class: "field-label", text: label }), body); }
+  function miniFindings(id) {
+    var list = model.findingsOf[id] || [];
+    if (!list.length) return null;
+    return field("Findings on this item", h("div", { class: "mini-findings" }, list.map(function (f) {
+      return h("div", { class: "mini-finding" },
+        h("div", { class: "mf-head" }, sevChip(f.severity), h("span", { class: "mono", style: "font-size:var(--fs-xs);color:var(--muted)", text: f.id })),
+        h("p", { text: f.summary }));
+    })));
+  }
+  function commandsBlock(cmds) {
+    var pre = h("pre", { class: "cmd" });
+    cmds.forEach(function (c, i) {
+      if (i) pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(h("span", { class: "prompt", text: "$ " }));
+      pre.appendChild(document.createTextNode(c));
+    });
+    return pre;
+  }
+
+  function renderDetail() {
+    var el = document.getElementById("detail");
+    clear(el);
+    var id = state.selected;
+    if (!id) return;
+    var item = model.byId[id], t = model.type[id];
+
+    if (t === "claim") {
+      el.appendChild(h("div", { class: "detail-kicker" }, h("span", { class: "nid", text: id }), h("span", { text: "Major claim \u00b7 appendix p. " + item.page })));
+      if (item.label) el.appendChild(h("h3", { text: item.label }));
+      el.appendChild(h("blockquote", { class: "source-quote claim", text: item.text }));
+      el.appendChild(field("Tested by", item.experiments.length
+        ? h("div", { class: "chips" }, item.experiments.map(refChip))
+        : h("div", { class: "callout crit", text: "The claim names no experiment." })));
+      el.appendChild(field("Cites in the paper", h("div", { class: "chips" }, item.cites.map(refChip))));
+    } else if (t === "experiment") {
+      var tm = item.time || {};
+      el.appendChild(h("div", { class: "detail-kicker" },
+        h("span", { class: "nid", text: id }), h("span", { text: "Experiment \u00b7 appendix p. " + item.page }),
+        item.interactive ? h("span", { class: "tag", text: "Interactive" }) : null));
+      el.appendChild(h("h3", { text: item.title }));
+      el.appendChild(h("div", { class: "timebar" },
+        h("span", { class: "track" }, h("span", { class: "fill", style: "width:" + logPct(tm.compute_seconds) + "%" })),
+        h("span", { class: "ttext", text: tm.text })));
+      el.appendChild(h("blockquote", { class: "source-quote", text: item.description }));
+      el.appendChild(field("Run", item.commands.length ? commandsBlock(item.commands)
+        : h("div", { class: "callout muted", text: "No command given; follow the instructions the appendix points to." })));
+      if (item.outputs && item.outputs.length) {
+        el.appendChild(field("Outputs", h("div", { class: "chips" }, item.outputs.map(function (o) { return h("span", { class: "chip static mono", style: "font-size:var(--fs-xs)", text: o }); }))));
+      }
+      el.appendChild(field("Expected result", item.expected
+        ? h("blockquote", { class: "source-quote", text: item.expected })
+        : h("div", { class: "callout warn" }, h("b", { text: "Not stated." }), " The appendix gives no values or tolerances for this experiment.")));
+      var claimsOf = model.claimsOfExp[id];
+      el.appendChild(field("Supports", claimsOf.length ? h("div", { class: "chips" }, claimsOf.map(refChip))
+        : h("div", { class: "callout warn", text: "No claim relies on this experiment." })));
+      el.appendChild(field("Produces", h("div", { class: "chips" }, item.evidence.map(refChip))));
+    } else {
+      el.appendChild(h("div", { class: "detail-kicker" },
+        h("span", { text: KIND_LABEL[item.kind] + " \u00b7 \u00a7" + item.section + " \u00b7 p. " + item.page })));
+      el.appendChild(h("h3", { text: item.label }));
+      el.appendChild(h("blockquote", { class: "source-quote", text: item.caption }));
+      if (item.elided) {
+        el.appendChild(h("div", { class: "callout muted" },
+          h("b", { text: "Elided by the authors (p. " + item.elided.page + ")." }),
+          h("q", { style: "font-family:var(--serif);font-style:italic", text: item.elided.quote })));
+      } else if (!model.reached[id]) {
+        el.appendChild(h("div", { class: "callout crit" }, h("b", { text: "No experiment reproduces this result." }), " The appendix never names it."));
+      } else {
+        el.appendChild(field("Reproduced by", h("div", { class: "chips" }, model.expsOfEv[id].map(refChip))));
+      }
+      var citing = model.claimsCiting[id];
+      if (citing.length) el.appendChild(field("Cited by", h("div", { class: "chips" }, citing.map(refChip))));
+    }
+    append(el, miniFindings(id));
+  }
+
+  // -------------------------------------------------------------- findings
+  function renderFilters() {
+    var el = document.getElementById("filters");
+    clear(el);
+    var counts = model.map.stats.findings;
+    var total = model.map.findings.length;
+    [["all", "All", total]].concat(SEVERITIES.map(function (s) { return [s, SEV_LABEL[s], counts[s]]; })).forEach(function (row) {
+      if (row[0] !== "all" && !row[2]) return;
+      el.appendChild(h("button", {
+        class: "filter", "aria-pressed": state.filter === row[0] ? "true" : "false",
+        onclick: function () { state.filter = row[0]; renderFilters(); renderFindings(); }
+      }, row[1], h("span", { class: "count", text: String(row[2]) })));
+    });
+  }
+
+  function renderFindings() {
+    var el = document.getElementById("findings");
+    clear(el);
+    var order = {}; SEVERITIES.forEach(function (s, i) { order[s] = i; });
+    var list = model.map.findings.filter(function (f) { return state.filter === "all" || f.severity === state.filter; })
+      .slice().sort(function (a, b) { return order[a.severity] - order[b.severity]; });
+    if (!list.length) { el.appendChild(h("p", { class: "empty", text: "No findings at this severity." })); return; }
+    list.forEach(function (f) {
+      el.appendChild(h("article", { class: "finding" },
+        h("div", { class: "finding-head" },
+          sevChip(f.severity), h("span", { class: "fid", text: f.id }), h("span", { class: "fcat", text: f.category }),
+          f.targets.length ? h("span", { class: "chips" }, f.targets.map(function (t) {
+            return h("button", { class: "chip", onclick: function () { select(t, true, true); } }, h("span", { class: "nid", text: model.type[t] === "evidence" ? model.byId[t].label : t }));
+          })) : null),
+        h("p", { class: "finding-summary", text: f.summary }),
+        f.detail ? h("p", { class: "finding-detail", text: f.detail }) : null,
+        f.citations && f.citations.length ? h("ul", { class: "citations" }, f.citations.map(function (c) {
+          return h("li", null, h("span", { class: "cpage", text: "p. " + c.page }), h("q", { text: c.quote }));
+        })) : null
+      ));
+    });
+  }
+
+  function renderDerived() {
+    var el = document.getElementById("derived");
+    clear(el);
+    var groups = model.map.derived || [];
+    if (!groups.length) { el.appendChild(h("p", { class: "empty", text: "Every claim, experiment and result is linked." })); return; }
+    groups.forEach(function (g) {
+      el.appendChild(h("div", { class: "derived-item" },
+        h("span", { class: "dmsg", text: g.message }),
+        h("span", { class: "dcode", text: g.code + " \u00b7 " + g.targets.length }),
+        h("span", { class: "chips" }, g.targets.map(function (t) {
+          var id = t.split("\u2192")[0];
+          if (model.byId[id]) {
+            return h("button", { class: "chip", onclick: function () { select(id, true, true); } },
+              h("span", { class: "nid", text: model.type[id] === "evidence" ? model.byId[id].label : t }));
+          }
+          return h("span", { class: "chip static mono", style: "font-size:var(--fs-xs)", text: t });
+        }))
+      ));
+    });
+  }
+
+  // -------------------------------------------------------------- appendix
+  function renderAppendix() {
+    var map = model.map, apx = map.appendix;
+    document.getElementById("appendix-sub").textContent =
+      map.paper.short_title + ", " + pageRange(apx.pages) + " \u00b7 " + (apx.standard || "artifact appendix") + " \u00b7 quoted from the paper";
+
+    var list = document.getElementById("checklist");
+    clear(list);
+    (apx.sections || []).forEach(function (s) {
+      list.appendChild(h("span", { class: s.present ? "" : "absent", title: s.present ? "Present" : "Missing from the appendix" },
+        h("span", { class: "mono", text: s.id }), s.title, s.present ? null : h("span", { class: "sr-only", text: " (missing)" })));
+    });
+
+    var grid = document.getElementById("appendix-grid");
+    clear(grid);
+    function block(title, meta, bodyChildren, open) {
+      return h("details", { class: "apx-block", open: open ? true : null },
+        h("summary", null, title, meta ? h("span", { class: "mono", text: meta }) : null),
+        h("div", { class: "apx-body" }, bodyChildren));
+    }
+    var wf = apx.workflow || {};
+    grid.appendChild(block("Evaluation workflow", "A.4", [
+      wf.text ? h("p", { text: wf.text }) : null,
+      wf.commands && wf.commands.length ? commandsBlock(wf.commands) : null,
+      wf.reference_data ? h("div", { class: "callout muted" }, h("b", { text: "Reference data: " }), h("span", { class: "mono", text: wf.reference_data })) : null
+    ], true));
+    grid.appendChild(block("Hardware dependencies", "A.2.2", [h("p", { text: apx.hardware || "Not stated." })], true));
+    grid.appendChild(block("Software dependencies", "A.2.3", [h("p", { text: apx.software || "Not stated." })]));
+    grid.appendChild(block("Set-up", "A.3", [h("p", { text: apx.setup || "Not stated." })]));
+    grid.appendChild(block("How to access", "A.2.1", [h("p", { text: apx.access || "Not stated." })]));
+    grid.appendChild(block("Notes on reusability", "A.5", [apx.reusability
+      ? h("p", { text: apx.reusability })
+      : h("div", { class: "callout warn", text: "The appendix has no reusability section." })]));
+    if (map.paper.testbed) {
+      grid.appendChild(block("Testbed described in the paper", "\u00a7" + map.paper.testbed.section + " \u00b7 p. " + map.paper.testbed.page,
+        [h("p", { text: map.paper.testbed.text })]));
+    }
+  }
+
+  function renderProvenance() {
+    var el = document.getElementById("prov");
+    clear(el);
+    var pv = model.map.provenance || {};
+    el.appendChild(h("p", null, h("b", { text: "Source: " }), pv.source || "\u2013"));
+    el.appendChild(h("p", null, h("b", { text: "Method: " }), pv.method || "\u2013",
+      " Evidence lists result-bearing figures, tables and sections; design diagrams are left out."));
+    el.appendChild(h("p", { class: "mono", text: "schema " + payload.schema + " \u00b7 extracted " + (pv.date || "\u2013") + " \u00b7 rendered " + payload.generated + " by claim_map.py" }));
+  }
+
+  // ------------------------------------------------------------- selection
+  function select(id, scroll, fromFindings) {
+    if (!model.byId[id]) return;
+    state.selected = id;
+    var trace = document.getElementById("trace");
+    var linked = linkedSet(id);
+    trace.classList.add("has-selection");
+    Array.prototype.forEach.call(trace.querySelectorAll(".node"), function (n) {
+      var nid = n.getAttribute("data-node");
+      n.classList.toggle("linked", !!linked.nodes[nid]);
+      n.setAttribute("aria-pressed", nid === id ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".mark[data-mark]"), function (m) {
+      m.setAttribute("aria-pressed", m.getAttribute("data-mark") === id ? "true" : "false");
+    });
+    renderDetail();
+    drawEdges();
+    writeHash();
+    if (scroll) {
+      var target = fromFindings ? document.getElementById("trace-section") : trace.querySelector('[data-node="' + cssEscape(id) + '"]');
+      if (target) {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ block: fromFindings ? "start" : "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  function selectPaper(i, nodeId, focusTab) {
+    state.index = i;
+    state.filter = "all";
+    model = buildModel(maps[i]);
+    renderTabs();
+    renderHead();
+    renderTrace();
+    renderFilters();
+    renderFindings();
+    renderDerived();
+    renderAppendix();
+    renderProvenance();
+    var initial = nodeId && model.byId[nodeId] ? nodeId : (model.map.claims[0] || {}).id;
+    if (initial) select(initial, false); else drawEdges();
+    if (focusTab) {
+      var tab = document.getElementById("tab-" + maps[i].example_id);
+      if (tab) tab.focus();
+    }
+  }
+
+  function writeHash() {
+    try {
+      var hash = "#" + maps[state.index].example_id + (state.selected ? "/" + state.selected : "");
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    } catch (e) { /* sandboxed history */ }
+  }
+  function readHash() {
+    var raw = "";
+    try { raw = decodeURIComponent((location.hash || "").slice(1)); } catch (e) { raw = ""; }
+    var parts = raw.split("/");
+    var idx = maps.findIndex(function (m) { return m.example_id === parts[0]; });
+    return { index: idx < 0 ? 0 : idx, node: parts[1] || null };
+  }
+
+  document.getElementById("papers").addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+    ev.preventDefault();
+    var next = (state.index + (ev.key === "ArrowRight" ? 1 : maps.length - 1)) % maps.length;
+    selectPaper(next, null, true);
+  });
+
+  var start = readHash();
+  selectPaper(start.index, start.node, false);
+
+  var raf = 0;
+  function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawEdges); }
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.getElementById("trace"));
+  window.addEventListener("resize", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
+</script>

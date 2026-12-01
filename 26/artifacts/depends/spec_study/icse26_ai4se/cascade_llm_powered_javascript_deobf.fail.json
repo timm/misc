@@ -1,0 +1,14 @@
+{"paper":"cascade_llm_powered_javascript_deobf","kind":"industrial LLM tool, JS deobfuscation at Google","n_claims":61,"n_expressible_clean":59,
+ "fails":[
+  {"claim":"Original file sizes: 50p 2.2 KB, 90p 19.9 KB, 95p 40.4 KB, 99p 186.0 KB (Table 2)","locus":"p9 l4-8 c2 table2","class":"STATISTICS","nearest_dsl":"size(dataset, eth150k, obfuscator-io, file, original) = 2.2 KB @ table2 p9 l4-8 c2 -- median; 90p 19.9, 95p 40.4, 99p 186.0 KB -- SPECFAIL:STATISTICS","what_is_missing":"The distribution is reported as 50/90/95/99th percentiles; stat: has median= and iqr= but no slot for an arbitrary percentile, so three of the four numbers live only in the gloss.","proposal":"Add a stat-item pNN=number (p90=19.9 p95=40.4 p99=186.0), or a general quantiles=[...] item."},
+  {"claim":"High-preset obfuscated file sizes: 50p 125.8 KB, 90p 340.4 KB, 95p 600.7 KB, 99p 2,642.0 KB (Table 2)","locus":"p9 l14 c2 table2","class":"STATISTICS","nearest_dsl":"size(dataset, eth150k, obfuscator-io, file, level=high) = 125.8 KB @ table2 p9 l14 c2 -- median; 90p 340.4, 95p 600.7, 99p 2,642.0 KB -- SPECFAIL:STATISTICS","what_is_missing":"Same as above: upper-tail percentiles have no stat-item.","proposal":"Same as above."}
+ ],
+ "checker_warnings":[],
+ "new_measures_used":["technique","availability","deployment","throughput","rank","importance","detection","accuracy","response-rate","robustness","generality","rules","effort","success-rate","literals","strings","latency","cost","correctness","errors","explainability","verifiability","count","size"],
+ "new_verbs_wanted":[],
+ "v11_used":{"stat":4,"set_subject":0,"variadic_vs":2,"family":9,"pop":1,"n":26,"ns":0,"coded":0,"new_verb":10,"new_relation":0},
+ "v12_used":{"member_child":0,"condition_vs":1,"kofn":13,"shown":3,"key_subject":26,"independent_of":0,"novel":1,"stat_new":4},
+ "because":9,
+ "unless":1,
+ "assume":1,
+ "notes":"Checker clean (0 warnings). v1.2 carried the paper: novel + variadic vs fits the first-to-pair-LLM-with-IR claim; k/n fits every Table 3 and Table 4 row; pop= plus n= fits the 11,740/11,736-sample design; shown fits the three by-example claims (inlining figures, API-name recovery, the world-hello anecdote); ? vs LLMonly fits the four unmeasured §6.4 lessons against a hypothetical foil; mean= carries the Table 4 averages; because: chains carry six explicit mechanisms (token-limit failures, template-generated prelude, idempotent prelude execution, YARA pre-filter, no-thinking Flash, compiler-delegated arithmetic). Residual gaps: Table 2 upper-tail percentiles (STATISTICS x2). Two soft spots not logged because a legal line exists: 'millions of files per day' written as > 1M files/day, and the asserted-but-untested resilience claims written as robustness(...) ? rather than accuracy independent-of code-format."}

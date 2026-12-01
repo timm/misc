@@ -1,0 +1,20 @@
+I agree with Robert about not going overboard with elaboration.
+After all, my  thing in all this is how to do less.
+
+In fact I offer you the rule of 10. Every 10 lines of spec reduces
+by 10% number of people who follow that spec. So what is the least
+spec we have to tell poeple? to produce soemthing that could be
+checked manually or automatically?
+
+We already have some topographical standards for that in SE (I refer
+here to the research question and response box).
+
+What if all this comes down to a very rules for little
+text chunks to add to paper? Which humnas can add manually or ask
+an LLM to generate?
+
+Anyway, attached is how this might be done in Latex. The check
+routine (check.py) could be adapted to .docx or html but i dont
+have experience in that
+
+Anyone care to check claims_examples.tex?

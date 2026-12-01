@@ -1,0 +1,132 @@
+[
+ {
+  "title": "Designing Abandabot: When Does Open Source Dependency Abandonment Matter?",
+  "slug": "designing_abandabot_when_does_open_s",
+  "doi": "https://doi.org/10.1145/3744916.3764519",
+  "arxiv": "",
+  "oa": "https://doi.org/10.1145/3744916.3764519",
+  "first": "Courtney Miller",
+  "pdf": false
+ },
+ {
+  "title": "Demystifying the CVE Ecosystem: Community-Perceived Impacts and Problems",
+  "slug": "demystifying_the_cve_ecosystem_commu",
+  "doi": "https://doi.org/10.1145/3744916.3773241",
+  "arxiv": "",
+  "oa": "https://doi.org/10.1145/3744916.3773241",
+  "first": "Y. Zhao",
+  "pdf": false
+ },
+ {
+  "title": "Group versus Individual Review Requests: Tradeoffs in Speed and Quality at Mozilla Firefox",
+  "slug": "group_versus_individual_review_reque",
+  "doi": "",
+  "arxiv": "2601.01514",
+  "oa": "https://arxiv.org/pdf/2601.01514",
+  "first": "Matej Ku\u010dera",
+  "pdf": true,
+  "src": "https://arxiv.org/pdf/2601.01514"
+ },
+ {
+  "title": "Toxicity Ahead: Forecasting Conversational Derailment on GitHub",
+  "slug": "toxicity_ahead_forecasting_conversat",
+  "doi": "https://doi.org/10.1145/3744916.3787839",
+  "arxiv": "",
+  "oa": "https://doi.org/10.1145/3744916.3787839",
+  "first": "Mia Mohammad Imran",
+  "pdf": false
+ },
+ {
+  "title": "Staying or Leaving? How Job Satisfaction, Embeddedness and Antecedents Predict Turnover Intentions of Software Professionals",
+  "slug": "staying_or_leaving_how_job_satisfact",
+  "doi": "",
+  "arxiv": "",
+  "oa": "",
+  "first": "",
+  "pdf": false
+ },
+ {
+  "title": "From Gains to Strains: Modeling Developer Burnout with GenAI Adoption",
+  "slug": "from_gains_to_strains_modeling_devel",
+  "doi": "https://doi.org/10.1145/3786581.3786934",
+  "arxiv": "2510.07435",
+  "oa": "https://doi.org/10.1145/3786581.3786934",
+  "first": "Zixuan Feng",
+  "pdf": true,
+  "src": "https://arxiv.org/pdf/2510.07435"
+ },
+ {
+  "title": "Improving Code Reviewer Recommendation: Accuracy, Latency, Workload, and Bystanders",
+  "slug": "improving_code_reviewer_recommendati",
+  "doi": "https://doi.org/10.1145/3736405",
+  "arxiv": "",
+  "oa": "https://dl.acm.org/doi/pdf/10.1145/3736405",
+  "first": "Peter C. Rigby",
+  "pdf": false
+ },
+ {
+  "title": "Developer reactions to protestware in open source software: the cases of color.js and es5.ext",
+  "slug": "developer_reactions_to_protestware_i",
+  "doi": "https://doi.org/10.1007/s10664-024-10599-6",
+  "arxiv": "",
+  "oa": "https://link.springer.com/content/pdf/10.1007/s10664-024-10599-6.pdf",
+  "first": "Youmei Fan",
+  "pdf": false
+ },
+ {
+  "title": "Are Humans and LLMs Confused by the Same Code? An Empirical Study on Fixation-Related Potentials and LLM Perplexity",
+  "slug": "are_humans_and_llms_confused_by_the",
+  "doi": "https://doi.org/10.1145/3744916.3773219",
+  "arxiv": "",
+  "oa": "https://doi.org/10.1145/3744916.3773219",
+  "first": "Youssef Abdelsalam",
+  "pdf": false
+ },
+ {
+  "title": "Negativity in Self-Admitted Technical Debt: How Sentiment Influences Prioritization",
+  "slug": "negativity_in_self_admitted_technica",
+  "doi": "https://doi.org/10.1007/s10664-024-10611-z",
+  "arxiv": "",
+  "oa": "https://link.springer.com/content/pdf/10.1007/s10664-024-10611-z.pdf",
+  "first": "Nathan Cassee",
+  "pdf": false
+ },
+ {
+  "title": "Perspective-Taking in Software Engineering: A Study on its Relationship to Team Performance",
+  "slug": "perspective_taking_in_software_engin",
+  "doi": "",
+  "arxiv": "",
+  "oa": "",
+  "first": "",
+  "pdf": false
+ },
+ {
+  "title": "Once Upon a Team: Investigating Bias in LLM-Driven Software Team Composition and Task Allocation",
+  "slug": "once_upon_a_team_investigating_bias",
+  "doi": "",
+  "arxiv": "2601.03857",
+  "oa": "https://arxiv.org/pdf/2601.03857",
+  "first": "Alessandra Parziale",
+  "pdf": true,
+  "src": "https://arxiv.org/pdf/2601.03857"
+ },
+ {
+  "title": "Evolving with AI: A Longitudinal Analysis of Developer Logs",
+  "slug": "evolving_with_ai_a_longitudinal_anal",
+  "doi": "",
+  "arxiv": "",
+  "oa": "",
+  "first": "",
+  "pdf": false
+ },
+ {
+  "title": "Breaking the Alphabet: Rethinking File Ordering in Code Review",
+  "slug": "breaking_the_alphabet_rethinking_fil",
+  "doi": "https://doi.org/10.1145/3744916.3787838",
+  "arxiv": "2609.04207",
+  "oa": "https://doi.org/10.1145/3744916.3787838",
+  "first": "Md Shamimur Rahman",
+  "pdf": true,
+  "src": "https://arxiv.org/pdf/2609.04207"
+ }
+]

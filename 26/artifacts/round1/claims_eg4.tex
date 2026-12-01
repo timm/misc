@@ -1,0 +1,46 @@
+% claims_eg4.tex -- claim markup for:
+%   Menzies, Srinivasan, Ganguly.
+%   "Can AI be Easy? Lessons Learned from the EZR.py Toolkit". arXiv:2606.03640v2.
+%   source: ~/gits/timm/misc/26/spetex/main-v7.tex
+% Assumes the artifact lives at github.com/timm/xxx (a mirror of timm/ezr);
+% code lines are real, from ezr.py and ezr_eg.py at ezr commit bcde244.
+% Evidence ids are the paper's labels with "tab:" dropped, so they can be make targets.
+
+\artifact{https://github.com/timm/xxx}
+
+% ---- abstract
+EZR's active learner reaches 85--95\% of the reference optimum with fewer than
+100 labels\wording{C4}.
+
+% ---- §1 (the paper has no bullet list; its Table 2 "truisms" plays that role)
+\item \result{K1}{One small substrate carries every algorithm in EZR.}
+\item \result{K2}{1983-style simulated annealing matches modern local search on MOOT.}
+\item \result{K3}{Active learning needs few labels and few features.}
+\item \result{K4}{30 lines of Bayes suffice for relevance filtering.}
+
+% ---- §3 (Table 2, Table 3)
+\claim{C1}{K1}{truisms,light}{four classes AND one add primitive carry classification,
+  clustering, regression, optimization, active learning AND text mining in
+  under 1000 lines, NOT the pandas/sklearn stack \cite{martinez2021}
+  BECAUSE every algorithm is incremental counting over Num AND Sym columns.
+  \code{ezr.py}{107-128}}
+% ---- §5 (Table 2)
+\claim{C2}{K1}{truisms}{classification AND regression trees share one 43-line
+  splitter, NOT separate implementations \cite{breiman1984classification}
+  BECAUSE the split scorer is passed in as a function.\code{ezr.py}{191-235}}
+% ---- §6 (Table 5)
+\claim{C3}{K2}{opt}{simulated annealing in its 1983 defaults \cite{kirkpatrick1983optimization}
+  matches OR beats local search with restart \cite{gsat,walksat,grasp,ils} on 20 MOOT
+  tasks, AND restart helps local search but NOT annealing
+  BECAUSE restart patches getting stuck, which annealing already escapes.
+  \code{ezr_eg.py}{73-107}}
+% ---- §7 (Figure check, Figure runtimes)
+\claim{C4}{K3}{check,runtimes}{active learning reaches 85--95\% of the reference
+  optimum with fewer than 100 labels AND fewer than 10 features, NOT the thousands
+  of labels of SMAC3 \cite{lindauer2022smac3}; the MORE labels past 50, the LESS
+  each one adds.\code{ezr.py}{166-187}}
+% ---- §9 (Figure slrfig)
+\claim{C5}{K4}{slrfig}{30 lines of complementary Bayes \cite{rennie2003tackling} match
+  prior SLR relevance filters \cite{yu2018total} with about one-third of the labels
+  UNLESS the corpus has two relevance levels (Kitchenham recall 82\% vs 95\%).
+  \code{ezr_eg.py}{137-170}}

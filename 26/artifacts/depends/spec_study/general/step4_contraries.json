@@ -1,0 +1,62 @@
+[
+ {
+  "stem": "none | none | study | validity",
+  "better": [
+   "from_gains_to_strains_modeling_develop"
+  ],
+  "worse": [
+   "once_upon_a_team_investigating_bias_in"
+  ]
+ },
+ {
+  "stem": "none | none | practices | prevalence",
+  "less": [
+   "negativity_in_self_admitted_technical_d"
+  ],
+  "more": [
+   "practitioner_views_on_mobile_app_access"
+  ]
+ },
+ {
+  "stem": "greybox-fuzzing | proposed | fuzzing | effectiveness",
+  "better": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ],
+  "worse": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ]
+ },
+ {
+  "stem": "greybox-fuzzing | proposed | fuzzing | cost",
+  "better": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ],
+  "worse": [
+   "dyma_fuzz_dynamic_direct_memory_acce"
+  ]
+ },
+ {
+  "stem": "proof-synthesis | proposed | proofs | effectiveness",
+  "better": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "worse": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ]
+ },
+ {
+  "stem": "proof-synthesis | proposed | proofs | cost",
+  "better": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "worse": [
+   "proofcoop_collaborative_automated_fo"
+  ]
+ }
+]

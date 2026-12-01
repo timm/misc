@@ -1,0 +1,114 @@
+{
+ "paper": "mutdafny_a_mutation_based_approach_t",
+ "kind": "formal, mutation of specifications",
+ "n_claims": 79,
+ "n_expressible_clean": 71,
+ "fails": [
+  {
+   "claim": "All loci: two-column arXiv PDF, a pdftotext line number names text in both columns",
+   "locus": "p1-p11 (arXiv:2511.15403v2)",
+   "class": "LOCUS",
+   "nearest_dsl": "note: Loci are pages and pdftotext -layout lines of the arXiv v2 PDF (13 pp.); the body is two-column, so an l-token names a line height shared by both columns. -- SPECFAIL:LOCUS",
+   "what_is_missing": "paper-version: fixes which edition the pages index, but an l-token in -layout output still points at one line height in two columns at once.",
+   "proposal": "Let an l-token carry a column suffix (l55-57L / l55-57R) or add a column token (colL, colR) to the locus vocabulary."
+  },
+  {
+   "claim": "Of the 147 compiled operators, 97 can be applied to Dafny and 50 cannot",
+   "locus": "p3 l55-57",
+   "class": "OTHER",
+   "nearest_dsl": "operators(mutation, dafny, compiled, applicable, Dafny) = 97 @ §3.3 p3 l55-57 -- a part of the 147, not a point inside it; rule 4 has no notion of a count partition -- SPECFAIL:OTHER",
+   "what_is_missing": "Rule 4 reads a quantified child as a point inside its parent's value; a sub-count that is a part of the parent count (97 of 147, 7 and 30 of 97) has no refinement reading.",
+   "proposal": "State in rule 4 that for count measures a child whose value is a part of the parent's (<= it, same units) refines it, or add an 'of' form (= 97 of 147)."
+  },
+  {
+   "claim": "One weak specification on average at every 241 lines of code",
+   "locus": "p1 l41-44",
+   "class": "OTHER",
+   "nearest_dsl": "rate(weaknesses, spec, dafny, real-world, Alive) = 1 per 241 LoC @ abstract p1 l41-44 -- 5 weaknesses in the 1,205 LoC of the 24 analysed files; the unit is a ratio the unit grammar has no form for -- SPECFAIL:OTHER",
+   "what_is_missing": "The unit grammar allows one noun; a density such as 'per 241 LoC' is a ratio unit and cannot be written without inverting the paper's number.",
+   "proposal": "Allow compound units in the unit grammar: <unit>/<unit> or 'per <number> <unit>'."
+  },
+  {
+   "claim": "The middle 50% of per-program mutation scores range from 76% to 96%",
+   "locus": "p9 l65",
+   "class": "STATISTICS",
+   "nearest_dsl": "mutation-score(spec, dafny, iqr, Programs) ∈ [76, 96] % @ §6.3.1 p9 l65 -- \"the middle 50% scores\"; a dispersion statistic carried as an argument word -- SPECFAIL:STATISTICS",
+   "what_is_missing": "stat: has slots for a test, p, effect, CI, n and model fit but none for dispersion or quantiles, so 'iqr' had to become an argument word.",
+   "proposal": "Add descriptive stat items to the stat: line (mean=, median=, sd=, iqr=[a, b]) so a distribution summary stays evidence rather than becoming an argument word."
+  },
+  {
+   "claim": "Per-program mutation scores have a standard deviation of 22.7% (23% in the text)",
+   "locus": "p9 l30 p9 l66",
+   "class": "STATISTICS",
+   "nearest_dsl": "mutation-score(spec, dafny, sd, Programs) = 22.7 % @ fig2 p9 l30 p9 l66 -- \"23%\" in the text -- SPECFAIL:STATISTICS",
+   "what_is_missing": "No slot for a standard deviation; 'sd' is carried as an argument word, which rule 2 then treats like an object or qualifier.",
+   "proposal": "Add descriptive stat items to the stat: line (mean=, median=, sd=, iqr=[a, b]) so a distribution summary stays evidence rather than becoming an argument word."
+  },
+  {
+   "claim": "Specs are significantly more effective at killing mutants from the 30 adapted operators than from the 10 novel ones (Wilcoxon, p = 1.749e-11)",
+   "locus": "p10 l80-85",
+   "class": "STATISTICS",
+   "nearest_dsl": "mutation-score(spec, dafny, per-program, MutDafny[existing]) > ? vs MutDafny[novel] @ §6.3.2 p10 l80-85 -- Wilcoxon at 99 % confidence: specs are \"statistically significantly more effective at killing mutants\" from the 30 adapted operators than from the 10 novel ones; no magnitude reported (Table 1 pooled kill rates: 65.0 % vs 62.9 %) -- SPECFAIL:STATISTICS",
+   "what_is_missing": "A tested, significant direction with no reported magnitude has no value token: '?' means quantified by nobody and 'ns' means not significant, yet the paper gives only a direction and a p-value.",
+   "proposal": "Add a value token 'sig' (the dual of ns) that requires a stat: line and is legal with < and > and vs, e.g. '> sig vs MutDafny[novel]'."
+  },
+  {
+   "claim": "Half of the experiments' total runtimes fall between two and 13 minutes",
+   "locus": "p10 l81-82",
+   "class": "STATISTICS",
+   "nearest_dsl": "runtime(mutation-testing, dafny, per-file, phase=total, iqr, MutDafny) ∈ [2, 13] min @ §6.3.3 p10 l81-82 -- \"half of the experiments\" -- SPECFAIL:STATISTICS",
+   "what_is_missing": "An interquartile range of a runtime distribution has no stat: slot; it is written as a range value under an 'iqr' argument word.",
+   "proposal": "Add descriptive stat items to the stat: line (mean=, median=, sd=, iqr=[a, b]) so a distribution summary stays evidence rather than becoming an argument word."
+  },
+  {
+   "claim": "In half the files the plugin scans and mutates the program in four to 17 seconds, about 5% of generation time",
+   "locus": "p11 l46-52",
+   "class": "STATISTICS",
+   "nearest_dsl": "runtime(mutation-testing, dafny, per-file, phase=plugin, median-half, MutDafny) ∈ [4, 17] s @ §6.3.3 p11 l46-52 -- \"in half the files\"; about 5 % of the mutant-generation runtime -- SPECFAIL:STATISTICS",
+   "what_is_missing": "'In half the files' is a median-band statement about a distribution; only an invented argument word (median-half) carries it.",
+   "proposal": "Add descriptive stat items to the stat: line (mean=, median=, sd=, iqr=[a, b]) so a distribution summary stays evidence rather than becoming an argument word."
+  },
+  {
+   "claim": "Generation and analysis phases have similar average runtimes; the total is approximately divided between them",
+   "locus": "p11 l36-42",
+   "class": "OTHER",
+   "nearest_dsl": "! runtime(mutation-testing, dafny, per-file, phase=generation, MutDafny) ≈ 1× vs MutDafny[analysis] @ §6.3.3 p11 l36-42 -- \"similar average runtimes ... approximately divided between mutant generation and verification\"; Figure 3's means are 358.9 s vs 972.7 s (0.37×), only the medians are close (141.2 s vs 162.7 s); a comparison between two phases of one system, which vs takes as a config -- SPECFAIL:OTHER",
+   "what_is_missing": "The comparison is between two argument values (phase=generation vs phase=analysis) of one system's measure; 'vs' takes a subject, so the phase had to be smuggled in as a config bracket.",
+   "proposal": "Let vs take a full measure expression or a key=value delta: '≈ 1× vs phase=analysis' or 'vs runtime(mutation-testing, dafny, per-file, phase=analysis, MutDafny)'."
+  }
+ ],
+ "checker_warnings": [],
+ "new_measures_used": [
+  "operators",
+  "mutants",
+  "mutation-score",
+  "weaknesses",
+  "programs",
+  "methods",
+  "commits",
+  "runtime",
+  "usage",
+  "corpus (goal measure)",
+  "family mutation",
+  "family corpus",
+  "family efficiency",
+  "family adoption"
+ ],
+ "new_verbs_wanted": [],
+ "v11_used": {
+  "stat": 1,
+  "set_subject": 0,
+  "variadic_vs": 0,
+  "family": 4,
+  "pop": 3,
+  "n": 5,
+  "ns": 0,
+  "coded": 2,
+  "new_verb": 18,
+  "new_relation": 1
+ },
+ "because": 8,
+ "unless": 3,
+ "assume": 1,
+ "notes": "A single-tool mutation-testing paper fits v1.1 well: characterize/propose/correlate/recommend, pop: for the 794 programs, 1,475 commits and 284 hand-analysed mutants, coded: for the author consensus and the one-person analysis, and one stat: line carry every RQ with zero checker warnings; what remains missing is descriptive statistics (median/IQR/SD ride as argument words), a 'significant, magnitude unreported' value, ratio units, part-of-count refinement, and within-system comparisons across an argument value; the tool's own text-vs-figure disagreement on phase runtimes is flagged with '!'."
+}

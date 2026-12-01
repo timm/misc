@@ -1,0 +1,40 @@
+{
+  "paper_id": "eurosys2022-vmsh",
+  "pairs": [
+    {"claim1": "C1", "bob": "C4", "relation": "⊭", "direction": "-",
+     "reason": "Both carry count(VMSH)=4 hypervisors and =6 LTS kernels from T1, but claim1 drops the condition bob needs for Firecracker (support(VMSH)=yes | seccomp=disabled, p687 l8-10) and never states support(VMSH)=no | Cloud Hypervisor; both sides also carry one vague count atom ('wide range' / 'all current LTS')."},
+    {"claim1": "C2", "bob": "C1", "relation": "⊭", "direction": "-",
+     "reason": "claim1's slowdown(vs(qemu-blk+VMSH, qemu-blk)) = 'no slowdown' drops mode=ioregionfd, which bob's same-as atoms require, and bob's slowdown = 1.5× (throughput, read) and = 6× (iops) under mode=wrap_syscall contradict it."},
+    {"claim1": "C2", "bob": "C6", "relation": "⊨", "direction": "bob⊨claim1",
+     "reason": "bob's slowdown(vs(vmsh-blk, qemu-blk)) = 1.5× ±0.6 (mean) plus ≤ 3.7× (fio 2MB) entail claim1's slowdown = 1.5× mean on Phoronix."},
+    {"claim1": "C2", "bob": "C7", "relation": "silent", "direction": "-",
+     "reason": "claim1 cites F6/E5 but has no atom on overhead(vs(vmsh-blk, qemu-blk)) or vs qemu-9p under fio (94%/7%/14%/7×, 'halved'); those measure/subject pairs appear only in bob."},
+    {"claim1": "C2", "bob": "C8", "relation": "silent", "direction": "-",
+     "reason": "claim1 lists E6/F7 among its experiments but states no atom on latency(vmsh-console) or latency(vs(vmsh-console, ssh)); bob has ≈ 0.9 ms and ≈ 0.1× human-eye."},
+    {"claim1": "C3", "bob": "C5", "relation": "⊨", "direction": "bob⊨claim1",
+     "reason": "bob's count(native)=0, count(qemu-blk)=3, count(vmsh-blk)=3 failed of 619 and count(vs(vmsh-blk, qemu-blk, native))=0 regressions entail claim1's vague correctness(vmsh-blk)='robust' | xfstests."},
+    {"claim1": "C3", "bob": "C2", "relation": "⊨", "direction": "bob⊨claim1",
+     "reason": "Same size(vs(lightweight VM image, top-40 Docker images)) = -60% mean; bob adds the per-image range ∈ [-97%, -50%] and count = 3 images with reduction<10% (which conflict with each other internally, not with claim1) and the abstract's looser ≥ -60%."},
+    {"claim1": "C3", "bob": "C3", "relation": "⊨", "direction": "bob⊨claim1",
+     "reason": "Same count(VMSH) = 3 use-cases; bob adds per-use-case support atoms with conditions (vHive/Firecracker, agent=none/attached-while-running, Alpine Linux) and a vague overhead(VMSH)='without interfering' that claim1:C3 never states."}
+  ],
+  "claim1_only": [],
+  "bob_only": ["C9"],
+  "vague_atoms": [
+    {"source": "claim1", "claim": "C1", "atom": "count(VMSH) = \"wide range\" hypervisors"},
+    {"source": "claim1", "claim": "C2", "atom": "slowdown(vs(qemu-blk+VMSH, qemu-blk)) = \"no slowdown\" | workload=fio"},
+    {"source": "claim1", "claim": "C3", "atom": "correctness(VMSH) = \"correct and functional\""},
+    {"source": "claim1", "claim": "C3", "atom": "correctness(vmsh-blk) = \"robust\" | workload=xfstests"},
+    {"source": "bob", "claim": "C1", "atom": "overhead(vs(qemu-blk+VMSH, qemu-blk)) = \"no overhead\""},
+    {"source": "bob", "claim": "C1", "atom": "throughput(vs(qemu-blk+VMSH, qemu-blk)) = \"same-as(qemu-blk)\" | workload=fio, mode=ioregionfd, bs=256KiB"},
+    {"source": "bob", "claim": "C1", "atom": "iops(vs(qemu-blk+VMSH, qemu-blk)) = \"same-as(qemu-blk)\" | workload=fio, mode=ioregionfd, bs=4KiB"},
+    {"source": "bob", "claim": "C3", "atom": "overhead(VMSH) = \"without interfering with VM execution\" | context=use-cases"},
+    {"source": "bob", "claim": "C4", "atom": "count(VMSH) = \"all current LTS\" kernels"},
+    {"source": "bob", "claim": "C8", "atom": "latency(vs(vmsh-console, ssh)) = \"very similar\""},
+    {"source": "bob", "claim": "C9", "atom": "support(VMSH) = \"hypervisor-independent\" | hypervisor=KVM"},
+    {"source": "bob", "claim": "C9", "atom": "overhead(VMSH) = \"no limitations on guest application or spawned service\""},
+    {"source": "bob", "claim": "C9", "atom": "support(VMSH) = \"non-cooperative attach\" | hypervisor=KVM"}
+  ],
+  "summary": {"claim1_n": 3, "bob_n": 9, "equiv": 0, "entails": 4, "conflict": 2, "silent_claim1": 3, "silent_bob": 0},
+  "notes": "The appendix states 'no slowdown' and 'wide range' without the conditions the body attaches (mode=ioregionfd for no-slowdown, seccomp=disabled for Firecracker) and gives only one number (60%, via E7) where the body gives xfstests 619/3/3, fio 94%/7%/14%/7×/'halved', console 0.9 ms, the 1.5×±0.6 spread and the 50-97% range with 3 images <10%; the body says nothing the appendix contradicts except that its own fio numbers ('halved' vs 7%/14%) and size range (50-97% vs <10%) disagree internally, and the appendix alone records experiment runtimes and the ioregionfd patch as optional."
+}

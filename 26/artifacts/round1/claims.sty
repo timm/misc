@@ -1,0 +1,19 @@
+% claims.sty -- K = main result, C = claim, evidence id = \label = make target.
+\RequirePackage{hyperref}
+\makeatletter
+\newcommand\@refs[2]{\def\@sep{}\@for\@x:=#2\do{\@sep#1{\@x}\def\@sep{, }}}
+\newcommand\@ev[1]{\autoref{#1} (\texttt{make #1})}
+\def\@repo{}
+% \artifact{url}      -- once; repo whose Makefile has an `install` target
+\newcommand\artifact[1]{\gdef\@repo{#1}\par\noindent\textbf{[Artifact]}~\url{#1}~(\texttt{make install})\par}
+% \result{K1}{text}   -- in the contributions list
+\newcommand\result[2]{\def\@currentlabel{#1}\label{#1}\textbf{[#1]}~#2}
+% \claim{C1}{K1,K2}{apfd,churn}{text using AND OR NOT UNLESS BECAUSE MORE..LESS}
+\newcommand\claim[4]{\begin{quote}\def\@currentlabel{#1}\label{#1}%
+  \textbf{[#1: \@refs\ref{#2}; \@refs\@ev{#3}]}~\textit{#4}\end{quote}}
+% \wording{C1}        -- ends another sentence that states claim C1
+\newcommand\wording[1]{\textsuperscript{(\ref{#1})}}
+% \code{src/x.py}{40-72} -- footnote link to those lines of the artifact
+\def\@ln#1-#2-#3\@nil{L#1\ifx\relax#2\relax\else-L#2\fi}  % 40-72 -> L40-L72
+\newcommand\code[2]{\footnote{\href{\@repo/blob/main/#1\#\@ln#2--\@nil}{code: \texttt{\detokenize{#1}} L#2}}}
+\makeatother

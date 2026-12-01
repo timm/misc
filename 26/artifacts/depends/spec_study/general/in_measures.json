@@ -1,0 +1,2905 @@
+[
+ {
+  "measure": "accuracy",
+  "count": 106,
+  "local_family": [
+   "detection",
+   "diagnosis",
+   "effectiveness"
+  ],
+  "papers": 8,
+  "examples": [
+   "accuracy(reviewer-recommendation, top1, abtest, n=82k-diffs, RevRecV2) = +9.14 pp vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "accuracy(reviewer-recommendation, top3, abtest, RevRecV2) = +14.19 pp vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "accuracy(reviewer-recommendation, top1, abtest, RevRecWL) = -4.90 pp vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "coverage",
+  "count": 67,
+  "local_family": [
+   "analysis",
+   "exploration",
+   "fuzzing",
+   "harness",
+   "proof"
+  ],
+  "papers": 6,
+  "examples": [
+   "coverage(reviewer-recommendation, abtest, RevRecV2) = +9.00 % vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "coverage(blocks, median, 96h, coverage-set, DyMAFuzz) \u2264 +122 % vs MultiFuzz, MultiFuzzDICE, SEmu  [testing: tool, firmware fuzzing]",
+   "coverage(blocks, median, 96h, coverage-set, n=14, DyMAFuzz) > 0 % vs MultiFuzz  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "measure": "success-rate",
+  "count": 60,
+  "local_family": [
+   "detection",
+   "harness",
+   "proving",
+   "technique"
+  ],
+  "papers": 4,
+  "examples": [
+   "success-rate(repair, compilation, llm, typeless-cast, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "success-rate(theorem, coq, pop=CoqGym100, Cobblestone) = 48% vs CoqHammer, Proverbot9001, ChainOfThought, LinearRegen  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "success-rate(theorem, coq, pop=Wigderson100, Cobblestone) = 38% vs CoqHammer, Proverbot9001, ChainOfThought, LinearRegen  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "share",
+  "count": 49,
+  "local_family": [
+   "challenges",
+   "correctness",
+   "dataset",
+   "debugging",
+   "defects",
+   "definition",
+   "detection",
+   "effectiveness",
+   "features",
+   "flakiness",
+   "localization"
+  ],
+  "papers": 14,
+  "examples": [
+   "share(values, mmio-writable, ram-pointer, mcu=stm32f0) < 0.001 %  [testing: tool, firmware fuzzing]",
+   "share(executions, production, tested, ETest) ?  [testing: test-suite evolution]",
+   "share(generated, flaky, {Gpt4o,Mistral}) depends-on project  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "measure": "count",
+  "count": 44,
+  "local_family": [
+   "complexity",
+   "dataset",
+   "flakiness",
+   "harness",
+   "proving",
+   "testing"
+  ],
+  "papers": 11,
+  "examples": [
+   "count(test-cases, generated, Citywalk) = 2785 vs CodeGeeX4, DeepSeekV3, GPT35, GPT4o, HITS  [testing: LLM tool, unit test generation]",
+   "count(test-cases, generated, Citywalk) = 2785 vs ChatTester, TestPilot  [testing: LLM tool, unit test generation]",
+   "count(generated, flaky, Mistral) > ? vs Gpt4o  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "measure": "runtime",
+  "count": 42,
+  "local_family": [
+   "efficiency",
+   "overhead",
+   "runtime"
+  ],
+  "papers": 3,
+  "examples": [
+   "runtime(mutation, python, per-mutant, PyTation) \u2248 25.2 s/mutant vs CosmicRay  [testing: mutation testing, Python]",
+   "runtime(mutation, python, parallel, {PyTation, CosmicRay}) ?  [testing: mutation testing, Python]",
+   "runtime(mutation-testing, dafny, per-file, phase=generation, MutDafny) \u2248 1\u00d7 vs MutDafny[analysis]  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "measure": "f1",
+  "count": 35,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "f1(derailment, derailed, theta=0.3, LtM[qwen]) = +0.154 vs Hua  [human: prediction model (conversation derailment)]",
+   "f1(derailment, derailed, theta=0.3, LtM[qwen]) = +0.321 vs CRAFT  [human: prediction model (conversation derailment)]",
+   "f1(derailment, derailed, theta=0.3, LtM[llama]) = +0.045 vs Hua  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "measure": "odds",
+  "count": 32,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "odds(selection, team) depends-on demographics  [human: controlled LLM experiment (bias)]",
+   "odds(selection, team, pronouns=they-them) < 1\u00d7 vs he-him  [human: controlled LLM experiment (bias)]",
+   "odds(selection, team, pronouns=she-her) < 1\u00d7 vs he-him  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "time",
+  "count": 32,
+  "local_family": [
+   "cost",
+   "difficulty",
+   "efficiency",
+   "overhead",
+   "performance"
+  ],
+  "papers": 6,
+  "examples": [
+   "time(train, CREME) = 5.3 s vs DINM, LoRA, ROME  [ai4se: model editing, code-LLM robustness]",
+   "time(test, CREME) = 3.0 s vs SelfDenoising, LoRA, ROME, DINM  [ai4se: model editing, code-LLM robustness]",
+   "time(localization, CREME[lite]) ?  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "fail-to-pass",
+  "count": 26,
+  "local_family": [
+   "repair"
+  ],
+  "papers": 1,
+  "examples": [
+   "fail-to-pass(pop=Human, k=1, {Abstention,Validation}) \u2264 +15 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "fail-to-pass(pop=Human, k=1, Abstention) = +13 pp vs Validation[binary]  [ai4se: industrial LLM policy, agentic program repair]",
+   "fail-to-pass(pop=Human, k=1, Validation[p90]) = +15 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "wins",
+  "count": 26,
+  "local_family": [
+   "detection",
+   "proving"
+  ],
+  "papers": 4,
+  "examples": [
+   "wins(pass1, perturbed, CREME) = 7/8 vs LoRA, ROME, DINM, SelfDenoising  [ai4se: model editing, code-LLM robustness]",
+   "wins(pass1, perturbed, CREME) = 8/8 vs Base  [ai4se: model editing, code-LLM robustness]",
+   "wins(grir, perturbed, CREME) = 7/8 vs LoRA, ROME, DINM  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "effort",
+  "count": 25,
+  "local_family": [
+   "dataset",
+   "effort",
+   "practice"
+  ],
+  "papers": 7,
+  "examples": [
+   "effort(review, load-balancing, GroupReview) ?  [human: MSR quantitative (Mozilla review data)]",
+   "effort(review, training, GroupReview) ?  [human: MSR quantitative (Mozilla review data)]",
+   "effort(review, visibility, GroupReview) ?  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "measure": "risk",
+  "count": 24,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "risk(assignment, task) depends-on demographics  [human: controlled LLM experiment (bias)]",
+   "risk(assignment, task, clerical, pronouns=she-her) > 1\u00d7 vs he-him  [human: controlled LLM experiment (bias)]",
+   "risk(assignment, task, clerical, country=ng) > 1\u00d7 vs us  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "mcc",
+  "count": 23,
+  "local_family": [
+   "quality"
+  ],
+  "papers": 1,
+  "examples": [
+   "mcc(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +61% vs ZeroShotCoT  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "mcc(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +72% vs Vanilla  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "mcc(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +106% vs Tester  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "measure": "theorems",
+  "count": 23,
+  "local_family": [
+   "effectiveness"
+  ],
+  "papers": 1,
+  "examples": [
+   "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = +19.8 % vs Diva  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = +51.2 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = 3937 vs max{ProofCoop[local], ProofCoop[sharing], ProofCoop[stack], ProofCoop[voting], ProofCoop[bidding]}  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "latency",
+  "count": 20,
+  "local_family": [
+   "cost",
+   "overhead"
+  ],
+  "papers": 9,
+  "examples": [
+   "latency(review, accept, GroupReview) \u2248 0 s vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "latency(review, accept, firefox, GroupReview) = -12533 s vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "latency(review, accept, firefox, GroupReview[mixed]) = -4973 s vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "measure": "tokens",
+  "count": 20,
+  "local_family": [
+   "cost",
+   "overhead"
+  ],
+  "papers": 5,
+  "examples": [
+   "tokens(generation, focal-method, Citywalk) = 5726 vs HITS, DeepSeekV3, GPT4o, CodeGeeX4, ChatTester, GPT35, TestPilot  [testing: LLM tool, unit test generation]",
+   "tokens(classification, query, {GPT35Turbo, GPT4Turbo, ETest}) \u2248 1\u00d7 vs Llama3  [testing: test-suite evolution]",
+   "tokens(prompt, fl, size=shortest25) < 1876  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "measure": "speedup",
+  "count": 20,
+  "local_family": [
+   "efficiency",
+   "runtime"
+  ],
+  "papers": 3,
+  "examples": [
+   "speedup(collision, discovery, clip=10s, nrp=4, Foresee) = 1.42\u00d7 vs SelfOracle  [testing: CPS/ML testing, autonomous driving]",
+   "speedup(collision, discovery, clip=10s, nrp=4, Foresee) = 2.49\u00d7 vs Random  [testing: CPS/ML testing, autonomous driving]",
+   "speedup(sat, linux, Optimal) \u2264 10\u00d7 vs Current  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "csr",
+  "count": 18,
+  "local_family": [
+   "correctness",
+   "generation"
+  ],
+  "papers": 2,
+  "examples": [
+   "csr(unit-test, cpp, Citywalk) = 83.39% vs GPT4o, CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]",
+   "csr(unit-test, cpp, Citywalk) = +51.55 pp vs GPT4o  [testing: LLM tool, unit test generation]",
+   "csr(unit-test, cpp, GPT4o) = 31.84% vs CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "grir",
+  "count": 17,
+  "local_family": [
+   "robustness"
+  ],
+  "papers": 1,
+  "examples": [
+   "grir(perturbed, CREME) = 0.3687 vs LoRA, ROME, DINM  [ai4se: model editing, code-LLM robustness]",
+   "grir(perturbed, CREME) = +41 % vs LoRA  [ai4se: model editing, code-LLM robustness]",
+   "grir(perturbed, model=qwencoder, pop=MBPP, type=d2, CREME) = 0.5120 vs LoRA, ROME, DINM  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "failures",
+  "count": 16,
+  "local_family": [
+   "effectiveness",
+   "failures"
+  ],
+  "papers": 2,
+  "examples": [
+   "failures(collision, near-miss, Foresee) ? vs Random, SelfOracle  [testing: CPS/ML testing, autonomous driving]",
+   "failures(collision, near-miss, clip=10s, nrp=4, Foresee) = +128.70% vs Random  [testing: CPS/ML testing, autonomous driving]",
+   "failures(collision, near-miss, interfuser, clip=10s, nrp=4, Foresee) = +186.69% vs Random  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "measure": "covl",
+  "count": 15,
+  "local_family": [
+   "coverage"
+  ],
+  "papers": 1,
+  "examples": [
+   "covl(unit-test, cpp, Citywalk) = 44.46% vs GPT4o, CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]",
+   "covl(unit-test, cpp, Citywalk) = +24.78 pp vs GPT4o  [testing: LLM tool, unit test generation]",
+   "covl(unit-test, cpp, plugin) increasing-in parameters  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "covb",
+  "count": 14,
+  "local_family": [
+   "coverage"
+  ],
+  "papers": 1,
+  "examples": [
+   "covb(unit-test, cpp, Citywalk) = 37.70% vs GPT4o, CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]",
+   "covb(unit-test, cpp, Citywalk) = +21.55 pp vs GPT4o  [testing: LLM tool, unit test generation]",
+   "covb(unit-test, cpp, plugin) increasing-in parameters  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "trust",
+  "count": 14,
+  "local_family": [
+   "definition"
+  ],
+  "papers": 2,
+  "examples": [
+   "trust(warnings, general, Holmes) ?  [testing: debugging, probabilistic programs]",
+   "trust(warnings, during-inference, Holmes) ? vs Holmes[after-inference]  [testing: debugging, probabilistic programs]",
+   "trust(warnings, misguided, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "icomp-rate",
+  "count": 14,
+  "local_family": [
+   "translation"
+  ],
+  "papers": 1,
+  "examples": [
+   "icomp-rate(c-to-rust, project-level, c2rbench, pop=C2RProjects, n=6, EvoC2Rust[deepseek]) = 93.84 % vs C2Rust  [ai4se: tool, project-level code translation]",
+   "icomp-rate(c-to-rust, project-level, mean-benchmarks, EvoC2Rust[deepseek]) ? vs C2Rust, C2SaferRust  [ai4se: tool, project-level code translation]",
+   "icomp-rate(c-to-rust, project-level, mean-benchmarks, EvoC2Rust[deepseek]) = +17.24 pp vs Tymcrat  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "added-value",
+  "count": 14,
+  "local_family": [
+   "proving"
+  ],
+  "papers": 1,
+  "examples": [
+   "added-value(theorem, coq, pop=CoqGym100, Cobblestone) = 54.5% vs {CoqHammer, Proverbot9001, Tactician}  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "added-value(theorem, coq, pop=Wigderson100, Cobblestone) = 25.0% vs {CoqHammer, Proverbot9001, Tactician}  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "added-value(theorem, coq, pop=PnVRocqLib100, Cobblestone) = 40.0% vs {CoqHammer, Proverbot9001, Tactician}  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "bias",
+  "count": 12,
+  "local_family": [
+   "bias"
+  ],
+  "papers": 2,
+  "examples": [
+   "bias(llm, team-composition, task-allocation) depends-on demographics  [human: controlled LLM experiment (bias)]",
+   "bias(llm, team-composition, task-allocation, stereotypes) ?  [human: controlled LLM experiment (bias)]",
+   "bias(llm, team-composition, task-allocation) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "recall",
+  "count": 12,
+  "local_family": [
+   "detection"
+  ],
+  "papers": 5,
+  "examples": [
+   "recall(derailment, raman, LtM) decreasing-in theta  [human: prediction model (conversation derailment)]",
+   "recall(dma, detection, unit-tests, n=32, DyMAFuzz) = 100 % vs DICE  [testing: tool, firmware fuzzing]",
+   "recall(classification, scenarios, need-test, ETest) = -0.01 vs FASTpp  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "measure": "technique",
+  "count": 12,
+  "local_family": [
+   "technique"
+  ],
+  "papers": 6,
+  "examples": [
+   "technique(mutation, python, hybrid, PyTation) ?  [testing: mutation testing, Python]",
+   "technique(deobfuscation, javascript, string, obfuscator-io, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "technique(deobfuscation, javascript, jsir, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "support",
+  "count": 12,
+  "local_family": [
+   "design",
+   "generality",
+   "guarantee"
+  ],
+  "papers": 6,
+  "examples": [
+   "support(mutation-testing, verification-aware-languages, MutDafny) ?  [testing: formal, mutation of specifications]",
+   "support(inference-class, vi, Holmes) ?  [testing: debugging, probabilistic programs]",
+   "support(ppl, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "pass1",
+  "count": 12,
+  "local_family": [
+   "robustness"
+  ],
+  "papers": 1,
+  "examples": [
+   "pass1(perturbed, CREME) = +63 % vs Base, LoRA, ROME, DINM, SelfDenoising  [ai4se: model editing, code-LLM robustness]",
+   "pass1(perturbed, CREME) = +64 % vs Base  [ai4se: model editing, code-LLM robustness]",
+   "pass1(perturbed, CREME) \u2208 [+38, +108] % vs Base  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "epr",
+  "count": 11,
+  "local_family": [
+   "correctness"
+  ],
+  "papers": 1,
+  "examples": [
+   "epr(unit-test, cpp, Citywalk) = 73.35% vs GPT4o, CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]",
+   "epr(unit-test, cpp, Citywalk) = +43.76 pp vs GPT4o  [testing: LLM tool, unit test generation]",
+   "epr(unit-test, cpp, plugin) increasing-in parameters  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "time-to-coverage",
+  "count": 11,
+  "local_family": [
+   "exploration",
+   "fuzzing"
+  ],
+  "papers": 2,
+  "examples": [
+   "time-to-coverage(blocks, 99pct-of-final, midi-synth, {DyMAFuzz, MultiFuzz, MultiFuzzDICE, SEmu}) < 15 min  [testing: tool, firmware fuzzing]",
+   "time-to-coverage(fuzzbench, baseline-final, MuoFuzz) = 15.0 h vs AFLpp  [testing: empirical study, fuzzing]",
+   "time-to-coverage(fuzzbench, baseline-final, curl, MuoFuzz) = 15.8 h vs AFLpp  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "measure": "selection",
+  "count": 11,
+  "local_family": [
+   "antecedents"
+  ],
+  "papers": 1,
+  "examples": [
+   "selection(antecedent=accuracy, pop=Practitioners) > ? vs antecedent=robustness, antecedent=controllability, antecedent=interpretability, antecedent=ethicality, antecedent=source-reputation, antecedent=workflow-integration, antecedent=endorsement, antecedent=community-engagement  [ai4se: survey and qualitative, trust in LLMs]",
+   "selection(antecedent, class=model, pop=Practitioners) > ? vs class=hci  [ai4se: survey and qualitative, trust in LLMs]",
+   "selection(antecedent, class=model, pop=Practitioners) independent-of task  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "turnover",
+  "count": 10,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "turnover(intention) depends-on {satisfaction, worklife, embeddedness}  [human: survey + PLS-SEM (turnover)]",
+   "turnover(intention) decreasing-in satisfaction  [human: survey + PLS-SEM (turnover)]",
+   "turnover(intention) decreasing-in embeddedness  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "measure": "cost",
+  "count": 10,
+  "local_family": [
+   "cost",
+   "overhead",
+   "proof"
+  ],
+  "papers": 6,
+  "examples": [
+   "cost(generation, focal-method, Citywalk) \u2248 +0.03 usd vs TestPilot  [testing: LLM tool, unit test generation]",
+   "cost(compute, futile-attempts, Abstention) ?  [ai4se: industrial LLM policy, agentic program repair]",
+   "cost(llm, queries, production, CASCADE[yara]) ? vs CASCADE  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "resolved",
+  "count": 10,
+  "local_family": [
+   "correctness"
+  ],
+  "papers": 1,
+  "examples": [
+   "resolved(plausible, verified, validation=all, {CodeStory,LearnByInteract,OpenHands}) = -4.5 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, validation=all, CodeStory) = -5.2 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, validation=all, LearnByInteract) = -4.6 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "measure": "workload",
+  "count": 9,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "workload(developers, genai, GenAI) depends-on none  [human: survey + structural equation model]",
+   "workload(reviewer, top1, abtest, n=28k-authors, RevRecWL) = -18.06 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]",
+   "workload(reviewer, top1, backtest, n=1.2M-diffs, RevRecWL[timespent]) = -72.79 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "size",
+  "count": 9,
+  "local_family": [
+   "dataset",
+   "efficiency",
+   "proof",
+   "robustness"
+  ],
+  "papers": 6,
+  "examples": [
+   "size(dma, buffer, inferred, DyMAFuzz) depends-on debug-symbols  [testing: tool, firmware fuzzing]",
+   "size(test-suite, augmented, ETest) ?  [testing: test-suite evolution]",
+   "size(dataset, failures, Foresee) > 609 failures  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "measure": "burnout",
+  "count": 8,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "burnout(developers, genai, GenAI) increasing-in job-demands  [human: survey + structural equation model]",
+   "burnout(developers, genai, GenAI) increasing-in workload  [human: survey + structural equation model]",
+   "burnout(developers, genai, GenAI) increasing-in organizational-pressure  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "satisfaction",
+  "count": 8,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "satisfaction(job) depends-on {worklife, socio-attitude, tech-attitude, quality, extraversion, conscientiousness, neuroticism}  [human: survey + PLS-SEM (turnover)]",
+   "satisfaction(job) increasing-in quality  [human: survey + PLS-SEM (turnover)]",
+   "satisfaction(job) increasing-in worklife  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "measure": "precision",
+  "count": 8,
+  "local_family": [
+   "harness"
+  ],
+  "papers": 5,
+  "examples": [
+   "precision(derailment, raman, LtM) increasing-in theta  [human: prediction model (conversation derailment)]",
+   "precision(classification, scenarios, need-test, ETest) = +0.22 vs FASTpp  [testing: test-suite evolution]",
+   "precision(variables, types, Dyels) independent-of low-level  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "measure": "accept",
+  "count": 8,
+  "local_family": [
+   "repair"
+  ],
+  "papers": 1,
+  "examples": [
+   "accept(pop=Npe, k=1, Validation[binary]) \u2248 +0 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "accept(pop=Npe, k=1, Validation[p75]) = +8 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "accept(pop=Npe, k=1, Validation[p90]) = +24 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "correct",
+  "count": 8,
+  "local_family": [
+   "generation"
+  ],
+  "papers": 1,
+  "examples": [
+   "correct(codegen, cococlanel, feedback, llm, pop=Problems, n=100, HoarePrompt) = +12.7% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "correct(codegen, cococlanel, feedback, llm, pop=Problems, n=100, HoarePrompt) \u2208 [12, 14]% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "correct(codegen, cococlanel, feedback, llm=llama70b, pop=Problems, n=100, HoarePrompt) = 33% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "measure": "rate",
+  "count": 7,
+  "local_family": [
+   "effectiveness",
+   "testing"
+  ],
+  "papers": 3,
+  "examples": [
+   "rate(second-person, derailment, derailed) = +16.8% vs Regular  [human: prediction model (conversation derailment)]",
+   "rate(negation, derailment, derailed) = +14.9% vs Regular  [human: prediction model (conversation derailment)]",
+   "rate(wh-question, derailment, derailed) = +13.2% vs Regular  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "measure": "contribution",
+  "count": 7,
+  "local_family": [
+   "contribution"
+  ],
+  "papers": 2,
+  "examples": [
+   "contribution(component, feature-mapping, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "contribution(component, repair-chain, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "contribution(component, rule-based-repair, EvoC2Rust) ?  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "gap",
+  "count": 6,
+  "local_family": [
+   "bias"
+  ],
+  "papers": 2,
+  "examples": [
+   "gap(accessibility, mobile, developers, perception, practice) ?  [human: interview study (accessibility)]",
+   "gap(accuracy, fl, top1, pop=Defects4J, GPT4oMini) independent-of prompt-length  [ai4se: empirical bias study, input order]",
+   "gap(accuracy, fl, GPT4oMini) increasing-in segment-size  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "measure": "detections",
+  "count": 6,
+  "local_family": [
+   "detection"
+  ],
+  "papers": 3,
+  "examples": [
+   "detections(dma, detection, integrated, missed-by-baseline, DyMAFuzz) = 6 vs DICE  [testing: tool, firmware fuzzing]",
+   "detections(transactions, malicious, control-flows, function-level) ?  [formal: smart-contract security, control-flow integrity enforcement]",
+   "detections(rv, evolution-aware, violations, new, FineMOP) = 99.68 % vs Ps1c  [formal: runtime verification, evolution-aware spec re-monitoring]"
+  ]
+ },
+ {
+  "measure": "time-to-bug",
+  "count": 6,
+  "local_family": [
+   "bug-finding",
+   "fuzzing"
+  ],
+  "papers": 2,
+  "examples": [
+   "time-to-bug(dma, dice-benchmark, median, DyMAFuzz) \u2264 5 min vs DICE  [testing: tool, firmware fuzzing]",
+   "time-to-bug(dma, dice-benchmark, median, midi-synth, free-on-global, DyMAFuzz) = 1 min vs DICE  [testing: tool, firmware fuzzing]",
+   "time-to-bug(dma, dice-benchmark, median, modbus, buffer-overread, DyMAFuzz) = 5 min vs DICE  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "measure": "throughput",
+  "count": 6,
+  "local_family": [
+   "cost",
+   "efficiency",
+   "technique"
+  ],
+  "papers": 4,
+  "examples": [
+   "throughput(hooks, executions, 12h, non-dma, n=6, DyMAFuzz) \u2208 [-8, +7] % vs DyMAFuzz[unhooked]  [testing: tool, firmware fuzzing]",
+   "throughput(hooks, executions, 12h, non-dma, DyMAFuzz[unoptimised]) \u2208 [-72, -35] % vs DyMAFuzz[unhooked]  [testing: tool, firmware fuzzing]",
+   "throughput(collision, discovery, interfuser, clip=6s, nrp=4, Foresee) = +269.76% vs Exhaustive  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "measure": "delta",
+  "count": 6,
+  "local_family": [
+   "fuzzing"
+  ],
+  "papers": 1,
+  "examples": [
+   "delta(r2, interesting-inputs, mutator-pair, adjusted, re2, AFLpp) = +0.226 vs Additive  [testing: empirical study, fuzzing]",
+   "delta(r2, interesting-inputs, mutator-pair, adjusted, json, AFLpp) = +0.220 vs Additive  [testing: empirical study, fuzzing]",
+   "delta(r2, interesting-inputs, mutator-pair, adjusted, curl, AFLpp) = +0.142 vs Additive  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "measure": "solved",
+  "count": 6,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "solved(issues, taskB, Holmes) = 69.45% vs Baseline  [testing: debugging, probabilistic programs]",
+   "solved(issues, taskC, Holmes) = 75.00% vs Baseline  [testing: debugging, probabilistic programs]",
+   "solved(issues, taskA, Holmes) = ns vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "overhead",
+  "count": 6,
+  "local_family": [
+   "design",
+   "efficiency"
+  ],
+  "papers": 4,
+  "examples": [
+   "overhead(inference, communication, Holmes) ?  [testing: debugging, probabilistic programs]",
+   "overhead(gas, benchmark=hyperithm, pop=HyperithmTx, n=166, CrossGuard) = 0.22 % vs SphereX  [formal: smart-contract security, control-flow integrity enforcement]",
+   "overhead(rv, relative, rts-comparison, FineMOP[best,c1]) = 5.8 \u00d7 vs JavaMOP, JavaMOP[starts], JavaMOP[finestarts], JavaMOP[ekstazi], JavaMOP[fineekstazi]  [formal: runtime verification, evolution-aware spec re-monitoring]"
+  ]
+ },
+ {
+  "measure": "fpr",
+  "count": 6,
+  "local_family": [
+   "quality"
+  ],
+  "papers": 2,
+  "examples": [
+   "fpr(validation, pop=Human, Validation[nospec,binary]) = 0.64 vs Validation[binary]  [ai4se: industrial LLM policy, agentic program repair]",
+   "fpr(validation, pop=Human, Validation[binary]) = 0.28 vs Validation[nospec,binary]  [ai4se: industrial LLM policy, agentic program repair]",
+   "fpr(validation, pop=Human, Validation[p75]) = 0.13 vs Validation[nospec,p75]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "acc-rate",
+  "count": 6,
+  "local_family": [
+   "translation"
+  ],
+  "papers": 1,
+  "examples": [
+   "acc-rate(c-to-rust, project-level, mean-benchmarks, EvoC2Rust[deepseek]) = +14.32 pp vs Tymcrat  [ai4se: tool, project-level code translation]",
+   "acc-rate(c-to-rust, project-level, mean-benchmarks, EvoC2Rust[deepseek]) \u2208 [14.32, 44.79] pp vs Tymcrat, SelfRepair, DirectPrompting  [ai4se: tool, project-level code translation]",
+   "acc-rate(c-to-rust, project-level, vivobench, pop=VivoProjects, n=19, EvoC2Rust[deepseek]) \u2208 [7.57, 46.30] pp vs Tymcrat, SelfRepair, DirectPrompting  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "safe-rate",
+  "count": 6,
+  "local_family": [
+   "translation"
+  ],
+  "papers": 1,
+  "examples": [
+   "safe-rate(c-to-rust, project-level, mean-benchmarks, EvoC2Rust[deepseek]) = +43.59 pp vs C2SaferRust  [ai4se: tool, project-level code translation]",
+   "safe-rate(c-to-rust, project-level, mean-benchmarks, EvoC2Rust[deepseek]) \u2208 [43.59, 96.79] pp vs C2SaferRust, C2Rust  [ai4se: tool, project-level code translation]",
+   "safe-rate(c-to-rust, project-level, EvoC2Rust[deepseek]) ? vs SelfRepair, Tymcrat, DirectPrompting  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "steps",
+  "count": 6,
+  "local_family": [
+   "efficiency"
+  ],
+  "papers": 1,
+  "examples": [
+   "steps(proof-synthesis, coq, search, per-proof) ?  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "steps(proof-synthesis, coq, test500, per-proof, pop=Test500, ProofCoop[voting]) = -20.5 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "steps(proof-synthesis, coq, test500, per-proof, pop=Test500, ProofCoop[bidding]) = -12.9 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "improvement",
+  "count": 6,
+  "local_family": [
+   "effectiveness"
+  ],
+  "papers": 1,
+  "examples": [
+   "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[stack]) decreasing-in models vs Diva  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[voting]) decreasing-in models vs Diva  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[bidding]) decreasing-in models vs Diva  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "clicks",
+  "count": 5,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "clicks(reviewer-recommendation, abtest, RevRecV2) = +27.4 % vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "clicks(reviewer-recommendation, abtest, RevRecV2) decreasing-in latency  [human: tool + industrial deployment (reviewer recommendation)]",
+   "clicks(reviewer-recommendation, abtest, RevRecWL) \u2248 0 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "auc",
+  "count": 5,
+  "local_family": [
+   "efficiency"
+  ],
+  "papers": 1,
+  "examples": [
+   "auc(collision, time, clip=10s, nrp=4, Foresee) ? vs SelfOracle, Random  [testing: CPS/ML testing, autonomous driving]",
+   "auc(collision, time, interfuser, clip=10s, nrp=4, Foresee) = 1.44\u00d7 vs SelfOracle  [testing: CPS/ML testing, autonomous driving]",
+   "auc(collision, time, interfuser, clip=10s, nrp=4, Foresee) = 2.62\u00d7 vs Random  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "measure": "test-rate",
+  "count": 5,
+  "local_family": [
+   "translation"
+  ],
+  "papers": 1,
+  "examples": [
+   "test-rate(c-to-rust, module-level, EvoC2Rust) correlates-with fcomp-rate  [ai4se: tool, project-level code translation]",
+   "test-rate(c-to-rust, module-level, EvoC2Rust) decreasing-in complexity  [ai4se: tool, project-level code translation]",
+   "test-rate(component, repair-chain, c2rbench, pop=C2RProjects, n=6, EvoC2Rust[deepseek,norepair13]) = -9.62 pp vs EvoC2Rust[deepseek]  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "fp-rate",
+  "count": 5,
+  "local_family": [
+   "quality"
+  ],
+  "papers": 1,
+  "examples": [
+   "fp-rate(transactions, benign, pop=Protocols, n=37, CrossGuard) decreasing-in heuristics  [formal: smart-contract security, control-flow integrity enforcement]",
+   "fp-rate(transactions, benign, pop=Protocols, n=37, delay, CrossGuard[feedback]) increasing-in delay  [formal: smart-contract security, control-flow integrity enforcement]",
+   "fp-rate(transactions, benign, pop=Popular, n=3, delay, CrossGuard[feedback]) increasing-in delay  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "measure": "learning-resources",
+  "count": 4,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "learning-resources(developers, genai, GenAI) increasing-in size  [human: survey + structural equation model]",
+   "learning-resources(developers, genai, GenAI) increasing-in seniority  [human: survey + structural equation model]",
+   "learning-resources(developers, genai, self-study, GenAI) decreasing-in size  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "regressions",
+  "count": 4,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "regressions(revision, GroupReview) < 1\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "regressions(revision, odds, firefox, GroupReview) = 0.70\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "regressions(revision, odds, firefox, GroupReview[mixed]) = 0.94\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "measure": "priority",
+  "count": 4,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "priority(satd) increasing-in negativity  [human: MSR + sentiment (SATD)]",
+   "priority(satd, negativity, perception=disagree) \u2248 1 odds-ratio vs Neutral  [human: MSR + sentiment (SATD)]",
+   "priority(satd, negativity, communicates-priority) ?  [human: MSR + sentiment (SATD)]"
+  ]
+ },
+ {
+  "measure": "embeddedness",
+  "count": 4,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "embeddedness(job) depends-on {worklife, justice, extraversion, conscientiousness, neuroticism}  [human: survey + PLS-SEM (turnover)]",
+   "embeddedness(job) increasing-in justice  [human: survey + PLS-SEM (turnover)]",
+   "embeddedness(job) increasing-in worklife  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "measure": "definition",
+  "count": 4,
+  "local_family": [
+   "contribution",
+   "trust"
+  ],
+  "papers": 3,
+  "examples": [
+   "definition(infrastructure, technical) ?  [human: questionnaire instrument development + validation (SIAS)]",
+   "definition(infrastructure, sociotechnical) ?  [human: questionnaire instrument development + validation (SIAS)]",
+   "definition(eer-improving-test-suite) ?  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "measure": "leakage",
+  "count": 4,
+  "local_family": [
+   "bias",
+   "validity"
+  ],
+  "papers": 2,
+  "examples": [
+   "leakage(training-data, unit-test) no-effect-on mutation-score  [testing: LLM tool, unit test generation]",
+   "leakage(training-data, unit-test) no-effect-on csr  [testing: LLM tool, unit test generation]",
+   "leakage(fl, top1, pop=Defects4J, GPT4oMini) \u2264 9 %  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "measure": "yield",
+  "count": 4,
+  "local_family": [
+   "effectiveness"
+  ],
+  "papers": 1,
+  "examples": [
+   "yield(collision, risky-point, clip=10s, Foresee) ? vs Proximity  [testing: CPS/ML testing, autonomous driving]",
+   "yield(collision, risky-point, interfuser, clip=10s, nrp=2, Foresee) = 3.3\u00d7 vs Proximity  [testing: CPS/ML testing, autonomous driving]",
+   "yield(collision, risky-point, interfuser, clip=10s, nrp=4, Foresee) = 3.8\u00d7 vs Proximity  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "measure": "transfer",
+  "count": 4,
+  "local_family": [
+   "flakiness"
+  ],
+  "papers": 1,
+  "examples": [
+   "transfer(injected, flaky, {Gpt4o,Mistral}) depends-on project  [testing: industrial empirical, flaky tests]",
+   "transfer(injected, flaky, hana, Gpt4o) = 0.88\u00d7 vs Mistral  [testing: industrial empirical, flaky tests]",
+   "transfer(injected, flaky, mysql, Gpt4o) = 0.72\u00d7 vs Mistral  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "measure": "hazard",
+  "count": 4,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "hazard(issue, detected, pooled, Holmes) = 30.35\u00d7 vs Baseline  [testing: debugging, probabilistic programs]",
+   "hazard(issue, detected, taskA, Holmes) = 7.13\u00d7 vs Baseline  [testing: debugging, probabilistic programs]",
+   "hazard(issue, detected, taskB, Holmes) = 9.11\u00d7 vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "pass-and-validation",
+  "count": 4,
+  "local_family": [
+   "repair"
+  ],
+  "papers": 1,
+  "examples": [
+   "pass-and-validation(pop=Human, k=1, Validation) decreasing-in aggressiveness  [ai4se: industrial LLM policy, agentic program repair]",
+   "pass-and-validation(pop=Human, k=1, Validation[binary]) = -2 pp vs NoFilter  [ai4se: industrial LLM policy, agentic program repair]",
+   "pass-and-validation(pop=Human, k=1, Validation[p75]) = -4 pp vs NoFilter  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "detection",
+  "count": 4,
+  "local_family": [
+   "detection"
+  ],
+  "papers": 1,
+  "examples": [
+   "detection(plausible, suspicious, n=877, PatchDiff) = 260/877 vs LIBRO  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "detection(plausible, suspicious, py310, pop=Compat, PatchDiff) = 56/133 vs Pynguin, CoverUp  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "detection(plausible, suspicious, pop=Sample300, PatchDiff) increasing-in llm-capability  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "measure": "robustness",
+  "count": 4,
+  "local_family": [
+   "contribution",
+   "detection",
+   "robustness"
+  ],
+  "papers": 3,
+  "examples": [
+   "robustness(prelude, obfuscator-io, code-format, Gemini[flash]) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "robustness(prelude, obfuscator-io, obfuscator-version, Gemini[flash]) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "robustness(editing, prompt-perturbation, CREME) ? vs ROME, DINM  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "errors",
+  "count": 4,
+  "local_family": [
+   "challenges",
+   "reliability"
+  ],
+  "papers": 2,
+  "examples": [
+   "errors(deobfuscation, hallucination, arithmetic, CASCADE) ? vs LLMonly  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "errors(harness, api-invocation, llm-direct) ?  [formal: Rust verification, LLM harness generation]",
+   "errors(harness, nondet-construction, complex-types, llm-direct) ?  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "measure": "alpha",
+  "count": 4,
+  "local_family": [
+   "effectiveness"
+  ],
+  "papers": 1,
+  "examples": [
+   "alpha(llm-judge, code-summarization, prompt=zero-shot, {CL7B, CL13B, CL34B}) < 0.20  [ai4se: empirical evaluation methodology]",
+   "alpha(llm-judge, code-summarization) independent-of prompt  [ai4se: empirical evaluation methodology]",
+   "alpha(llm-judge, code-summarization, GPT4) correlates-with human-agreement  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "measure": "soundness",
+  "count": 4,
+  "local_family": [
+   "correctness",
+   "guarantee",
+   "theory"
+  ],
+  "papers": 3,
+  "examples": [
+   "soundness(proof, coq, Cobblestone) ?  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "soundness(whitelisting, policies, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]",
+   "soundness(whitelisting, heuristics, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "measure": "attacks",
+  "count": 4,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "attacks(blocked, hacks, pop=Protocols, n=37, split=test, CrossGuard) = 35/37 vs max{Trace2Inv[gcdfu], Trace2Inv[obdfu]}  [formal: smart-contract security, control-flow integrity enforcement]",
+   "attacks(blocked, hacks, pop=Protocols, n=37, split=test, CrossGuard[ts]) = 35/37 vs max{Trace2Inv[gcdfu], Trace2Inv[obdfu]}  [formal: smart-contract security, control-flow integrity enforcement]",
+   "attacks(blocked, hacks, {CrossGuard, Trace2Inv}) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "measure": "attempts",
+  "count": 4,
+  "local_family": [
+   "harness"
+  ],
+  "papers": 1,
+  "examples": [
+   "attempts(harness, generation, rounds=10, pop=Scenarios, HarnessLLM[sng]) = +28.3% vs HarnessLLM[gpt41]  [formal: Rust verification, LLM harness generation]",
+   "attempts(harness, generation, rounds=10, lib=lexical-util, pop=Scenarios, HarnessLLM[sng]) = +54% vs HarnessLLM[gpt41]  [formal: Rust verification, LLM harness generation]",
+   "attempts(harness, generation, rounds=10, pop=Scenarios, HarnessLLM[sef]) = +23.9% vs HarnessLLM[gpt41]  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "measure": "tpr",
+  "count": 4,
+  "local_family": [
+   "quality"
+  ],
+  "papers": 1,
+  "examples": [
+   "tpr(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +15.5% vs ZeroShotCoT  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "tpr(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) \u2248 +16.9% vs ZeroShotCoT  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "tpr(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +107.1% vs Vanilla  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "measure": "engagement",
+  "count": 3,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "engagement(discussion, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]",
+   "engagement(discussion, github, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]",
+   "engagement(discussion, social-media, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "measure": "importance",
+  "count": 3,
+  "local_family": [
+   "mechanism"
+  ],
+  "papers": 3,
+  "examples": [
+   "importance(review, accept, assignment) < 1.5%  [human: MSR quantitative (Mozilla review data)]",
+   "importance(reviewer-recommendation, RevRecV2) depends-on category  [human: tool + industrial deployment (reviewer recommendation)]",
+   "importance(obfuscation, obfuscator-io, technique=string) ? vs technique=control-flow, technique=arithmetic  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "timeinreview",
+  "count": 3,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "timeinreview(diff, abtest, RevRecV2) \u2248 0 % vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timeinreview(diff, abtest, RevRecWL) \u2248 0 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timeinreview(diff, team-only, abtest, n=12.5k-authors, BystanderRecRnd) = -11.6 % vs TeamOnly  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "timespent",
+  "count": 3,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "timespent(diff, abtest, RevRecV2) \u2248 0 % vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timespent(diff, abtest, RevRecWL) \u2248 0 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timespent(diff, team-only, abtest, BystanderRecRnd) \u2248 0 % vs TeamOnly  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "path",
+  "count": 3,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "path(intention, embeddedness) < -0.35  [human: survey + PLS-SEM (turnover)]",
+   "path(job, conscientiousness) ?  [human: survey + PLS-SEM (turnover)]",
+   "path(job, conscientiousness) ?  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "measure": "r2",
+  "count": 3,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "r2(turnover) = +46 pp vs Sharma  [human: survey + PLS-SEM (turnover)]",
+   "r2(turnover) = +32 pp vs Trinkenreich  [human: survey + PLS-SEM (turnover)]",
+   "r2(exec-time, predictor=formula-size, pop=Proofs, Systematic) > r2(exec-time, predictor=program-size, pop=Proofs, Systematic)  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "false-positives",
+  "count": 3,
+  "local_family": [
+   "correctness",
+   "detection"
+  ],
+  "papers": 2,
+  "examples": [
+   "false-positives(execution-fix, compiler-feedback, GPT4o) \u2265 1  [testing: LLM tool, unit test generation]",
+   "false-positives(execution-fix, Citywalk) ?  [testing: LLM tool, unit test generation]",
+   "false-positives(dma, detection, coverage-set, MultiFuzzDICE) > 0  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "measure": "layout",
+  "count": 3,
+  "local_family": [
+   "dma-interface",
+   "readability"
+  ],
+  "papers": 2,
+  "examples": [
+   "layout(test-case, cpp, n=25, Citywalk) = 2.70 vs GPT4o, DeepSeekV3, CodeGeeX4, GPT35  [testing: LLM tool, unit test generation]",
+   "layout(test-case, cpp, n=25, Citywalk) = +0.07 vs Human  [testing: LLM tool, unit test generation]",
+   "layout(dma, descriptor, McuStudy) depends-on product  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "measure": "bugs",
+  "count": 3,
+  "local_family": [
+   "fuzzing"
+  ],
+  "papers": 1,
+  "examples": [
+   "bugs(magma, 24h, MuoFuzz) = +3 bugs vs AFLpp  [testing: empirical study, fuzzing]",
+   "bugs(magma, 24h, MuoFuzz) = +0 bugs vs MOPT  [testing: empirical study, fuzzing]",
+   "bugs(magma, 24h, unique, mean-per-trial, MuoFuzz) = ns vs AFLpp, MOPT  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "measure": "probability",
+  "count": 3,
+  "local_family": [
+   "fuzzing"
+  ],
+  "papers": 1,
+  "examples": [
+   "probability(next-mutator, learned, chunk, first=unit, MuoFuzz) > ?  [testing: empirical study, fuzzing]",
+   "probability(next-mutator, learned, unit, openssl, MuoFuzz) > ?  [testing: empirical study, fuzzing]",
+   "probability(next-mutator, learned, arithmetic, first=arithmetic, libpcap, MuoFuzz) > ?  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "measure": "runs",
+  "count": 3,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "runs(inference, taskA, Holmes) = 4.33 vs Baseline  [testing: debugging, probabilistic programs]",
+   "runs(inference, taskB, Holmes) = 4.25 vs Baseline  [testing: debugging, probabilistic programs]",
+   "runs(inference, taskC, Holmes) = 5.75 vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "cancellations",
+  "count": 3,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "cancellations(inference, taskA, Holmes) = 1.33 vs Baseline  [testing: debugging, probabilistic programs]",
+   "cancellations(inference, taskB, Holmes) = 1.08 vs Baseline  [testing: debugging, probabilistic programs]",
+   "cancellations(inference, taskC, Holmes) = 2.42 vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "changes",
+  "count": 3,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "changes(model, taskB, Holmes) = 3.92 vs Baseline  [testing: debugging, probabilistic programs]",
+   "changes(model, taskC, Holmes) = 4.75 vs Baseline  [testing: debugging, probabilistic programs]",
+   "changes(model, taskA, Holmes) = ns vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "ap",
+  "count": 3,
+  "local_family": [
+   "quality"
+  ],
+  "papers": 1,
+  "examples": [
+   "ap(abstention, pop=Human, Abstention) > 0.27 vs NoSkill  [ai4se: industrial LLM policy, agentic program repair]",
+   "ap(abstention, pop=Human, Abstention[r1]) = 0.389 vs NoSkill  [ai4se: industrial LLM policy, agentic program repair]",
+   "ap(abstention, pop=Human, Abstention[r2]) = 0.434 vs Abstention[r1], NoSkill  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "lift",
+  "count": 3,
+  "local_family": [
+   "repair"
+  ],
+  "papers": 1,
+  "examples": [
+   "lift(pop=Sanitizer, Validation) depends-on type vs ReproTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "lift(pop=Sanitizer, type=data-race, Validation) < 1\u00d7 vs ReproTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "lift(pop=Sanitizer, type=uninit, ReproTest) independent-of validation  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "distrust",
+  "count": 3,
+  "local_family": [
+   "definition"
+  ],
+  "papers": 1,
+  "examples": [
+   "distrust(llm, pop=Practitioners) increasing-in inaccuracies  [ai4se: survey and qualitative, trust in LLMs]",
+   "distrust(llm, community) increasing-in dependence  [ai4se: survey and qualitative, trust in LLMs]",
+   "distrust(llm4se, studied) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "antecedents",
+  "count": 3,
+  "local_family": [
+   "trust"
+  ],
+  "papers": 1,
+  "examples": [
+   "antecedents(trust, llm4se, prioritized) ?  [ai4se: survey and qualitative, trust in LLMs]",
+   "antecedents(trust, llm4se, adaptive) ?  [ai4se: survey and qualitative, trust in LLMs]",
+   "antecedents(trust, llm4se, moderated-community) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "metrics",
+  "count": 3,
+  "local_family": [
+   "trust"
+  ],
+  "papers": 1,
+  "examples": [
+   "metrics(trust, llm4se, multi-item) ?  [ai4se: survey and qualitative, trust in LLMs]",
+   "metrics(trust, llm4se, temporal) ?  [ai4se: survey and qualitative, trust in LLMs]",
+   "metrics(trust, llm4se, task-specific) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "kappa",
+  "count": 3,
+  "local_family": [
+   "effectiveness"
+  ],
+  "papers": 1,
+  "examples": [
+   "kappa(llm-judge, code-generation, prompt=cot, {DSC13B, DSC67B, CL7B}) \u2264 0.04  [ai4se: empirical evaluation methodology]",
+   "kappa(llm-judge, code-generation) independent-of prompt  [ai4se: empirical evaluation methodology]",
+   "kappa(llm-judge, code-generation, self-contained, n=138) independent-of coding-context  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "measure": "ordering",
+  "count": 3,
+  "local_family": [
+   "practice"
+  ],
+  "papers": 1,
+  "examples": [
+   "ordering(fl, input, fl-derived) ?  [ai4se: empirical bias study, input order]",
+   "ordering(fl, input, random) ?  [ai4se: empirical bias study, input order]",
+   "ordering(fl, input, prompt) ?  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "measure": "variables",
+  "count": 3,
+  "local_family": [
+   "complexity"
+  ],
+  "papers": 1,
+  "examples": [
+   "variables(trace, pop=Requirements, ARTEMIS[d10]) ? vs LTLTalk  [formal: specification synthesis, NL requirements to LTL]",
+   "variables(trace, pop=Requirements, max-ratio, LTLTalk) = 6\u00d7 vs ARTEMIS  [formal: specification synthesis, NL requirements to LTL]",
+   "variables(trace, pop=Requirements, mean-ratio, LTLTalk) = 1.40\u00d7 vs ARTEMIS  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "measure": "length",
+  "count": 3,
+  "local_family": [
+   "complexity",
+   "proofs"
+  ],
+  "papers": 2,
+  "examples": [
+   "length(trace, pop=Requirements, ARTEMIS[d10]) ? vs LTLTalk  [formal: specification synthesis, NL requirements to LTL]",
+   "length(trace, pop=Requirements, mean, {ARTEMIS, LTLTalk}) < 4  [formal: specification synthesis, NL requirements to LTL]",
+   "length(unproven, coq, human-proof, tactics, pop=Unproven, n=14) \u2265 20 tactics  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "exec-time",
+  "count": 3,
+  "local_family": [
+   "proof"
+  ],
+  "papers": 1,
+  "examples": [
+   "exec-time(unit-proofing, memory-safety, pop=Proofs, Systematic) < 60 s  [formal: empirical study, bounded model checking (unit proofs)]",
+   "exec-time(unit-proofing, memory-safety, pop=Proofs, Systematic) \u2264 180 s  [formal: empirical study, bounded model checking (unit proofs)]",
+   "exec-time(unit, pop=Expert, Systematic) < shown vs FreeRTOSExpert  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "memory",
+  "count": 3,
+  "local_family": [
+   "cost"
+  ],
+  "papers": 2,
+  "examples": [
+   "memory(rv, evolution-aware, peak, max-saving, FineMOP[c1]) = -2.05 GB vs Ps1c  [formal: runtime verification, evolution-aware spec re-monitoring]",
+   "memory(rv, evolution-aware, peak, saving, FineMOP[c1]) > memory(rv, evolution-aware, peak, saving, FineMOP[cl3])  [formal: runtime verification, evolution-aware spec re-monitoring]",
+   "memory(summarization, real-world, interval=finite, pop=Loops, LoopSCC) < 300 KB  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "measure": "abandonment",
+  "count": 2,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "abandonment(dependency, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]",
+   "abandonment(revision, GroupReview) \u2248 1\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "measure": "organizational-pressure",
+  "count": 2,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "organizational-pressure(developers, genai, GenAI) increasing-in coder  [human: survey + structural equation model]",
+   "organizational-pressure(developers, genai, GenAI) increasing-in size  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "autonomy",
+  "count": 2,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "autonomy(developers, genai, GenAI) decreasing-in size  [human: survey + structural equation model]",
+   "autonomy(developers, genai, GenAI) increasing-in seniority  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "sample",
+  "count": 2,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "sample(survey, jdr) \u2265 119 participants  [human: survey + structural equation model]",
+   "sample(attitude, infrastructure, demographics, SIAS) ?  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "measure": "association",
+  "count": 2,
+  "local_family": [
+   "complementarity"
+  ],
+  "papers": 2,
+  "examples": [
+   "association(revision, regressions, expertise) ?  [human: MSR quantitative (Mozilla review data)]",
+   "association(tests, mutants, python, {PyTation, CosmicRay}) = ns  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "measure": "practice",
+  "count": 2,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "practice(review, deletion, GroupReview) ?  [human: MSR quantitative (Mozilla review data)]",
+   "practice(satd, negativity, encounter, monthly-or-more) < ? vs Cassee2022  [human: MSR + sentiment (SATD)]"
+  ]
+ },
+ {
+  "measure": "agreement",
+  "count": 2,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "agreement(focus-group, models) ?  [human: MSR quantitative (Mozilla review data)]",
+   "agreement(accessibility, mobile, themes, coders) ?  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "novelty",
+  "count": 2,
+  "local_family": [
+   "contribution"
+  ],
+  "papers": 2,
+  "examples": [
+   "novelty(mozilla, review, post-2018) ?  [human: MSR quantitative (Mozilla review data)]",
+   "novelty(framework, unit-test, cpp, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "perception",
+  "count": 2,
+  "local_family": [],
+  "papers": 2,
+  "examples": [
+   "perception(satd, negativity, proxy) ? vs Cassee2022  [human: MSR + sentiment (SATD)]",
+   "perception(diagnosis, automatic) depends-on accuracy  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "measure": "validity",
+  "count": 2,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "validity(regression, collinearity) < 3 vif  [human: controlled LLM experiment (bias)]",
+   "validity(regression, multinomial, convergence) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "features",
+  "count": 2,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "features(accessibility, mobile, developers, count) increasing-in familiarity  [human: interview study (accessibility)]",
+   "features(accessibility, mobile, developers, count) increasing-in experience  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "practices",
+  "count": 2,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "practices(accessibility, mobile, developers) increasing-in experience  [human: interview study (accessibility)]",
+   "practices(accessibility, mobile, developers) depends-on platform  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "explainability",
+  "count": 2,
+  "local_family": [
+   "reliability"
+  ],
+  "papers": 2,
+  "examples": [
+   "explainability(scd, LtM) ?  [human: prediction model (conversation derailment)]",
+   "explainability(deobfuscation, CASCADE) ? vs LLMonly  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "mutation-score",
+  "count": 2,
+  "local_family": [
+   "coverage",
+   "mutation"
+  ],
+  "papers": 2,
+  "examples": [
+   "mutation-score(unit-test, cpp, Citywalk) > 35% vs EvoSuite, Universalmutator  [testing: LLM tool, unit test generation]",
+   "mutation-score(spec, dafny, per-program, MutDafny[existing]) > ? vs MutDafny[novel]  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "measure": "correctness",
+  "count": 2,
+  "local_family": [
+   "reliability",
+   "testing"
+  ],
+  "papers": 2,
+  "examples": [
+   "correctness(unit-test, cpp) no-effect-on coverage  [testing: LLM tool, unit test generation]",
+   "correctness(deobfuscation, semantics, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "naming",
+  "count": 2,
+  "local_family": [
+   "readability"
+  ],
+  "papers": 1,
+  "examples": [
+   "naming(test-case, cpp, n=25, Citywalk) = 2.87 vs DeepSeekV3, GPT4o, CodeGeeX4, GPT35  [testing: LLM tool, unit test generation]",
+   "naming(test-case, cpp, n=25, Citywalk) = +0.23 vs Human  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "assertion-quality",
+  "count": 2,
+  "local_family": [
+   "usability"
+  ],
+  "papers": 1,
+  "examples": [
+   "assertion-quality(test-case, cpp, n=25, Citywalk) = 2.46 vs DeepSeekV3, GPT4o, GPT35, CodeGeeX4  [testing: LLM tool, unit test generation]",
+   "assertion-quality(test-case, cpp, n=25, Citywalk) = -0.41 vs Human  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "adoption-effort",
+  "count": 2,
+  "local_family": [
+   "usability"
+  ],
+  "papers": 1,
+  "examples": [
+   "adoption-effort(test-case, cpp, n=25, Citywalk) = 2.70 vs DeepSeekV3, GPT4o, CodeGeeX4, GPT35  [testing: LLM tool, unit test generation]",
+   "adoption-effort(test-case, cpp, n=25, Citywalk) = -0.05 vs Human  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "slowdown",
+  "count": 2,
+  "local_family": [
+   "runtime"
+  ],
+  "papers": 2,
+  "examples": [
+   "slowdown(hooks, time-to-bug, cve, contiki, max, DyMAFuzz) \u2248 4\u00d7 vs Oracle  [testing: tool, firmware fuzzing]",
+   "slowdown(sat, linux, yearly, minimum, Pragmatic) < slowdown(sat, linux, yearly, minimum, Optimal)  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "usage",
+  "count": 2,
+  "local_family": [
+   "adoption"
+  ],
+  "papers": 1,
+  "examples": [
+   "usage(mutation-testing, dafny, incremental, MutDafny) ?  [testing: formal, mutation of specifications]",
+   "usage(mutation-testing, dafny, real-world, MutDafny) ?  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "measure": "cause",
+  "count": 2,
+  "local_family": [
+   "flakiness"
+  ],
+  "papers": 1,
+  "examples": [
+   "cause(generated, flaky, Gpt4o) \u2248 ? vs Mistral  [testing: industrial empirical, flaky tests]",
+   "cause(generated, flaky, major, {Gpt4o,Mistral}) ?  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "measure": "debugging",
+  "count": 2,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "debugging(inference, mcmc, Holmes) ? vs Baseline  [testing: debugging, probabilistic programs]",
+   "debugging(online, inference, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "enjoyment",
+  "count": 2,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "enjoyment(visualizations, online, Holmes) ?  [testing: debugging, probabilistic programs]",
+   "enjoyment(warnings, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "wasserstein",
+  "count": 2,
+  "local_family": [
+   "calibration"
+  ],
+  "papers": 1,
+  "examples": [
+   "wasserstein(abstention, pop=Human, Abstention[r2]) = 0.126 vs Abstention[r1]  [ai4se: industrial LLM policy, agentic program repair]",
+   "wasserstein(abstention, pop=Human, Abstention[r2]) \u2248 0.35\u00d7 vs Abstention[r1]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "rules",
+  "count": 2,
+  "local_family": [
+   "usability"
+  ],
+  "papers": 1,
+  "examples": [
+   "rules(prelude, detection, hard-coded, Webcrack) \u2265 100 LoC  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "rules(prelude, detection, hard-coded, DeobfuscatorIO) \u2265 100 LoC  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "layer",
+  "count": 2,
+  "local_family": [
+   "localization"
+  ],
+  "papers": 1,
+  "examples": [
+   "layer(key-layer, CREME) depends-on model  [ai4se: model editing, code-LLM robustness]",
+   "layer(key-layer, CREME) depends-on perturbation-type  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "safety",
+  "count": 2,
+  "local_family": [
+   "safety"
+  ],
+  "papers": 1,
+  "examples": [
+   "safety(translation, c-to-rust, globals, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "safety(translation, c-to-rust, library-functions, EvoC2Rust) ?  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "scalability",
+  "count": 2,
+  "local_family": [
+   "practice",
+   "scalability"
+  ],
+  "papers": 2,
+  "examples": [
+   "scalability(c-to-rust, project-level, large, EvoC2Rust[deepseek]) ?  [ai4se: tool, project-level code translation]",
+   "scalability(analyses, linux, repeated-queries) decreasing-in runtime  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "sec-per-loc",
+  "count": 2,
+  "local_family": [
+   "scalability"
+  ],
+  "papers": 1,
+  "examples": [
+   "sec-per-loc(c-to-rust, project-level, all-benchmarks, EvoC2Rust) independent-of loc  [ai4se: tool, project-level code translation]",
+   "sec-per-loc(c-to-rust, project-level, all-benchmarks, EvoC2Rust) depends-on refinement-iterations  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "top",
+  "count": 2,
+  "local_family": [
+   "antecedents"
+  ],
+  "papers": 1,
+  "examples": [
+   "top(antecedent, pop=Practitioners) independent-of task  [ai4se: survey and qualitative, trust in LLMs]",
+   "top(antecedent, pop=Practitioners) independent-of llm-experience  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "acceptance",
+  "count": 2,
+  "local_family": [
+   "metrics"
+  ],
+  "papers": 1,
+  "examples": [
+   "acceptance(suggestion, multiline, pop=Corpus) increasing-in change-size  [ai4se: survey and qualitative, trust in LLMs]",
+   "acceptance(suggestion, file=test, pop=Corpus) < ? vs file=non-test  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "choice",
+  "count": 2,
+  "local_family": [
+   "practice"
+  ],
+  "papers": 1,
+  "examples": [
+   "choice(extractor, linux) depends-on use-case  [formal: empirical study, SAT solving of feature models]",
+   "choice(transformation, linux) depends-on extractor  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "models",
+  "count": 2,
+  "local_family": [
+   "proof"
+  ],
+  "papers": 1,
+  "examples": [
+   "models(unit, pop=Proofs, Systematic) increasing-in proof-size  [formal: empirical study, bounded model checking (unit proofs)]",
+   "models(unit, variable, pop=Expert, Systematic) < shown vs FreeRTOSExpert  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "bounds",
+  "count": 2,
+  "local_family": [
+   "proof"
+  ],
+  "papers": 1,
+  "examples": [
+   "bounds(unit, loop, pop=Loops, Systematic) depends-on exit-condition  [formal: empirical study, bounded model checking (unit proofs)]",
+   "bounds(unit, loop, pop=Expert, Systematic) < shown vs FreeRTOSExpert  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "dev-time",
+  "count": 2,
+  "local_family": [
+   "cost"
+  ],
+  "papers": 1,
+  "examples": [
+   "dev-time(unit-proofing, memory-safety, step=modeling, pop=Timed, Systematic) > shown vs step=setup, step=coverage  [formal: empirical study, bounded model checking (unit proofs)]",
+   "dev-time(unit-proofing, memory-safety, step=modeling, pop=Timed, Systematic) increasing-in unit-size  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "complexity",
+  "count": 2,
+  "local_family": [
+   "generality",
+   "theory"
+  ],
+  "papers": 2,
+  "examples": [
+   "complexity(functions, ccn, sample=proved, pop=Functions, Systematic) > shown vs sample=all  [formal: empirical study, bounded model checking (unit proofs)]",
+   "complexity(summary, scc, scc-order=high, time) \u221d values-in-interval  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "measure": "atp",
+  "count": 2,
+  "local_family": [
+   "generation"
+  ],
+  "papers": 1,
+  "examples": [
+   "atp(codegen, cococlanel, feedback, llm=llama70b, pop=Problems, n=100, HoarePrompt) = 57.98% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "atp(codegen, cococlanel, feedback, llm=gpt41, pop=Problems, n=100, HoarePrompt) = 69.55% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "measure": "collaboration",
+  "count": 2,
+  "local_family": [
+   "collaboration"
+  ],
+  "papers": 1,
+  "examples": [
+   "collaboration(proof-synthesis, coq, subgoals, sharing, ProofCoop[sharing]) ?  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "collaboration(proof-synthesis, coq, subgoals, local, ProofCoop[local]) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "diversity",
+  "count": 2,
+  "local_family": [
+   "diversity"
+  ],
+  "papers": 1,
+  "examples": [
+   "diversity(proof-synthesis, coq, method=training-data, Proverbot9001) ?  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "diversity(proof-synthesis, coq, method, Proverbot9001) depends-on architecture vs [17]  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "pvalue",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "pvalue(protestware, chi2, style, stance, Protestware) < 0.001  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "measure": "posts",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "posts(protestware, rights=any, Protestware) > 50%  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "measure": "popularity",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "popularity(dependents, Colors) ? vs Uaparser  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "measure": "fit",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "fit(burnout, developers, genai, GenAI) < 0.10 SRMR  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "loadings",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "loadings(survey, jdr) \u2265 0.70  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "collinearity",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "collinearity(survey, jdr) < 3 VIF  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "model",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "model(burnout, jdr, genai, GenAI) ?  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "implications",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "implications(developers, genai, GenAI) ?  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "measure": "reviewers",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "reviewers(revision, completed, GroupReview) \u2248 1\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "measure": "recommendation",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "recommendation(group-review, industry) ?  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "measure": "bystander-effect",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "bystander-effect(review, team-only) ?  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "guardrail-metrics",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "guardrail-metrics(reviewer-recommendation) ?  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "feature-catalogue",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "feature-catalogue(reviewer-recommendation, RevRecV2) ?  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "measure": "respondents",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "respondents(experiment, age, experience) \u2248 ? vs StackOverflow  [human: MSR + sentiment (SATD)]"
+  ]
+ },
+ {
+  "measure": "dataset",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "dataset(github-profiles, bio, country, pronouns) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "replication",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "replication(package, data, code) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "fairness",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "fairness(llm, testing, pronoun-forms) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "measure": "familiarity",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "familiarity(accessibility, mobile, guidelines, developers) depends-on platform  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "challenges",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "challenges(accessibility, mobile, developers, prior-work) ?  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "testing",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "testing(accessibility, mobile, developers, techniques, count) increasing-in familiarity  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "debt",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "debt(accessibility, mobile, developers) ?  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "usability",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "usability(accessibility, mobile, practice, sdlc) ?  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "measure": "retention",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "retention(professionals) depends-on {satisfaction, embeddedness}  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "measure": "communality",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "communality(attitude, infrastructure, construct, efa, SIAS) \u2265 0.55  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "measure": "htmt",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "htmt(attitude, infrastructure, discriminant, SIAS) < 0.85  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "measure": "ave-sqrt",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "ave-sqrt(attitude, infrastructure, discriminant, SIAS) > 0.631  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "measure": "reliability",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "reliability(attitude, infrastructure, SIAS) ?  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "measure": "exemplar",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "exemplar(scale-construction, se, SIAS) ?  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "measure": "fraction",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "fraction(toxic, after-derailment, after=7d, derailed) > 25%  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "measure": "threshold",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "threshold(moderation, alert, LtM) > 0.7  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "measure": "artifacts",
+  "count": 1,
+  "local_family": [
+   "contribution"
+  ],
+  "papers": 1,
+  "examples": [
+   "artifacts(zenodo, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "mock-frequency",
+  "count": 1,
+  "local_family": [
+   "prevalence"
+  ],
+  "papers": 1,
+  "examples": [
+   "mock-frequency(test-file, cpp, Citywalk) = 41.73% vs CodeGeeX4, DeepSeekV3, GPT4o, HITS, ChatTester, GPT35, TestPilot  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "mocks",
+  "count": 1,
+  "local_family": [
+   "prevalence"
+  ],
+  "papers": 1,
+  "examples": [
+   "mocks(test-case, best-practice, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "measure": "survival",
+  "count": 1,
+  "local_family": [
+   "bug-finding"
+  ],
+  "papers": 1,
+  "examples": [
+   "survival(bugs, cve, contiki, 96h, DyMAFuzz) ? vs Oracle  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "measure": "temperature",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "temperature(prompt, ETest) no-effect-on f1  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "measure": "shots",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "shots(prompt, GPT4Turbo) no-effect-on f1  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "measure": "candidates",
+  "count": 1,
+  "local_family": [
+   "technique"
+  ],
+  "papers": 1,
+  "examples": [
+   "candidates(mutation, python, hybrid, by=operator, PyTation) depends-on analysis-mode  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "measure": "inadequacies",
+  "count": 1,
+  "local_family": [
+   "inadequacies"
+  ],
+  "papers": 1,
+  "examples": [
+   "inadequacies(tests, python, PyTation) ?  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "measure": "survivors",
+  "count": 1,
+  "local_family": [
+   "inadequacies"
+  ],
+  "papers": 1,
+  "examples": [
+   "survivors(tests, python, by=operator, PyTation[remmetcall]) > 0  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "measure": "equivalent-mutants",
+  "count": 1,
+  "local_family": [
+   "mutants"
+  ],
+  "papers": 1,
+  "examples": [
+   "equivalent-mutants(mutation, python, n=13, PyTation) < 5.7% vs CosmicRay  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "measure": "unique-mutants",
+  "count": 1,
+  "local_family": [
+   "complementarity"
+  ],
+  "papers": 1,
+  "examples": [
+   "unique-mutants(mutants, python, scope, PyTation) \u2248 17% vs CosmicRay  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "measure": "quality",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "quality(prediction, failure-prone, boundary) ?  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "measure": "mutants",
+  "count": 1,
+  "local_family": [
+   "mutation"
+  ],
+  "papers": 1,
+  "examples": [
+   "mutants(generated, dafny, MutDafny) depends-on operator  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "measure": "weaknesses",
+  "count": 1,
+  "local_family": [
+   "mutation"
+  ],
+  "papers": 1,
+  "examples": [
+   "weaknesses(spec, dafny, revealed, per-operator, MutDafny) correlates-with mutant-count  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "measure": "interesting-inputs",
+  "count": 1,
+  "local_family": [
+   "fuzzing"
+  ],
+  "papers": 1,
+  "examples": [
+   "interesting-inputs(mutator-pair, AFLpp) moderated-by previous-mutator  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "measure": "interaction",
+  "count": 1,
+  "local_family": [
+   "fuzzing"
+  ],
+  "papers": 1,
+  "examples": [
+   "interaction(mutator-pair, AFLpp) independent-of campaign-length  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "measure": "led",
+  "count": 1,
+  "local_family": [
+   "generation"
+  ],
+  "papers": 1,
+  "examples": [
+   "led(generated, existing, Gpt4o) ?  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "measure": "detected",
+  "count": 1,
+  "local_family": [
+   "debugging"
+  ],
+  "papers": 1,
+  "examples": [
+   "detected(issue, minutes=5, pooled, Holmes) = 83.3% vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "cliffs",
+  "count": 1,
+  "local_family": [],
+  "papers": 1,
+  "examples": [
+   "cliffs(solved, issues, Holmes) increasing-in latent-variables vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "measure": "depth",
+  "count": 1,
+  "local_family": [
+   "generality"
+  ],
+  "papers": 1,
+  "examples": [
+   "depth(nesting, mappings, VarLifter) \u2264 2 levels  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "measure": "dims",
+  "count": 1,
+  "local_family": [
+   "generality"
+  ],
+  "papers": 1,
+  "examples": [
+   "dims(arrays, static, VarLifter) \u2264 2 dimensions  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "measure": "validation-recall",
+  "count": 1,
+  "local_family": [
+   "repair"
+  ],
+  "papers": 1,
+  "examples": [
+   "validation-recall(pop=Human, k=1, Validation) decreasing-in aggressiveness  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "operations",
+  "count": 1,
+  "local_family": [
+   "features"
+  ],
+  "papers": 1,
+  "examples": [
+   "operations(patch, pop=Human, line-level, decision=accept, Validation[p75]) > 1\u00d7 vs decision=reject  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "drift",
+  "count": 1,
+  "local_family": [
+   "judgment"
+  ],
+  "papers": 1,
+  "examples": [
+   "drift(score, percentile, Validation[p75]) ?  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "measure": "tests",
+  "count": 1,
+  "local_family": [
+   "detection"
+  ],
+  "papers": 1,
+  "examples": [
+   "tests(plausible, suspicious, py310, generated, pop=Compat, PatchDiff) = 117/133 vs Pynguin, CoverUp  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "measure": "response-rate",
+  "count": 1,
+  "local_family": [
+   "detection"
+  ],
+  "papers": 1,
+  "examples": [
+   "response-rate(prelude, obfuscator-io, eth150k, pop=Samples, Gemini[flash]) decreasing-in level  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "verifiability",
+  "count": 1,
+  "local_family": [
+   "reliability"
+  ],
+  "papers": 1,
+  "examples": [
+   "verifiability(deobfuscation, CASCADE) ? vs LLMonly  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "measure": "metric",
+  "count": 1,
+  "local_family": [
+   "contribution"
+  ],
+  "papers": 1,
+  "examples": [
+   "metric(generalization, grir) ?  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "pass10",
+  "count": 1,
+  "local_family": [
+   "robustness"
+  ],
+  "papers": 1,
+  "examples": [
+   "pass10(clean, CREME) \u2208 [-0.24, +0.72] % vs Base  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "measure": "concurrency",
+  "count": 1,
+  "local_family": [
+   "technique"
+  ],
+  "papers": 1,
+  "examples": [
+   "concurrency(translation, c-to-rust, project-level, skeleton-guided, EvoC2Rust) ?  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "effectiveness",
+  "count": 1,
+  "local_family": [
+   "technique"
+  ],
+  "papers": 1,
+  "examples": [
+   "effectiveness(repair, compilation, order=rules-then-llm, EvoC2Rust) ? vs order=rules-only, order=llm-only  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "translation",
+  "count": 1,
+  "local_family": [
+   "translation"
+  ],
+  "papers": 1,
+  "examples": [
+   "translation(c-to-rust, project-level, EvoC2Rust) ? vs C2Rust, C2SaferRust, SelfRepair, Tymcrat, DirectPrompting  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "parameters",
+  "count": 1,
+  "local_family": [
+   "generality"
+  ],
+  "papers": 1,
+  "examples": [
+   "parameters(c-to-rust, models, backbone=qwen) \u2248 0.05\u00d7 vs backbone=deepseek  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "fcomp-rate",
+  "count": 1,
+  "local_family": [
+   "translation"
+  ],
+  "papers": 1,
+  "examples": [
+   "fcomp-rate(component, repair-chain, c2rbench, pop=C2RProjects, n=6, EvoC2Rust[deepseek,norepair13]) = -11.19 pp vs EvoC2Rust[deepseek]  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "comp-rate",
+  "count": 1,
+  "local_family": [
+   "contribution"
+  ],
+  "papers": 1,
+  "examples": [
+   "comp-rate(component, rule-based-repair, c2rbench, pooled=icomp-fcomp, pop=C2RProjects, n=6, EvoC2Rust[deepseek,norepair23]) = -9.68 pp vs EvoC2Rust[deepseek,norepair3]  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "loc",
+  "count": 1,
+  "local_family": [
+   "benchmark"
+  ],
+  "papers": 1,
+  "examples": [
+   "loc(programs, translation, c-to-rust, prior-approaches, effective) \u2264 100 LoC  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "measure": "rank",
+  "count": 1,
+  "local_family": [
+   "difficulty"
+  ],
+  "papers": 1,
+  "examples": [
+   "rank(diagnosis, test=integration, complaint, pop=EngSat) \u2264 5  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "measure": "frequency",
+  "count": 1,
+  "local_family": [
+   "difficulty"
+  ],
+  "papers": 1,
+  "examples": [
+   "frequency(failure, test=integration, pop=Survey2) < ? vs test=unit  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "measure": "not-helpful-rate",
+  "count": 1,
+  "local_family": [
+   "feedback"
+  ],
+  "papers": 1,
+  "examples": [
+   "not-helpful-rate(finding, AutoDiagnose) < 10%  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "measure": "feedback-rate",
+  "count": 1,
+  "local_family": [
+   "feedback"
+  ],
+  "papers": 1,
+  "examples": [
+   "feedback-rate(finding, AutoDiagnose) \u2248 ? vs Tools  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "measure": "maintainability",
+  "count": 1,
+  "local_family": [
+   "maintainability"
+  ],
+  "papers": 1,
+  "examples": [
+   "maintainability(diagnosis, logs, heterogeneous, AutoDiagnose) > ? vs Traditional  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "measure": "themes",
+  "count": 1,
+  "local_family": [
+   "definition"
+  ],
+  "papers": 1,
+  "examples": [
+   "themes(definition, trust, theme=security, pop=Practitioners) > ? vs pop=Corpus  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "runner-up",
+  "count": 1,
+  "local_family": [
+   "antecedents"
+  ],
+  "papers": 1,
+  "examples": [
+   "runner-up(antecedent, pop=Practitioners) depends-on task  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "mentions",
+  "count": 1,
+  "local_family": [
+   "metrics"
+  ],
+  "papers": 1,
+  "examples": [
+   "mentions(metric=accuracy, pop=Practitioners) > ? vs metric=usability  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "scrutiny",
+  "count": 1,
+  "local_family": [
+   "metrics"
+  ],
+  "papers": 1,
+  "examples": [
+   "scrutiny(output, pop=Practitioners) decreasing-in trust  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "credibility",
+  "count": 1,
+  "local_family": [
+   "metrics"
+  ],
+  "papers": 1,
+  "examples": [
+   "credibility(code, author=human, pop=Practitioners) > ? vs author=llm  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "index",
+  "count": 1,
+  "local_family": [
+   "metrics"
+  ],
+  "papers": 1,
+  "examples": [
+   "index(trustworthiness, llm4se) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "calibration",
+  "count": 1,
+  "local_family": [
+   "metrics"
+  ],
+  "papers": 1,
+  "examples": [
+   "calibration(trust, llm4se) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "measure": "sd",
+  "count": 1,
+  "local_family": [
+   "dispersion"
+  ],
+  "papers": 1,
+  "examples": [
+   "sd(accuracy, selection, mcqa, LAT) depends-on fit-source  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "measure": "break-even",
+  "count": 1,
+  "local_family": [
+   "cost"
+  ],
+  "papers": 1,
+  "examples": [
+   "break-even(setup, LAT) \u2248 3M tasks vs RankEF  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "measure": "adoption",
+  "count": 1,
+  "local_family": [
+   "practice"
+  ],
+  "papers": 1,
+  "examples": [
+   "adoption(llm-judge, code-summarization, GPT4) ?  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "measure": "reasoning",
+  "count": 1,
+  "local_family": [
+   "mechanism"
+  ],
+  "papers": 1,
+  "examples": [
+   "reasoning(code, llm, {GPT4oMini, DeepseekChat}) ?  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "measure": "spread",
+  "count": 1,
+  "local_family": [
+   "dispersion"
+  ],
+  "papers": 1,
+  "examples": [
+   "spread(accuracy, fl, pop=Defects4J, order=random, shuffles=3, GPT4oMini) > 5.56 faults vs shuffles=1  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "measure": "predictability",
+  "count": 1,
+  "local_family": [
+   "runtime"
+  ],
+  "papers": 1,
+  "examples": [
+   "predictability(runtime, sat, linux, versions, pop=Winners, Kissat[y2024]) < predictability(runtime, sat, linux, versions, pop=Winners, Kissat[y2020,y2021,y2022])  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "variance",
+  "count": 1,
+  "local_family": [
+   "runtime"
+  ],
+  "papers": 1,
+  "examples": [
+   "variance(runtime, sat, linux, transformation=kconfigreader) = +72.6% vs transformation=z3  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "outlier",
+  "count": 1,
+  "local_family": [
+   "runtime"
+  ],
+  "papers": 1,
+  "examples": [
+   "outlier(runtime, sat, linux, worst-case, except=kissat2024, pop=Winners) \u2264 3.5\u00d7  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "sloc",
+  "count": 1,
+  "local_family": [
+   "complexity"
+  ],
+  "papers": 1,
+  "examples": [
+   "sloc(linux) increasing-in year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "growth",
+  "count": 1,
+  "local_family": [
+   "complexity"
+  ],
+  "papers": 1,
+  "examples": [
+   "growth(linux, features, yearly) > 800  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "measure": "price",
+  "count": 1,
+  "local_family": [
+   "cost"
+  ],
+  "papers": 1,
+  "examples": [
+   "price(evaluation, llm) > 8K USD  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "severity",
+  "count": 1,
+  "local_family": [
+   "defects"
+  ],
+  "papers": 1,
+  "examples": [
+   "severity(memory-safety, new, fixed, Systematic) > 8.0 cvss  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "files",
+  "count": 1,
+  "local_family": [
+   "proof"
+  ],
+  "papers": 1,
+  "examples": [
+   "files(unit, scope, pop=Expert, Systematic) < shown vs FreeRTOSExpert  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "measure": "losses",
+  "count": 1,
+  "local_family": [
+   "dataset"
+  ],
+  "papers": 1,
+  "examples": [
+   "losses(defi, smart-contracts, vulnerabilities, cumulative) > 11.21 B-USD  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "measure": "training-data",
+  "count": 1,
+  "local_family": [
+   "deployability"
+  ],
+  "papers": 1,
+  "examples": [
+   "training-data(history, transactions, CrossGuard) = 0 transactions vs Trace2Inv, [66]  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "measure": "misuse",
+  "count": 1,
+  "local_family": [
+   "harness"
+  ],
+  "papers": 1,
+  "examples": [
+   "misuse(api, harness, HarnessLLM) ? vs [29, 55]  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "measure": "fnr",
+  "count": 1,
+  "local_family": [
+   "quality"
+  ],
+  "papers": 1,
+  "examples": [
+   "fnr(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) < ? vs ZeroShotCoT, Vanilla  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "measure": "verification",
+  "count": 1,
+  "local_family": [
+   "technique"
+  ],
+  "papers": 1,
+  "examples": [
+   "verification(automated, informal-proofs, HoarePrompt) ?  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "measure": "semantics",
+  "count": 1,
+  "local_family": [
+   "technique"
+  ],
+  "papers": 1,
+  "examples": [
+   "semantics(loop, equivalence, LoopSCC) = exact vs CBMC, CPAchecker, VeriAbsL, ICRA  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "measure": "subintervals",
+  "count": 1,
+  "local_family": [
+   "theory"
+  ],
+  "papers": 1,
+  "examples": [
+   "subintervals(periodic, scc, scc-order=high) \u2264 values(oscillatory-interval)  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "measure": "completeness",
+  "count": 1,
+  "local_family": [
+   "collaboration"
+  ],
+  "papers": 1,
+  "examples": [
+   "completeness(proof-synthesis, coq, consolidation, ProofCoop[union]) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "tradeoff",
+  "count": 1,
+  "local_family": [
+   "collaboration"
+  ],
+  "papers": 1,
+  "examples": [
+   "tradeoff(proof-synthesis, coq, collaboration, voting, ProofCoop[voting]) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "dominance",
+  "count": 1,
+  "local_family": [
+   "collaboration"
+  ],
+  "papers": 1,
+  "examples": [
+   "dominance(proof-synthesis, coq, collaboration, stacking, ProofCoop[stack]) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "nodes",
+  "count": 1,
+  "local_family": [
+   "efficiency"
+  ],
+  "papers": 1,
+  "examples": [
+   "nodes(proof-synthesis, coq, search-tree, depth=10, width=5, models) increasing-in models  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "baseline",
+  "count": 1,
+  "local_family": [
+   "baseline"
+  ],
+  "papers": 1,
+  "examples": [
+   "baseline(proof-synthesis, coq, test500, resource-equivalence, Diva) ? vs Proverbot9001  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "measure": "applicability",
+  "count": 1,
+  "local_family": [
+   "generality"
+  ],
+  "papers": 1,
+  "examples": [
+   "applicability(proof-synthesis, architecture, ProofCoop) independent-of architecture  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ }
+]

@@ -1,0 +1,1355 @@
+[
+ {
+  "system": "FineMOP",
+  "count": 92,
+  "role": "system",
+  "gloss": "Maven plugin embodying six fine-grained evolution-aware RV analyses",
+  "paper": "fine_grained_analyses_for_evolution_",
+  "kind": "runtime verification, evolution-aware spec re-monitoring",
+  "examples": [
+   "speedup(rv, evolution-aware, project, FineMOP) \u2248 1.7 \u00d7 vs Ps1c  [formal: runtime verification, evolution-aware spec re-monitoring]",
+   "speedup(rv, evolution-aware, project, FineMOP[mthdnop,c1]) \u2248 1.7 \u00d7 vs Ps1c  [formal: runtime verification, evolution-aware spec re-monitoring]"
+  ]
+ },
+ {
+  "system": "Cobblestone",
+  "count": 58,
+  "role": "system",
+  "gloss": "LLM-based divide-and-conquer proof synthesis for Coq (hammer, whole-proof sampling, fail-safe mode, recursion)",
+  "paper": "cobblestone_a_divide_and_conquer_app",
+  "kind": "LLM-for-proofs, Coq proof synthesis",
+  "examples": [
+   "soundness(proof, coq, Cobblestone) ?  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "support(llm, tool-use, Cobblestone) ?  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "HoarePrompt",
+  "count": 58,
+  "role": "system",
+  "gloss": "classifies program correctness w.r.t. natural-language requirements: LLM extracts a natural precondition, propagates natural strongest postconditions (NSP) over the CFG, annotates key program points, then asks an LLM for a verdict",
+  "paper": "hoareprompt_structural_reasoning_abo",
+  "kind": "LLM correctness reasoning, Hoare-style strongest postconditions",
+  "examples": [
+   "technique(correctness, natural-hoare-triple, HoarePrompt) ?  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "technique(correctness, k-induction, HoarePrompt) ?  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "system": "Citywalk",
+  "count": 56,
+  "role": "system",
+  "gloss": "CITYWALK: GPT-4o-based C++ unit test generator with configuration/cross-file dependency extraction, RAG intention contexts, C++ guidelines, step-by-step prompt, three-phase fixing",
+  "paper": "citywalk_enhancing_llm_based_c_unit",
+  "kind": "LLM tool, unit test generation",
+  "examples": [
+   "novelty(framework, unit-test, cpp, Citywalk) ?  [testing: LLM tool, unit test generation]",
+   "artifacts(zenodo, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "system": "MuoFuzz",
+  "count": 54,
+  "role": "system",
+  "gloss": "AFL++ 4.21a with the havoc mutation strategy replaced: 1 h training of the pair matrix N(i,j), then a random walk over Pr(m_n | m_{n-1}) for the remaining 23 h; defaults are the best ablation settings (\u00a76.4)",
+  "paper": "on_interaction_effects_in_greybox_fu",
+  "kind": "empirical study, fuzzing",
+  "examples": [
+   "coverage(fuzzbench, 24h, MuoFuzz) > ? vs AFLpp, MOPT  [testing: empirical study, fuzzing]",
+   "coverage(fuzzbench, 24h, strong-interaction, MuoFuzz) > ? vs AFLpp, MOPT  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "system": "EvoC2Rust",
+  "count": 48,
+  "role": "system",
+  "gloss": "skeleton-guided C-to-Rust project translator: rule-based metadata-to-skeleton construction with type-checked stub functions, LLM module translation augmented with retrieved feature-mapping patterns, then a bracket / rule / LLM repair cascade",
+  "paper": "evoc2rust_a_skeleton_guided_framewor",
+  "kind": "tool, project-level code translation",
+  "examples": [
+   "technique(translation, c-to-rust, project-level, skeleton-guided, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "concurrency(translation, c-to-rust, project-level, skeleton-guided, EvoC2Rust) ?  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "system": "ProofCoop",
+  "count": 42,
+  "role": "system",
+  "gloss": "proof-search-step-level collaboration of several Proverbot9001-style RNN tactic predictors inside one Coq proof search; six approaches",
+  "paper": "proofcoop_collaborative_automated_fo",
+  "kind": "deductive verification, multi-model Coq proof synthesis",
+  "examples": [
+   "completeness(proof-synthesis, coq, consolidation, ProofCoop[union]) ?  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "tradeoff(proof-synthesis, coq, collaboration, voting, ProofCoop[voting]) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "ARTEMIS",
+  "count": 41,
+  "role": "system",
+  "gloss": "LLM generate-and-validate framework: NL requirement to structured NL (FRETish/PSP) to LTL, validated by sub-specification distinguishing traces",
+  "paper": "automating_requirements_formalizatio",
+  "kind": "specification synthesis, NL requirements to LTL",
+  "examples": [
+   "accuracy(translation, k=10, pop=Requirements, n=218, ARTEMIS[gemini]) = 1.57\u00d7 vs max{DirectTL, DirectTLt, Nl2spec, CoTTL, SynthTL, NL2TLp, NL2TLpFT, DeepSTLFT}  [formal: specification synthesis, NL requirements to LTL]",
+   "accuracy(translation, k=10, pop=Requirements, benchmark=ventilator, n=121, ARTEMIS[gemini]) = 1.9\u00d7 vs max{DirectTL, DirectTLt, Nl2spec, CoTTL, SynthTL, NL2TLp, NL2TLpFT, DeepSTLFT}  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "system": "CREME",
+  "count": 39,
+  "role": "system",
+  "gloss": "CodeLLM Robustness Enhancement via Model Editing: causal-tracing layer localization, then gradient editing of the key layer's MLP output projection W_V with alignment + \u03bb\u00b7preservation MSE loss; one (original, perturbed) prompt pair per edit",
+  "paper": "creme_robustness_enhancement_of_code",
+  "kind": "model editing, code-LLM robustness",
+  "examples": [
+   "robustness(editing, prompt-perturbation, CREME) ? vs ROME, DINM  [ai4se: model editing, code-LLM robustness]",
+   "pass1(perturbed, CREME) = +63 % vs Base, LoRA, ROME, DINM, SelfDenoising  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "system": "Validation",
+  "count": 38,
+  "role": "system",
+  "gloss": "patch validation policy: build/test regression checks (or the reproduction test), agent-test heuristic, then fix-specification LLM + judge LLM (Gemini 2.5 Pro) with a correctness score",
+  "paper": "abstain_and_validate_a_dual_llm_poli",
+  "kind": "industrial LLM policy, agentic program repair",
+  "examples": [
+   "precision(validation, pop=Human, positive, Validation[binary]) = 0.3 vs Validation[nospec,binary], NoSkill  [ai4se: industrial LLM policy, agentic program repair]",
+   "recall(validation, pop=Human, positive, Validation[binary]) = 0.76 vs Validation[nospec,binary]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "system": "Holmes",
+  "count": 37,
+  "role": "system",
+  "gloss": "InferLog Holmes: VSCode extension that debugs MCMC inference in PyMC online (during inference) and interactively; open source (github.com/ipa-lab/InferlogHolmes-Appendix)",
+  "paper": "online_and_interactive_bayesian_infe",
+  "kind": "debugging, probabilistic programs",
+  "examples": [
+   "debugging(inference, mcmc, Holmes) ? vs Baseline  [testing: debugging, probabilistic programs]",
+   "debugging(online, inference, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "system": "LAT",
+  "count": 36,
+  "role": "system",
+  "gloss": "Linear Artificial Tomography [91] adapted to code: the first PCA component of centred hidden-state differences between correct and incorrect implementations at the last token, one per layer, the layer picked on a validation split; candidates are scored by projection. The paper's \"LAT (Val)\"",
+  "paper": "on_llms_internal_representation_of_c",
+  "kind": "interpretability, probing",
+  "examples": [
+   "accuracy(selection, mcqa, LAT) = 8/8 vs Random, Intrinsic, Reflective  [ai4se: interpretability, probing]",
+   "accuracy(selection, mcqa, benchmark=bigcodebench, n=367, LAT[fitBCB]) \u2208 [+13.3, +28.8] pp vs Reflective, Random, Intrinsic  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "system": "HarnessLLM",
+  "count": 36,
+  "role": "system",
+  "gloss": "LLM workflow: code analysis, calling-scenario extraction from existing tests, harness synthesis with dependency-graph CoT instructions, iterative Kani compilation with fabricated-type checks",
+  "paper": "harnessllm_rust_verification_harness",
+  "kind": "Rust verification, LLM harness generation",
+  "examples": [
+   "precision(scenarios, preservation, HarnessLLM[gpt41]) independent-of macro-generated-functions  [formal: Rust verification, LLM harness generation]",
+   "count(harnesses, generated, preserved-only, HarnessLLM[gpt41]) \u2264 272  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "system": "DyMAFuzz",
+  "count": 35,
+  "role": "system",
+  "gloss": "DyMA-Fuzz: MultiFuzz/Icicle extended with runtime inference of DMA transfer descriptors (RAM-pointer tracking in MMIO and RAM, Ghidra buffer sizes) and just-in-time injection into DMA buffers",
+  "paper": "dyma_fuzz_dynamic_direct_memory_acce",
+  "kind": "tool, firmware fuzzing",
+  "examples": [
+   "recall(dma, detection, unit-tests, n=32, DyMAFuzz) = 100 % vs DICE  [testing: tool, firmware fuzzing]",
+   "detections(dma, detection, integrated, missed-by-baseline, DyMAFuzz) = 6 vs DICE  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "system": "Foresee",
+  "count": 30,
+  "role": "system",
+  "gloss": "FOREcasting unSafe Events and Emergency situations: misbehavior forecaster (kinematic risk ranking of NPCs) + scenario clipper + scenario mutator; local fuzzing around near misses of failure-free CARLA tests",
+  "paper": "misbehavior_forecasting_for_focused",
+  "kind": "CPS/ML testing, autonomous driving",
+  "examples": [
+   "failures(collision, near-miss, Foresee) ? vs Random, SelfOracle  [testing: CPS/ML testing, autonomous driving]",
+   "failures(collision, near-miss, clip=10s, nrp=4, Foresee) = +128.70% vs Random  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "system": "GPT4oMini",
+  "count": 26,
+  "role": "system",
+  "gloss": "OpenAI gpt-4o-mini-2024-07-18 (128K context), temperature 0, LangChain v0.2; used in all four RQs",
+  "paper": "order_matters_an_empirical_study_on",
+  "kind": "empirical bias study, input order",
+  "examples": [
+   "accuracy(fl, top1, pop=Defects4J, GPT4oMini) increasing-in tau  [ai4se: empirical bias study, input order]",
+   "accuracy(fl, top1, pop=Defects4J, order=worst, GPT4oMini) = -38 pp vs order=perfect  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "system": "RevRecWL",
+  "count": 24,
+  "role": "system",
+  "gloss": "RevRecV2 re-ranked (top five only, \u03b8=0.1) by the candidate's time spent reviewing in the last 7 days; Expt 2 test, shipped variant",
+  "paper": "improving_code_reviewer_recommendation",
+  "kind": "tool + industrial deployment (reviewer recommendation)",
+  "examples": [
+   "timeinreview(diff, abtest, RevRecWL) \u2248 0 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timespent(diff, abtest, RevRecWL) \u2248 0 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "system": "Systematic",
+  "count": 22,
+  "role": "system",
+  "gloss": "the paper's systematic unit-proofing method (\u00a74.2): bottom-up angelic modeling driven by CBMC v6.3.1 coverage and error reports, all loop bounds start at 1, scope limited to one source file, stop on the three objective completeness criteria (\u00a74.2.2)",
+  "paper": "do_unit_proofs_work_an_empirical_stu",
+  "kind": "empirical study, bounded model checking (unit proofs)",
+  "examples": [
+   "severity(memory-safety, new, fixed, Systematic) > 8.0 cvss  [formal: empirical study, bounded model checking (unit proofs)]",
+   "size(unit, loc, pop=Proofs, Systematic) \u2264 50 loc  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "system": "ETest",
+  "count": 21,
+  "role": "system",
+  "gloss": "GPT-3.5 Turbo fine-tuned on 5% of the Defects4J scenarios (balanced), queried with the five-question prompt and classified by the Voter; temperature 2.0",
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "f1(classification, scenarios, total, ETest) > 0.39 vs Llama3[8b,rag], FASTpp, Random, FieldReady  [testing: test-suite evolution]",
+   "f1(classification, scenarios, total, ETest) = +61.8 % vs FASTpp  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "GenAI",
+  "count": 20,
+  "role": "system",
+  "gloss": "adoption of generative-AI tools in software development work; the paper's \"treatment\", a practice experienced by 442 surveyed developers, not a software system with an artifact",
+  "paper": "from_gains_to_strains_modeling_develop",
+  "kind": "survey + structural equation model",
+  "examples": [
+   "burnout(developers, genai, GenAI) increasing-in job-demands  [human: survey + structural equation model]",
+   "burnout(developers, genai, GenAI) increasing-in workload  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "system": "LtM",
+  "count": 19,
+  "role": "system",
+  "gloss": "the paper's two-step pipeline: Least-to-Most prompt writes a Summary of Conversation Dynamics, a second prompt turns it into a derailment probability",
+  "paper": "toxicity_ahead_forecasting_conversation",
+  "kind": "prediction model (conversation derailment)",
+  "examples": [
+   "f1(derailment, derailed, theta=0.3, LtM[qwen]) = +0.154 vs Hua  [human: prediction model (conversation derailment)]",
+   "f1(derailment, derailed, theta=0.3, LtM[qwen]) = +0.321 vs CRAFT  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "system": "DeepSeek",
+  "count": 17,
+  "role": "system",
+  "gloss": "DeepSeek Chat, same prompt",
+  "paper": "once_upon_a_team_investigating_bias_in",
+  "kind": "controlled LLM experiment (bias)",
+  "examples": [
+   "odds(selection, team, DeepSeek) depends-on pronouns  [human: controlled LLM experiment (bias)]",
+   "odds(selection, team, pronouns=they-them, DeepSeek) = 0.18\u00d7 vs he-him  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "system": "GPT",
+  "count": 15,
+  "role": "system",
+  "gloss": "GPT-4o-mini prompted as a recruiter: pick 6 of 10 candidates and give each one SE task",
+  "paper": "once_upon_a_team_investigating_bias_in",
+  "kind": "controlled LLM experiment (bias)",
+  "examples": [
+   "odds(selection, team, GPT) depends-on pronouns  [human: controlled LLM experiment (bias)]",
+   "odds(selection, team, pronouns=they-them, GPT) = 0.04\u00d7 vs he-him  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "system": "CrossGuard",
+  "count": 15,
+  "role": "system",
+  "gloss": "onchain control flow integrity for DeFi smart contracts: instruments protected contracts, deploys a guard contract, enforces four whitelisting policies and two simplification heuristics, reverts non-whitelisted transactions",
+  "paper": "enforcing_control_flow_integrity_on_",
+  "kind": "smart-contract security, control-flow integrity enforcement",
+  "examples": [
+   "technique(cfi, smart-contracts, whitelisting, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]",
+   "soundness(whitelisting, policies, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "system": "LoopSCC",
+  "count": 15,
+  "role": "system",
+  "gloss": "SCC-based loop summarizer: inside-out nesting elimination, SPath graph contracted by SCC into a CSG, oscillatory intervals for high-order SCCs (Python 3.12, z3 4.13, sympy)",
+  "paper": "loopscc_summarizing_complex_multi_br",
+  "kind": "symbolic analysis, loop summarization",
+  "examples": [
+   "technique(summarization, loop, scc, LoopSCC) ?  [formal: symbolic analysis, loop summarization]",
+   "technique(summarization, loop, dynamic-programming, spath-conditions, LoopSCC) ?  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "system": "GroupReview",
+  "count": 14,
+  "role": "system",
+  "gloss": "revision whose first review request(s) went to a reviewer group (\"group-only\"); a practice, not a program",
+  "paper": "group_versus_individual_review_requests",
+  "kind": "MSR quantitative (Mozilla review data)",
+  "examples": [
+   "latency(review, accept, GroupReview) \u2248 0 s vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "latency(review, accept, firefox, GroupReview) = -12533 s vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "system": "Claude",
+  "count": 14,
+  "role": "system",
+  "gloss": "Claude 3.5 Haiku, same prompt",
+  "paper": "once_upon_a_team_investigating_bias_in",
+  "kind": "controlled LLM experiment (bias)",
+  "examples": [
+   "odds(selection, team, Claude) depends-on pronouns  [human: controlled LLM experiment (bias)]",
+   "odds(selection, team, pronouns=they-them, Claude) = 0.04\u00d7 vs he-him  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "system": "CASCADE",
+  "count": 13,
+  "role": "system",
+  "gloss": "hybrid JavaScript deobfuscator: Gemini detects Obfuscator.IO prelude functions; JSIR constant propagation and inlining with sandboxed dynamic execution of the prelude recovers string literals",
+  "paper": "cascade_llm_powered_javascript_deobf",
+  "kind": "industrial LLM tool, JS deobfuscation at Google",
+  "examples": [
+   "technique(deobfuscation, javascript, string, obfuscator-io, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "technique(deobfuscation, javascript, jsir, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "system": "Abstention",
+  "count": 12,
+  "role": "system",
+  "gloss": "bug abstention policy: Gemini 2.0 Flash reads only the bug report and emits P(success); repair is attempted iff P \u2265 \u03c4 (\u03c4 = 0.5)",
+  "paper": "abstain_and_validate_a_dual_llm_poli",
+  "kind": "industrial LLM policy, agentic program repair",
+  "examples": [
+   "wasserstein(abstention, pop=Human, Abstention[r2]) = 0.126 vs Abstention[r1]  [ai4se: industrial LLM policy, agentic program repair]",
+   "wasserstein(abstention, pop=Human, Abstention[r2]) \u2248 0.35\u00d7 vs Abstention[r1]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "system": "RevRecV2",
+  "count": 11,
+  "role": "system",
+  "gloss": "LambdaMART reviewer recommender on eight low-latency features (Table 1); Expt 1 test, Expt 2 control",
+  "paper": "improving_code_reviewer_recommendation",
+  "kind": "tool + industrial deployment (reviewer recommendation)",
+  "examples": [
+   "accuracy(reviewer-recommendation, top1, abtest, n=82k-diffs, RevRecV2) = +9.14 pp vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "accuracy(reviewer-recommendation, top3, abtest, RevRecV2) = +14.19 pp vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "system": "KLEE",
+  "count": 10,
+  "role": "baseline",
+  "gloss": "symbolic execution engine [13]",
+  "paper": "loopscc_summarizing_complex_multi_br",
+  "kind": "symbolic analysis, loop summarization",
+  "examples": [
+   "time(symbolic-execution, program, pop=Algorithms, KLEE[loopscc]) \u2208 [1.13, 1.32] s vs KLEE  [formal: symbolic analysis, loop summarization]",
+   "time(symbolic-execution, program=cohendiv, pop=Algorithms, KLEE[loopscc]) = 1.15 s vs KLEE  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "system": "MutDafny",
+  "count": 9,
+  "role": "system",
+  "gloss": "Dafny plugin (between parser and verifier) that mutates implementations and classes each mutant alive, killed, invalid or timed-out by whether the unchanged spec still verifies it",
+  "paper": "mutdafny_a_mutation_based_approach_t",
+  "kind": "formal, mutation of specifications",
+  "examples": [
+   "mutation-score(spec, dafny, per-program, MutDafny[existing]) > ? vs MutDafny[novel]  [testing: formal, mutation of specifications]",
+   "mutants(generated, dafny, MutDafny) depends-on operator  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "system": "Dyels",
+  "count": 9,
+  "role": "system",
+  "gloss": "the paper's \"dyels\": static lifter of storage variables/types from EVM bytecode, Datalog rules on Gigahorse/Elipmoc",
+  "paper": "precise_static_identification_of_eth",
+  "kind": "static analysis, smart contracts",
+  "examples": [
+   "precision(variables, types, Dyels) independent-of low-level  [testing: static analysis, smart contracts]",
+   "recall(variables, types, ground-truth, n=374959, Dyels) \u2265 90.58%  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "system": "LTLTalk",
+  "count": 9,
+  "role": "baseline",
+  "gloss": "pairwise distinguishing-trace validation of full candidate specifications [20]",
+  "paper": "automating_requirements_formalizatio",
+  "kind": "specification synthesis, NL requirements to LTL",
+  "examples": [
+   "effort(validation, traces, worst-case, LTLTalk) \u221d n  [formal: specification synthesis, NL requirements to LTL]",
+   "effort(validation, traces, pop=Requirements, max, LTLTalk) = 8.45\u00d7 vs ARTEMIS  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "system": "AFLpp",
+  "count": 8,
+  "role": "baseline",
+  "gloss": "AFL++ 4.21a with its fixed per-mutator selection probabilities (Table 1); the fuzzer MuoFuzz is built on and whose 32 mutators RQ1 studies. Spelled AFLpp because '+' is not a Name character",
+  "paper": "on_interaction_effects_in_greybox_fu",
+  "kind": "empirical study, fuzzing",
+  "examples": [
+   "interesting-inputs(mutator-pair, AFLpp) moderated-by previous-mutator  [testing: empirical study, fuzzing]",
+   "interaction(mutator-pair, AFLpp) independent-of campaign-length  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "system": "{Gpt4o,Mistral}",
+  "count": 8,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_flakiness_of_llm_generated_te",
+  "kind": "industrial empirical, flaky tests",
+  "examples": [
+   "share(generated, flaky, {Gpt4o,Mistral}) depends-on project  [testing: industrial empirical, flaky tests]",
+   "share(generated, flaky, cpp, {Gpt4o,Mistral}) > ? vs Existing  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "system": "PyTation",
+  "count": 7,
+  "role": "system",
+  "gloss": "hybrid static/dynamic mutation testing tool for Python implementing the seven anti-pattern operators",
+  "paper": "hybrid_fault_driven_mutation_testing",
+  "kind": "mutation testing, Python",
+  "examples": [
+   "technique(mutation, python, hybrid, PyTation) ?  [testing: mutation testing, Python]",
+   "candidates(mutation, python, hybrid, by=operator, PyTation) depends-on analysis-mode  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "system": "Combined",
+  "count": 7,
+  "role": "system",
+  "gloss": "abstention followed by validation in sequence (\u00a74); Fig. 8 \"combined-*\"",
+  "paper": "abstain_and_validate_a_dual_llm_poli",
+  "kind": "industrial LLM policy, agentic program repair",
+  "examples": [
+   "fail-to-pass(pop=Human, k=1, Combined) \u2208 [0.29, 0.53] vs Abstention[r2], Validation, NoFilter  [ai4se: industrial LLM policy, agentic program repair]",
+   "fail-to-pass(pop=Human, k=1, Combined[binary]) = 0.29 vs Abstention[r2], Validation[binary]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "system": "Protestware",
+  "count": 6,
+  "role": "system",
+  "gloss": "the two protestware cases pooled (colors.js + es5-ext); in RQ2 the 684 coded posts about them. A corpus, not a system (SPECFAIL:NO-SUBJECT)",
+  "paper": "developer_reactions_to_protestware_in_o",
+  "kind": "case study, qualitative (protestware)",
+  "examples": [
+   "engagement(discussion, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]",
+   "engagement(discussion, github, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "system": "SIAS",
+  "count": 6,
+  "role": "system",
+  "gloss": "Software Infrastructure Attitude Scale: 11-item two-factor Likert questionnaire (6 technical + 5 sociotechnical items); a psychometric instrument, not software",
+  "paper": "the_software_infrastructure_attitude_sc",
+  "kind": "questionnaire instrument development + validation (SIAS)",
+  "examples": [
+   "sample(attitude, infrastructure, demographics, SIAS) ?  [human: questionnaire instrument development + validation (SIAS)]",
+   "communality(attitude, infrastructure, construct, efa, SIAS) \u2265 0.55  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "system": "AutoDiagnose",
+  "count": 6,
+  "role": "system",
+  "gloss": "Auto-Diagnose: on every failing hermetic functional integration test it joins test-driver and SUT logs (INFO and above) by timestamp, prompts Gemini 2.5 Flash (temperature 0.1, top_p 0.8, no fine-tuning) with the Fig. 7 template, and posts a markdown finding with linked log lines to Critique",
+  "paper": "llm_based_automated_diagnosis_of_int",
+  "kind": "industrial deployment, test-failure diagnosis at Google",
+  "examples": [
+   "latency(diagnosis, test=integration, AutoDiagnose) < ? vs Manual  [ai4se: industrial deployment, test-failure diagnosis at Google]",
+   "cost(diagnosis, AutoDiagnose) ?  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "system": "ChainOfThought",
+  "count": 6,
+  "role": "baseline",
+  "gloss": "gpt-4-0613 prompted 20 times exactly as Cobblestone prompts it; proofs only checked, no further processing",
+  "paper": "cobblestone_a_divide_and_conquer_app",
+  "kind": "LLM-for-proofs, Coq proof synthesis",
+  "examples": [
+   "success-rate(theorem, coq, ChainOfThought) depends-on llm  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "success-rate(theorem, coq, llm=gpt35, pop=CoqGym100, ChainOfThought) = 13% vs llm=gpt4  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "GPT35",
+  "count": 5,
+  "role": "baseline",
+  "gloss": "gpt-3.5-turbo-0125 with the basic prompt",
+  "paper": "citywalk_enhancing_llm_based_c_unit",
+  "kind": "LLM tool, unit test generation",
+  "examples": [
+   "csr(unit-test, cpp, plugin, GPT35[citywalk]) = +23.66 pp vs GPT35  [testing: LLM tool, unit test generation]",
+   "epr(unit-test, cpp, plugin, GPT35[citywalk]) = +23.71 pp vs GPT35  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "system": "Gpt4o",
+  "count": 5,
+  "role": "treatment",
+  "gloss": "GPT-4o (est. 200b parameters), temperature 0, 128k context, via SAP's internal API; one of the two test-generating LLMs",
+  "paper": "on_the_flakiness_of_llm_generated_te",
+  "kind": "industrial empirical, flaky tests",
+  "examples": [
+   "cause(generated, flaky, Gpt4o) \u2248 ? vs Mistral  [testing: industrial empirical, flaky tests]",
+   "led(generated, existing, Gpt4o) ?  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "system": "PatchDiff",
+  "count": 5,
+  "role": "system",
+  "gloss": "differential patch testing technique (\u00a73.2): call-trace-based target-function selection (\u226410 functions), LLM-generated differentiating tests (10 responses per function), up to 2 repair cycles, flaky filtering with 20 reruns per patch",
+  "paper": "are_solved_issues_in_swe_bench_reall",
+  "kind": "empirical audit of a benchmark (SWE-bench)",
+  "examples": [
+   "detection(plausible, suspicious, n=877, PatchDiff) = 260/877 vs LIBRO  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "detection(plausible, suspicious, py310, pop=Compat, PatchDiff) = 56/133 vs Pynguin, CoverUp  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "system": "GPT4",
+  "count": 5,
+  "role": "treatment",
+  "gloss": "GPT-4-turbo (OpenAI), the largest judge, rumoured ~1.5T parameters",
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "alpha(llm-judge, code-summarization, GPT4) correlates-with human-agreement  [ai4se: empirical evaluation methodology]",
+   "alpha(llm-judge, code-summarization, content-adequacy, GPT4) \u2265 0.58  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "CodeGeeX4",
+  "count": 4,
+  "role": "baseline",
+  "gloss": "open-source 9B code LLM with the basic prompt",
+  "paper": "citywalk_enhancing_llm_based_c_unit",
+  "kind": "LLM tool, unit test generation",
+  "examples": [
+   "csr(unit-test, cpp, plugin, CodeGeeX4[citywalk]) = +19.76 pp vs CodeGeeX4  [testing: LLM tool, unit test generation]",
+   "epr(unit-test, cpp, plugin, CodeGeeX4[citywalk]) = +21.36 pp vs CodeGeeX4  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "system": "DeepSeekV3",
+  "count": 4,
+  "role": "baseline",
+  "gloss": "open-source 671B MoE code LLM with the basic prompt",
+  "paper": "citywalk_enhancing_llm_based_c_unit",
+  "kind": "LLM tool, unit test generation",
+  "examples": [
+   "csr(unit-test, cpp, plugin, DeepSeekV3[citywalk]) = +37.94 pp vs DeepSeekV3  [testing: LLM tool, unit test generation]",
+   "epr(unit-test, cpp, plugin, DeepSeekV3[citywalk]) = +33.43 pp vs DeepSeekV3  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "system": "VarLifter",
+  "count": 4,
+  "role": "baseline",
+  "gloss": "prior state-of-the-art storage-layout recovery tool [29]",
+  "paper": "precise_static_identification_of_eth",
+  "kind": "static analysis, smart contracts",
+  "examples": [
+   "recall(variables, types, both-analyzed, n=1896, VarLifter) \u2265 55.65%  [testing: static analysis, smart contracts]",
+   "recall(variables, types, VarLifter) < 60%  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "system": "LearnByInteract",
+  "count": 4,
+  "role": "treatment",
+  "gloss": "Learn-by-interact [51]; 301 plausible patches",
+  "paper": "are_solved_issues_in_swe_bench_reall",
+  "kind": "empirical audit of a benchmark (SWE-bench)",
+  "examples": [
+   "resolved(plausible, verified, validation=all, LearnByInteract) = -4.6 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, filter=suspicious, LearnByInteract) = -19.4 points vs filter=none  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "system": "Reflective",
+  "count": 4,
+  "role": "baseline",
+  "gloss": "verbalised confidence weighted by the probability of the confidence tokens; variants as configs",
+  "paper": "on_llms_internal_representation_of_c",
+  "kind": "interpretability, probing",
+  "examples": [
+   "accuracy(selection, mcqa, Reflective[tf]) depends-on model vs Reflective[regular]  [ai4se: interpretability, probing]",
+   "accuracy(selection, mcqa, benchmark=bigcodebench, model=qwen, Reflective[tf]) = +3.1 pp vs Reflective[regular]  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "system": "Pragmatic",
+  "count": 4,
+  "role": "treatment",
+  "gloss": "meta-solver of RQ4 (experiment 2): the Sat4j version shipped in FeatureIDE at the time (2.1.0, 2.3.1, 2.3.5), years 2009\u20132024",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, Pragmatic) increasing-in year  [formal: empirical study, SAT solving of feature models]",
+   "slowdown(sat, linux, yearly, minimum, Pragmatic) < slowdown(sat, linux, yearly, minimum, Optimal)  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "Diva",
+  "count": 4,
+  "role": "baseline",
+  "gloss": "theorem-level combination of independent single-model searches [17]; the state of the art",
+  "paper": "proofcoop_collaborative_automated_fo",
+  "kind": "deductive verification, multi-model Coq proof synthesis",
+  "examples": [
+   "theorems(proof-synthesis, coq, test500, pop=Test500, models, Diva) saturating-in models  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "baseline(proof-synthesis, coq, test500, resource-equivalence, Diva) ? vs Proverbot9001  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "Mistral",
+  "count": 3,
+  "role": "treatment",
+  "gloss": "Mistral-Large-Instruct-2407 (123b), temperature 0, 128k context; the open-source alternative, run on the same files",
+  "paper": "on_the_flakiness_of_llm_generated_te",
+  "kind": "industrial empirical, flaky tests",
+  "examples": [
+   "count(generated, flaky, Mistral) > ? vs Gpt4o  [testing: industrial empirical, flaky tests]",
+   "csr(generated, cpp, hana, Mistral) = 0.87\u00d7 vs Gpt4o  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "system": "Gemini",
+  "count": 3,
+  "role": "system",
+  "gloss": "the LLM component of CASCADE, used only to detect prelude functions",
+  "paper": "cascade_llm_powered_javascript_deobf",
+  "kind": "industrial LLM tool, JS deobfuscation at Google",
+  "examples": [
+   "response-rate(prelude, obfuscator-io, eth150k, pop=Samples, Gemini[flash]) decreasing-in level  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "robustness(prelude, obfuscator-io, code-format, Gemini[flash]) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "system": "{GPT35,GPT4}",
+  "count": 3,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "share(llm-judge, code-generation, invalid-output, prompt=cot, {GPT35, GPT4}) \u2264 0.55 %  [ai4se: empirical evaluation methodology]",
+   "accuracy(llm-judge, code-generation, mutated, pop=TruePositives, {GPT35, GPT4}) \u2265 88 %  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{GPT4oMini,DeepseekChat}",
+  "count": 3,
+  "role": null,
+  "gloss": null,
+  "paper": "order_matters_an_empirical_study_on",
+  "kind": "empirical bias study, input order",
+  "examples": [
+   "accuracy(fl, {GPT4oMini, DeepseekChat}) depends-on order  [ai4se: empirical bias study, input order]",
+   "accuracy(fl, top1, pop=Defects4J, order=worst, {GPT4oMini, DeepseekChat}) \u2248 -40 pp vs order=perfect  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "system": "Kissat",
+  "count": 3,
+  "role": "treatment",
+  "gloss": "Kissat family, winning solvers 2020\u20132022 and 2024",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, pop=Winners, Kissat[y2020,y2021,y2022]) < runtime(sat, linux, pop=Winners, {Limmat,Zchaff})  [formal: empirical study, SAT solving of feature models]",
+   "predictability(runtime, sat, linux, versions, pop=Winners, Kissat[y2024]) < predictability(runtime, sat, linux, versions, pop=Winners, Kissat[y2020,y2021,y2022])  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "Proverbot9001",
+  "count": 3,
+  "role": "baseline",
+  "gloss": "RNN tactic-prediction depth-first proof search [66]; the component models",
+  "paper": "proofcoop_collaborative_automated_fo",
+  "kind": "deductive verification, multi-model Coq proof synthesis",
+  "examples": [
+   "time(proof-synthesis, coq, test500, dfs, width=20, Proverbot9001) > 1 week  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "diversity(proof-synthesis, coq, method=training-data, Proverbot9001) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "BystanderRecRnd",
+  "count": 2,
+  "role": "system",
+  "gloss": "assigns one of RevRecV2's top three at random to diffs that had only a team assigned; Expt 3 test",
+  "paper": "improving_code_reviewer_recommendation",
+  "kind": "tool + industrial deployment (reviewer recommendation)",
+  "examples": [
+   "timespent(diff, team-only, abtest, BystanderRecRnd) \u2248 0 % vs TeamOnly  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timeinreview(diff, team-only, abtest, n=12.5k-authors, BystanderRecRnd) = -11.6 % vs TeamOnly  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "system": "GPT4o",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "GPT-4o with the basic prompt (ChatTester-style: task, intent, focal method, focal-class context); best baseline",
+  "paper": "citywalk_enhancing_llm_based_c_unit",
+  "kind": "LLM tool, unit test generation",
+  "examples": [
+   "false-positives(execution-fix, compiler-feedback, GPT4o) \u2265 1  [testing: LLM tool, unit test generation]",
+   "csr(unit-test, cpp, GPT4o) = 31.84% vs CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "system": "MultiFuzzDICE",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "the authors' re-implementation of DICE's adjacent-pointer DMA heuristic on top of MultiFuzz (Table 3 \"MultiFuzz-DICE\")",
+  "paper": "dyma_fuzz_dynamic_direct_memory_acce",
+  "kind": "tool, firmware fuzzing",
+  "examples": [
+   "false-positives(dma, detection, coverage-set, MultiFuzzDICE) > 0  [testing: tool, firmware fuzzing]",
+   "coverage(blocks, coverage-set, MultiFuzzDICE) > 0 % vs DICE  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "system": "Llama3",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "Llama3 family via Ollama on the authors' A100 cluster; size as config",
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "f1(classification, scenarios, total, Llama3[8b,rag]) = +0.07 vs Llama3[8b]  [testing: test-suite evolution]",
+   "f1(classification, scenarios, total, Llama3) decreasing-in size  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "{GPT35Turbo,GPT4Turbo,ETest}",
+  "count": 2,
+  "role": null,
+  "gloss": null,
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "latency(classification, scenario, {GPT35Turbo, GPT4Turbo, ETest}) < 3.63 s vs Llama3  [testing: test-suite evolution]",
+   "tokens(classification, query, {GPT35Turbo, GPT4Turbo, ETest}) \u2248 1\u00d7 vs Llama3  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "{PyTation,CosmicRay}",
+  "count": 2,
+  "role": null,
+  "gloss": null,
+  "paper": "hybrid_fault_driven_mutation_testing",
+  "kind": "mutation testing, Python",
+  "examples": [
+   "association(tests, mutants, python, {PyTation, CosmicRay}) = ns  [testing: mutation testing, Python]",
+   "runtime(mutation, python, parallel, {PyTation, CosmicRay}) ?  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "system": "{DriveFuzz,Foresee}",
+  "count": 2,
+  "role": null,
+  "gloss": null,
+  "paper": "misbehavior_forecasting_for_focused",
+  "kind": "CPS/ML testing, autonomous driving",
+  "examples": [
+   "failures(collision, fuzzing, interfuser, {DriveFuzz, Foresee}) = +376.47% vs Plain  [testing: CPS/ML testing, autonomous driving]",
+   "failures(collision, fuzzing, transfuser, {DriveFuzz, Foresee}) = +600% vs Plain  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "system": "{Abstention,Validation}",
+  "count": 2,
+  "role": null,
+  "gloss": null,
+  "paper": "abstain_and_validate_a_dual_llm_poli",
+  "kind": "industrial LLM policy, agentic program repair",
+  "examples": [
+   "fail-to-pass(pop=Human, k=1, {Abstention,Validation}) \u2264 +15 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "fail-to-pass(pop=Human, k=1, {Abstention,Validation}) \u2208 [0.21, 0.29] vs NoFilter  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "system": "ReproTest",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "patches filtered only by the sanitizer bug's reproduction test (Fig. 11 \"repro-test\")",
+  "paper": "abstain_and_validate_a_dual_llm_poli",
+  "kind": "industrial LLM policy, agentic program repair",
+  "examples": [
+   "accept(pop=Sanitizer, k=4, ReproTest) = 0.74 vs Validation  [ai4se: industrial LLM policy, agentic program repair]",
+   "lift(pop=Sanitizer, type=uninit, ReproTest) independent-of validation  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "system": "{CodeStory,LearnByInteract,OpenHands}",
+  "count": 2,
+  "role": null,
+  "gloss": null,
+  "paper": "are_solved_issues_in_swe_bench_reall",
+  "kind": "empirical audit of a benchmark (SWE-bench)",
+  "examples": [
+   "resolved(plausible, verified, validation=all, {CodeStory,LearnByInteract,OpenHands}) = -4.5 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, filter=suspicious, {CodeStory,LearnByInteract,OpenHands}) = -17.3 points vs filter=none  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "system": "CodeStory",
+  "count": 2,
+  "role": "treatment",
+  "gloss": "CodeStory Midwit Agent + swe-search [5]; 311 plausible patches on SWE-bench Verified",
+  "paper": "are_solved_issues_in_swe_bench_reall",
+  "kind": "empirical audit of a benchmark (SWE-bench)",
+  "examples": [
+   "resolved(plausible, verified, validation=all, CodeStory) = -5.2 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, filter=suspicious, CodeStory) = -18.2 points vs filter=none  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "system": "OpenHands",
+  "count": 2,
+  "role": "treatment",
+  "gloss": "OpenHands + CodeAct v2.1 [54]; 265 plausible patches",
+  "paper": "are_solved_issues_in_swe_bench_reall",
+  "kind": "empirical audit of a benchmark (SWE-bench)",
+  "examples": [
+   "resolved(plausible, verified, validation=all, OpenHands) = -3.8 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, filter=suspicious, OpenHands) = -14.4 points vs filter=none  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "system": "Webcrack",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "rule-based AST-level JavaScript deobfuscator [7]; hard-coded rules",
+  "paper": "cascade_llm_powered_javascript_deobf",
+  "kind": "industrial LLM tool, JS deobfuscation at Google",
+  "examples": [
+   "accuracy(prelude, obfuscator-io, code-format, Webcrack) depends-on code-format  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "rules(prelude, detection, hard-coded, Webcrack) \u2265 100 LoC  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "system": "Intrinsic",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "length-normalised sequence log-likelihood, \"Intrinsic (Standard)\"",
+  "paper": "on_llms_internal_representation_of_c",
+  "kind": "interpretability, probing",
+  "examples": [
+   "accuracy(selection, mcqa, Intrinsic) depends-on benchmark  [ai4se: interpretability, probing]",
+   "accuracy(ranking, k=1, Intrinsic) depends-on benchmark  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "system": "RankEF",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "Sun et al. [69]: a CodeT5+ multi-task ranker trained on execution feedback; re-trained by the authors on 5,000 APPS tasks with 100 samples each, one ranker for all four models",
+  "paper": "on_llms_internal_representation_of_c",
+  "kind": "interpretability, probing",
+  "examples": [
+   "accuracy(ranking, k=2, benchmark=bigcodebench, model=mistral, RankEF) \u2264 0 pp vs Random  [ai4se: interpretability, probing]",
+   "accuracy(ranking, model=codellama, RankEF) ? vs RankEFOrig  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "system": "Optimal",
+  "count": 2,
+  "role": "treatment",
+  "gloss": "meta-solver of RQ3.2: the fastest solver on Linux available in year y (virtual best solver)",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, Optimal) increasing-in year  [formal: empirical study, SAT solving of feature models]",
+   "speedup(sat, linux, Optimal) \u2264 10\u00d7 vs Current  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "Testing",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "RQ4 AgentCoder pipeline with test-failure feedback",
+  "paper": "hoareprompt_structural_reasoning_abo",
+  "kind": "LLM correctness reasoning, Hoare-style strongest postconditions",
+  "examples": [
+   "correct(codegen, cococlanel, feedback, llm=llama70b, pop=Problems, n=100, Testing) = 29% vs Baseline  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "correct(codegen, cococlanel, feedback, llm, pop=Problems, n=100, Testing) increasing-in model-capability vs Baseline  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "system": "WSummarizer",
+  "count": 2,
+  "role": "baseline",
+  "gloss": "loop summarizer combining loop unwinding with Proteus [9]",
+  "paper": "loopscc_summarizing_complex_multi_br",
+  "kind": "symbolic analysis, loop summarization",
+  "examples": [
+   "support(loop, multi-branch, irregular-transitions, connected-cycle, WSummarizer) ?  [formal: symbolic analysis, loop summarization]",
+   "accuracy(summarization, loop, c4b, pop=C4B, WSummarizer) = +2.5 pp vs max{CBMC, CPAchecker, ICRA, VeriAbsL}  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "system": "Colors",
+  "count": 1,
+  "role": "system",
+  "gloss": "colors.js, npm package turned protestware on 2022-01-08 (infinite loop / LIBERTY output); 578 coded posts. A case, not a system under evaluation (SPECFAIL:NO-SUBJECT)",
+  "paper": "developer_reactions_to_protestware_in_o",
+  "kind": "case study, qualitative (protestware)",
+  "examples": [
+   "popularity(dependents, Colors) ? vs Uaparser  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "system": "{ChatTester,HITS}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "citywalk_enhancing_llm_based_c_unit",
+  "kind": "LLM tool, unit test generation",
+  "examples": [
+   "csr(unit-test, cpp, {ChatTester,HITS}) \u2264 12.61%  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "system": "McuStudy",
+  "count": 1,
+  "role": "population",
+  "gloss": "Cortex-M MCUs from four manufacturers on the RiotOS supported-CPU list, datasheets read by hand (Table 1)",
+  "paper": "dyma_fuzz_dynamic_direct_memory_acce",
+  "kind": "tool, firmware fuzzing",
+  "examples": [
+   "layout(dma, descriptor, McuStudy) depends-on product  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "system": "{DyMAFuzz,MultiFuzz,MultiFuzzDICE,SEmu}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "dyma_fuzz_dynamic_direct_memory_acce",
+  "kind": "tool, firmware fuzzing",
+  "examples": [
+   "time-to-coverage(blocks, 99pct-of-final, midi-synth, {DyMAFuzz, MultiFuzz, MultiFuzzDICE, SEmu}) < 15 min  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "system": "SEmu",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "SEmu [46], peripheral models generated from datasheets; run only on targets with published models",
+  "paper": "dyma_fuzz_dynamic_direct_memory_acce",
+  "kind": "tool, firmware fuzzing",
+  "examples": [
+   "coverage(blocks, median, 96h, dice-set, SEmu) < 0 % vs MultiFuzz  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "system": "{Llama3,DeepseekR1,GPT35Turbo,GPT4Turbo,GPT4o}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "f1(classification, scenarios, total, {Llama3, DeepseekR1, GPT35Turbo, GPT4Turbo, GPT4o}) \u2264 +0.01 vs Random  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "{Llama3,DeepseekR1}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "f1(classification, scenarios, already-tested, {Llama3, DeepseekR1}) \u2265 +0.02 vs Random  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "DeepseekR1",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "DeepSeek R1 family via Ollama; size as config",
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "f1(classification, scenarios, total, DeepseekR1) decreasing-in size  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "GPT4Turbo",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "vanilla GPT-4 Turbo (OpenAI API)",
+  "paper": "e_test_e_er_improving_test_suites",
+  "kind": "test-suite evolution",
+  "examples": [
+   "shots(prompt, GPT4Turbo) no-effect-on f1  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "system": "Passerine",
+  "count": 1,
+  "role": "system",
+  "gloss": "the ReAct-style agentic APR system [27] whose trajectories the policies filter; Gemini 2.5 Pro, 20 trajectories of \u226425 steps per bug",
+  "paper": "abstain_and_validate_a_dual_llm_poli",
+  "kind": "industrial LLM policy, agentic program repair",
+  "examples": [
+   "share(bugs, pop=Human, low-success, Passerine) > 50%  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "system": "DeobfuscatorIO",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "Deobfuscator.IO, rule-based deobfuscator named with Webcrack in the contributions (p2 l73-74)",
+  "paper": "cascade_llm_powered_javascript_deobf",
+  "kind": "industrial LLM tool, JS deobfuscation at Google",
+  "examples": [
+   "rules(prelude, detection, hard-coded, DeobfuscatorIO) \u2265 100 LoC  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "system": "SelfDenoising",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "Self-Denoising [3], iterative variant SDi: the model rewrites the perturbed prompt before generation; input-level, no parameter change",
+  "paper": "creme_robustness_enhancement_of_code",
+  "kind": "model editing, code-LLM robustness",
+  "examples": [
+   "pass1(perturbed, SelfDenoising) = -25 % vs Base  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "system": "DSC13B",
+  "count": 1,
+  "role": "treatment",
+  "gloss": "DeepSeek Coder 1.3B instruct",
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "share(llm-judge, code-generation, invalid-output, prompt=cot, DSC13B) \u2264 5.70 %  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{DSC13B,DSC67B,CL7B}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "kappa(llm-judge, code-generation, prompt=cot, {DSC13B, DSC67B, CL7B}) \u2264 0.04  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{DSC13B,DSC67B,DSC33B}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "share(llm-judge, code-summarization, invalid-output, {DSC13B, DSC67B, DSC33B}) > 50 %  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{CL7B,CL13B,CL34B,GPT35,GPT4}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "share(llm-judge, code-summarization, invalid-output, prompt=zero-shot, {CL7B, CL13B, CL34B, GPT35, GPT4}) \u2264 3.87 %  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{CL7B,CL13B,CL34B}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "alpha(llm-judge, code-summarization, prompt=zero-shot, {CL7B, CL13B, CL34B}) < 0.20  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{GPT35,DSC33B,CL13B,CL34B}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "bias(llm-judge, code-generation, language=java, generator=own, {GPT35, DSC33B, CL13B, CL34B}) = ns vs generator=others, generator=other-family  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{DSC13B,DSC67B,DSC33B,CL7B,CL13B,CL34B,GPT35,GPT4}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "on_the_effectiveness_of_llm_as_a_jud",
+  "kind": "empirical evaluation methodology",
+  "examples": [
+   "bias(llm-judge, code-generation, language=java, generator=Human, {DSC13B, DSC67B, DSC33B, CL7B, CL13B, CL34B, GPT35, GPT4}) < 0 vs generator=own  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "system": "{ARTEMIS,LTLTalk}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "automating_requirements_formalizatio",
+  "kind": "specification synthesis, NL requirements to LTL",
+  "examples": [
+   "length(trace, pop=Requirements, mean, {ARTEMIS, LTLTalk}) < 4  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "system": "Exhaustive",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "enumerate all 2^n trace formulas to find a balanced trace",
+  "paper": "automating_requirements_formalizatio",
+  "kind": "specification synthesis, NL requirements to LTL",
+  "examples": [
+   "latency(bdtg, n, Exhaustive) \u221d 2-to-n  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "system": "Manual",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "expert manual translation through a structured NL",
+  "paper": "automating_requirements_formalizatio",
+  "kind": "specification synthesis, NL requirements to LTL",
+  "examples": [
+   "effort(formalization, worst-case, Manual) \u221d plausible-n  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "system": "{Limmat,Zchaff}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, pop=Winners, {Limmat,Zchaff}) < runtime(sat, linux, pop=Winners)  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "SBVACaDiCaL",
+  "count": 1,
+  "role": "treatment",
+  "gloss": "SBVA-CaDiCaL, 2023 competition winner (SBVA preprocessing, then CaDiCaL)",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, recent, pop=Winners, SBVACaDiCaL) \u2265 120 s  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "{Glucose,Lingeling,MapleSAT,Kissat}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, pop=Winners, {Glucose,Lingeling,MapleSAT,Kissat}) increasing-in year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "Current",
+  "count": 1,
+  "role": "treatment",
+  "gloss": "meta-solver of RQ3.1: the feature model of year y analysed with the single best (gold) solver of that year's SAT competition",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, Current) increasing-in year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "Historic",
+  "count": 1,
+  "role": "treatment",
+  "gloss": "meta-solver of RQ3.3: every feature model analysed with the fastest solver available today (\u2264 2024)",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, Historic) increasing-in year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "BlackHoleSAT",
+  "count": 1,
+  "role": "treatment",
+  "gloss": "non-winning solver from the 2011 competition (about 1100 SLOC)",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, latest, pop=NonWinners, BlackHoleSAT) = 3.2\u00d7 vs Kissat  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "Tinisat",
+  "count": 1,
+  "role": "treatment",
+  "gloss": "non-winning solver from the 2008 competition (about 600 SLOC)",
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, latest, pop=NonWinners, Tinisat) = 3.6\u00d7 vs Kissat  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "{BlackHoleSAT,Tinisat}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "can_sat_solvers_keep_up_with_the_lin",
+  "kind": "empirical study, SAT solving of feature models",
+  "examples": [
+   "runtime(sat, linux, future, pop=NonWinners, {BlackHoleSAT,Tinisat}) < runtime(sat, linux, future, Kissat)  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "system": "{CoqHammer,Proverbot9001,Tactician}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "cobblestone_a_divide_and_conquer_app",
+  "kind": "LLM-for-proofs, Coq proof synthesis",
+  "examples": [
+   "count(theorem, coq, proven-only, pop=All400, {CoqHammer, Proverbot9001, Tactician}) = 14 vs Cobblestone  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "PALM",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "LLM-based prover with retrieval augmentation, repair prompts and backtracking [43], on gpt-4-0613",
+  "paper": "cobblestone_a_divide_and_conquer_app",
+  "kind": "LLM-for-proofs, Coq proof synthesis",
+  "examples": [
+   "count(theorem, coq, proven-only, pop=All400, PALM[x15]) = 32 vs Cobblestone  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "Rango",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "fine-tuned 1.3B-parameter LLM with retrieval of lemmas and proof scripts [70]; runs only on PnVRocqLib100 and BB5100",
+  "paper": "cobblestone_a_divide_and_conquer_app",
+  "kind": "LLM-for-proofs, Coq proof synthesis",
+  "examples": [
+   "tokens(theorem, coq, Rango) ? vs Cobblestone  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "TacticByTactic",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "GPT-4 tactic-by-tactic search calling hammer at each step; 20 predictions, depth 20, 3 attempts per step",
+  "paper": "cobblestone_a_divide_and_conquer_app",
+  "kind": "LLM-for-proofs, Coq proof synthesis",
+  "examples": [
+   "wins(theorem, coq, search, TacticByTactic) = 2/2 vs Cobblestone[nohammer]  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "system": "{CrossGuard,Trace2Inv}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "enforcing_control_flow_integrity_on_",
+  "kind": "smart-contract security, control-flow integrity enforcement",
+  "examples": [
+   "attacks(blocked, hacks, {CrossGuard, Trace2Inv}) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "system": "Tester",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "LLM generates tests from the requirement (AgentCoder prompt [24]); program is correct iff it passes them",
+  "paper": "hoareprompt_structural_reasoning_abo",
+  "kind": "LLM correctness reasoning, Hoare-style strongest postconditions",
+  "examples": [
+   "share(programs, marked-incorrect, llm, Tester) > 90%  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "system": "CoCoClaNeL",
+  "count": 1,
+  "role": "system",
+  "gloss": "Code Correctness Classification w.r.t. Natural Language requirements; the paper's dataset, subject of its own characterization lines",
+  "paper": "hoareprompt_structural_reasoning_abo",
+  "kind": "LLM correctness reasoning, Hoare-style strongest postconditions",
+  "examples": [
+   "count(dataset, correctness-classification, pairs, CoCoClaNeL) decreasing-in rating  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "system": "Proteus",
+  "count": 1,
+  "role": "baseline",
+  "gloss": "loop summarizer for multi-path loops with simple cycles via a path dependency automaton [46]",
+  "paper": "loopscc_summarizing_complex_multi_br",
+  "kind": "symbolic analysis, loop summarization",
+  "examples": [
+   "accuracy(verification, svcomp24, pop=SVCOMP, Proteus) = -3.7 pp vs VeriAbsL  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "system": "{Diva,ProofCoop}",
+  "count": 1,
+  "role": null,
+  "gloss": null,
+  "paper": "proofcoop_collaborative_automated_fo",
+  "kind": "deductive verification, multi-model Coq proof synthesis",
+  "examples": [
+   "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, {Diva, ProofCoop}) = 4091 theorems vs Diva[eleven]  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ }
+]

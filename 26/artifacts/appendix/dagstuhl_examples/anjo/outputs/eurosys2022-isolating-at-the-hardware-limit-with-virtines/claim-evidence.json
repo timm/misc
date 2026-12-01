@@ -1,0 +1,769 @@
+{
+  "generated_by": "anjo/claim_evidence.py",
+  "version": "0.2",
+  "generated_at": "2026-09-15",
+  "inputs": {
+    "paper": "appendix-paper-examples/3492321.3519553.pdf",
+    "appendix_source": "in-paper",
+    "artifact_roots": [
+      "appendix-paper-examples/artifacts/eurosys2022-isolating-at-the-hardware-limit-with-virtines/zenodo-extracted/virtines-wasp-1d2d2be"
+    ],
+    "artifact_file_count": 8620,
+    "review_file": "anjo/outputs/eurosys2022-isolating-at-the-hardware-limit-with-virtines/claim-evidence.review.md"
+  },
+  "appendix": {
+    "found": true,
+    "start_line": 1747,
+    "subheadings": [
+      "A.1 Abstract",
+      "A.4 Evaluation workflow",
+      "A.2 Description & Requirements",
+      "A.2.1 How to access. All code for virtines and Wasp is",
+      "A.2.2 Hardware dependencies. Wasp currently supports",
+      "A.2.3 Software dependencies. The primary dependence",
+      "A.2.4 Benchmarks. All relevant benchmarks are included",
+      "A.3 Set-up",
+      "A.4.2 Experiments. To re-run all experiments, you can simply run make artifacts.tar as described in our README.",
+      "A.5 Notes on Reusability"
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The core components of virtual context creation comprise only a few tens of thousands of cycles. We show this in experiment (E1) described in Section 4.2, whose results are shown in Table 1.",
+      "experiments": [
+        "E1"
+      ],
+      "sections": [
+        "4.2"
+      ],
+      "figures": [],
+      "tables": [
+        1
+      ],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 32
+    },
+    {
+      "id": "C2",
+      "text": "The latency to run a function in different processor modes can vary (e.g., 16-bit mode is cheaper on some microarchitectures), presenting an opportunity for optimization when building virtual contexts. We show this in experiment (E2) in Section 4.2 of the paper, whose results are depicted in Figure 3.",
+      "experiments": [
+        "E2"
+      ],
+      "sections": [
+        "4.2"
+      ],
+      "figures": [
+        3
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 36
+    },
+    {
+      "id": "C3",
+      "text": "A runtime system that boots a basic server in a minimal execution environment can achieve response times <1ms, even without optimizations. We show this in experiment (E3) in Section 4.2 of the paper, whose results are shown in Figure 4.",
+      "experiments": [
+        "E3"
+      ],
+      "sections": [
+        "4.2"
+      ],
+      "figures": [
+        4
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 40
+    },
+    {
+      "id": "C4",
+      "text": "Virtual context creation latencies with Wasp approach the hardware limit of the vmrun/vmcall instruction by employing optimizations. We show this in experiment (E4) in Section 5.2 of the paper (Figure 8). Note that we see Figure 2 as a subset of the results in Figure 8, so we elide it in the artifact.",
+      "experiments": [
+        "E4"
+      ],
+      "sections": [
+        "5.2"
+      ],
+      "figures": [
+        2,
+        8
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 45
+    },
+    {
+      "id": "C5",
+      "text": "Virtine creation overheads can be amortized with roughly 100𝜇s of work. In finer-grained scenarios, snapshotting can reduce overheads significantly, pushing the amortization point down by about 10×. We show this in experiment (E5) in Section 6.1 of the paper (Figure 11).",
+      "experiments": [
+        "E5"
+      ],
+      "sections": [
+        "6.1"
+      ],
+      "figures": [
+        11
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 48
+    },
+    {
+      "id": "C6",
+      "text": "Once virtine image size reaches around 2MB, start-up latency becomes bottlenecked by memory bandwidth. We show this in experiment (E6) in Section 6.2 of the paper (Figure 12).",
+      "experiments": [
+        "E6"
+      ],
+      "sections": [
+        "6.2"
+      ],
+      "figures": [
+        12
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 52
+    },
+    {
+      "id": "C7",
+      "text": "An HTTP server using our virtine compiler extensions experiences a less than 20% drop in throughput relative to a native environment. We show this in experiment (E7) in Section 6.3 of the paper (Figure 13).",
+      "experiments": [
+        "E7"
+      ],
+      "sections": [
+        "6.3"
+      ],
+      "figures": [
+        13
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 55
+    },
+    {
+      "id": "C8",
+      "text": "Virtines can be integrated with an off-the-shelf Javascript engine, with acceptable (< 1.5×) slow-downs (∼2×). Snapshotting improves performance when environment setup in the virtual context is non-trival. We […] show this in experiment (E8) in Section 6.5 of the paper (Figure 14).",
+      "experiments": [
+        "E8"
+      ],
+      "sections": [
+        "6.5"
+      ],
+      "figures": [
+        14
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": {
+        "text": "show this in experiment (E8) in Section 6.5 of the paper (Figure 14).",
+        "appendix_line": 98
+      },
+      "appendix_line": 57
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "title": "Boot Breakdown",
+      "text": "[Boot Breakdown] [1 sec.]: This experiment evaluates the various components that comprise booting a virtual context. Use this to evaluate claim (C1). [How to] Run make figure1_data. [Results] The results will appear in data/figure1_data.csv. You should see that the total average cycle counts less than ∼100K cycles (ignoring the first run). The transition to protected mode (prot) and the identity mapping (id map) will be the most expensive components of the boot process.",
+      "time_cost": "1 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make figure1_data"
+      ],
+      "file_tokens": [],
+      "output_tokens": [
+        "data/figure1_data.csv"
+      ],
+      "manual_hints": [],
+      "appendix_line": 110,
+      "references": [
+        {
+          "token": "figure1_data",
+          "resolved": [],
+          "method": "unresolved",
+          "suggestions": [
+            "virtines-wasp-1d2d2be/libc/newlib/libc/sys/linux/net/res_data.c"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "token": "data/figure1_data.csv",
+          "resolved": [],
+          "method": "unresolved",
+          "suggestions": [
+            "virtines-wasp-1d2d2be/libc/newlib/libc/sys/linux/net/res_data.c",
+            "virtines-wasp-1d2d2be/libc/newlib/libm/common/log_data.c",
+            "virtines-wasp-1d2d2be/libc/newlib/libm/common/sf_log_data.c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Mode latency",
+      "text": "[Mode latency] [5 sec.]: This experiment evaluates the time to run a recursive implementation of fib(20) in 16-bit mode, 32-bit (protected) mode, and 64-bit (long) mode. Use this to evaluate claim (C2). [How to] Run make fig3.pdf. [Results] You can see the results in fig3.pdf. In most machines the time to run the function will vary with processor modes, but on some there is little difference. The point here is that there is room for a virtine compiler to leverage hardware knowledge to optimize code generated for virtine context.",
+      "time_cost": "5 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig3.pdf"
+      ],
+      "file_tokens": [
+        "fig3.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 147,
+      "references": [
+        {
+          "token": "make fig3.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E3",
+      "title": "Echo server",
+      "text": "[Echo server] [5 sec.]: This experiment shows that with a minimal virtual exection context, an HTTP server can achieve response times <1ms. Use this to evaluate claim (C3). [How to] Run make fig4.pdf. [Results] You can see the results in fig4.pdf. You should see that the time to get an HTTP response should be somewhere between 100K and 500K cycles.",
+      "time_cost": "5 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig4.pdf"
+      ],
+      "file_tokens": [
+        "fig4.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 167,
+      "references": [
+        {
+          "token": "make fig4.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E4",
+      "title": "Context creation",
+      "text": "[Context creation] [5 sec.]: This experiment shows that Wasp can achieve start-up latencies close to the hardware limit (the vmrun/vmcall instruction on x86 hardware). Use this to evaluate claim (C4). [How to] Run make fig8.pdf. [Results] You can see the results in fig8.pdf. You should see that the “Wasp+C” and “Wasp+CA” bars appear relatively 662",
+      "time_cost": "5 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig8.pdf"
+      ],
+      "file_tokens": [
+        "fig8.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 181,
+      "references": [
+        {
+          "token": "make fig8.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E5",
+      "title": "Virtine overheads",
+      "text": "[Virtine overheads] [30 sec.]: This experiment demonstrate how much computation is necessary to amortize virtine creation overheads. Use this to evaluate claim (C5). [How to] Run make fig11.pdf. [Results] You can see the results in fig11.pdf. You should see the bars even out in the 100𝜇s range, indicating that 100𝜇s of computation are necessary to amortize creation overheads. Snapshotting should significantly improve call latency for smaller image sizes.",
+      "time_cost": "30 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig11.pdf"
+      ],
+      "file_tokens": [
+        "fig11.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 119,
+      "references": [
+        {
+          "token": "make fig11.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E6",
+      "title": "Image size impact",
+      "text": "[Image size impact] [3 sec.]: This experiment demonstrates the impact of image size on virtine creation latency. Use this to evaluate claim (C6). [How to] Run make fig12.pdf. [Results] You can see the results in fig12.pdf. You should see a knee in the curve somewhere around 1-2MB. This is where virtine creation is becoming memory bandwidth bound. Where exactly the knee occurs depends on the memory copy bandwidth of the machine.",
+      "time_cost": "3 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig12.pdf"
+      ],
+      "file_tokens": [
+        "fig12.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 128,
+      "references": [
+        {
+          "token": "make fig12.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile",
+            "virtines-wasp-1d2d2be/plotgen/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E7",
+      "title": "HTTP server",
+      "text": "[HTTP server] [1 min.]: This shows the latency and throughput of serving HTTP requests in a virtine (with and without snapshotting optimization) vs. native execution. Use this to evaluate claim (C7). [How to] Run make fig13_lat.pdf then make fig13_tput.pdf. [Results] You can see the results in fig13_lat.pdf and fig13_tput.pdf. Expect to see a little more than 2× increase in latency and 2× drop in throughput relative to native. Snapshotting may actually reduce performance on this experiment on machines with limited memory bandwidth. Most of the performance drop is caused by hypercall interactions.",
+      "time_cost": "1 min.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig13_lat.pdf",
+        "make fig13_tput.pdf"
+      ],
+      "file_tokens": [
+        "fig13_lat.pdf",
+        "fig13_tput.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 136,
+      "references": [
+        {
+          "token": "make fig13_lat.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        },
+        {
+          "token": "make fig13_tput.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E8",
+      "title": "Javascript virtines",
+      "text": "[Javascript virtines] [3 sec.]: This shows the slowdown of launching Javascript virtines with various optimizations. Use this to evaluate claim (C8). [How to] Run make fig14.pdf. [Results] You can see the results in fig14.pdf. You should see that snapshotting has a real effect given the amount of runtime initialization that takes place in the Duktape JavaScript engine. The slowdown for virtines without optimizations (the leftmost bar) should be in the 1.5–2× range.",
+      "time_cost": "3 sec.",
+      "sections": [],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "make fig14.pdf"
+      ],
+      "file_tokens": [
+        "fig14.pdf"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 158,
+      "references": [
+        {
+          "token": "make fig14.pdf",
+          "resolved": [
+            "virtines-wasp-1d2d2be/Makefile"
+          ],
+          "method": "make-target"
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "shared_entry_points": {
+    "commands": [
+      "make smoketest",
+      "make artifacts.tar"
+    ],
+    "file_tokens": [
+      "README.md",
+      "data_example/README.md"
+    ],
+    "references": [
+      {
+        "token": "make smoketest",
+        "resolved": [
+          "virtines-wasp-1d2d2be/Makefile"
+        ],
+        "method": "make-target"
+      },
+      {
+        "token": "make artifacts.tar",
+        "resolved": [
+          "virtines-wasp-1d2d2be/Makefile"
+        ],
+        "method": "make-target"
+      },
+      {
+        "token": "README.md",
+        "resolved": [
+          "virtines-wasp-1d2d2be/README.md"
+        ],
+        "method": "path"
+      },
+      {
+        "token": "data_example/README.md",
+        "resolved": [
+          "virtines-wasp-1d2d2be/data_example/README.md"
+        ],
+        "method": "path"
+      }
+    ]
+  },
+  "links": [
+    {
+      "claim": "C1",
+      "experiment": "E1",
+      "status": "partially-resolved"
+    },
+    {
+      "claim": "C2",
+      "experiment": "E2",
+      "status": "resolved"
+    },
+    {
+      "claim": "C3",
+      "experiment": "E3",
+      "status": "resolved"
+    },
+    {
+      "claim": "C4",
+      "experiment": "E4",
+      "status": "resolved"
+    },
+    {
+      "claim": "C5",
+      "experiment": "E5",
+      "status": "resolved"
+    },
+    {
+      "claim": "C6",
+      "experiment": "E6",
+      "status": "resolved"
+    },
+    {
+      "claim": "C7",
+      "experiment": "E7",
+      "status": "resolved"
+    },
+    {
+      "claim": "C8",
+      "experiment": "E8",
+      "status": "resolved"
+    }
+  ],
+  "checks": [
+    {
+      "type": "claim-text-continued",
+      "severity": "info",
+      "subject": "C8",
+      "message": "Claim text was split by a page/column break; continuation taken from appendix text line 98. Verify in PDF."
+    },
+    {
+      "type": "unresolved-reference",
+      "severity": "warning",
+      "subject": "E1",
+      "message": "Not found in artifact: figure1_data (closest: virtines-wasp-1d2d2be/libc/newlib/libc/sys/linux/net/res_data.c)"
+    },
+    {
+      "type": "output-not-shipped",
+      "severity": "info",
+      "subject": "E1",
+      "message": "Result file data/figure1_data.csv is not in the artifact (expected if generated at run time)."
+    }
+  ],
+  "paper_claim_candidates": [
+    {
+      "section": "Abstract",
+      "sentence": "However, virtines could, given support in the hypervisor, behave like asynchronous functions or futures.1 As with most code written to execute in a different environment from the host, such as CUDA code [59] or SGX enclaves [69], there are constraints on what virtine code can and cannot do."
+    },
+    {
+      "section": "Abstract",
+      "sentence": "The capabilities of a virtine are determined by (1) the hypervisor, (2) the runtime within a virtine image, and (3) policies determined by the virtine client."
+    },
+    {
+      "section": "Abstract",
+      "sentence": "Since a virtine constitutes only a subset of the call graph, virtine images are typically small (∼16KB), and are statically compiled binaries containing all required software."
+    },
+    {
+      "section": "3.1 Safety Objectives",
+      "sentence": "Several optimizations can be made to the hypervisor to reduce the cost of spawning new contexts and lower the latency of a virtine, which we outline in Section 5.2."
+    },
+    {
+      "section": "4.1 Experimental Setup",
+      "sentence": "The majority of our Linux and KVM experiments were run on tinker, an AMD EPYC 7281 (Naples; 16 cores; 2.69 GHz) machine with 32 GB DDR4 running stock Linux kernel version 5.9.12."
+    },
+    {
+      "section": "4.1 Experimental Setup",
+      "sentence": "This machine has 32 GB DDR4 and runs stock Ubuntu 20.04 (kernel version 5.13.0-28)."
+    },
+    {
+      "section": "4.1 Experimental Setup",
+      "sentence": "To understand why, we measured the time taken for components of a vanilla Linux kernel boot sequence and found that roughly 30% of the boot process is spent scanning ACPI tables, configuring ACPI, enumerating PCI devices, and populating the root file system."
+    },
+    {
+      "section": "4.1 Experimental Setup",
+      "sentence": "Caching pre-booted environments can further mitigate this overhead, as we describe in §5.2."
+    },
+    {
+      "section": "4.1 Experimental Setup",
+      "sentence": "Here we are using 2MB large pages to identity map the first 1GB of address space, which entails"
+    },
+    {
+      "section": "4.2 Measuring Startup Costs",
+      "sentence": "We have seen that a minimal long-mode boot sequence costs less than 30K cycles (∼12 𝜇s), but what does it take to do something useful?"
+    },
+    {
+      "section": "4.2 Measuring Startup Costs",
+      "sentence": "three levels of page tables (i.e., 12KB of memory references), plus the actual installation of the page tables, control register configuration, and construction of an EPT inside KVM."
+    },
+    {
+      "section": "4.2 Measuring Startup Costs",
+      "sentence": "The remaining components—loading a 32-bit GDT, the long jumps to complete the mode transitions, and the initial interrupt disable—are negligible."
+    },
+    {
+      "section": "5.1 Wasp",
+      "sentence": "This optimization significantly reduces virtine overheads, which we explore further in Section 5.3."
+    },
+    {
+      "section": "5.1 Wasp",
+      "sentence": "This measurement shows that the caching mechanism brings the cost of provisioning a virtine shell to within 4% of a bare vmrun."
+    },
+    {
+      "section": "5.4 Execution Environments",
+      "sentence": "At first, the relative slowdown between native function invocation and virtines with snapshotting is 6.6×."
+    },
+    {
+      "section": "5.4 Execution Environments",
+      "sentence": "However, with larger computational requirements, the slowdown drops to 1.03× for 𝑛 = 25 and 1.01× for 𝑛 = 30."
+    },
+    {
+      "section": "6.1 Startup Latencies with Language Extensions",
+      "sentence": "We compare virtines with and without image snapshotting to native function invocations. 𝑓 𝑖𝑏 (0) essentially measures the inherent overhead of virtine creation, and as 𝑛 increases, the cost of creating the virtine is amortized."
+    },
+    {
+      "section": "6.1 Startup Latencies with Language Extensions",
+      "sentence": "All subsequent invocations of that function will use this snapshot, skipping the slow path boot sequence (see Figure 7) producing an overall speedup of 2.5× relative to virtines without snapshotting for 𝑓 𝑖𝑏 (0)."
+    },
+    {
+      "section": "6.2 Impact of Image Size",
+      "sentence": "This figure shows increasing virtine image size (up to 16MB) versus virtine execution latency for a minimal virtine that simply halts on startup."
+    },
+    {
+      "section": "6.2 Impact of Image Size",
+      "sentence": "With a 16MB image size, the startup cost is 2.3ms."
+    },
+    {
+      "section": "6.2 Impact of Image Size",
+      "sentence": "This amounts to roughly 6.8GB/s, which is in line with our measurement of the memcpy bandwidth on our tinker machine, 6.7GB/s."
+    },
+    {
+      "section": "6.2 Impact of Image Size",
+      "sentence": "Using a copyon-write approach, as is done in SEUSS [21], we expect this cost could be reduced drastically."
+    },
+    {
+      "section": "6.2 Impact of Image Size",
+      "sentence": "Kuenzer et al. report the shortest we have seen, at 10s to 100s of 𝜇s for Unikraft [42], while other unikernels (MirageOS [54], OSv [40], Rump [39], HermiTux [61], and Lupine [43]) take tens to hundreds of milliseconds to boot a trivial image."
+    },
+    {
+      "section": "6.2 Impact of Image Size",
+      "sentence": "A similar no-op function achieved roughly 12ms under MirageOS run with Solo5’s HVT tender [12], which directly interfaces with KVM and uses hypercalls in a similar way to virtines."
+    },
+    {
+      "section": "6.3 Host Interaction Costs",
+      "sentence": "As outlined in Section 2, virtines must interact with the client for all actions that are not fulfilled by the environment within the virtine."
+    },
+    {
+      "section": "6.3 Host Interaction Costs",
+      "sentence": "However, despite the cost of these host interactions, virtines with snapshots incur only a 12% decrease in throughput relative to the baseline."
+    },
+    {
+      "section": "4 OpenSSL version 3.0.0 alpha7.",
+      "sentence": "That said, with our optimizations and a 16KB cipher block size, virtines only incur a 17× slowdown relative to native execution with snapshotting."
+    },
+    {
+      "section": "4 OpenSSL version 3.0.0 alpha7.",
+      "sentence": "The OpenSSL virtine image we use is roughly 21KB, which following Figure 12 will translate to 16𝜇s for every virtine invocation."
+    },
+    {
+      "section": "6.5 Virtines for Managed Languages",
+      "sentence": "By taking advantage of snapshotting in the case of the “Virtine + Snapshot” measurements, virtines can enjoy a significant reduction in overhead–roughly 2×."
+    },
+    {
+      "section": "6.5 Virtines for Managed Languages",
+      "sentence": "Similar optimizations are applied in SEUSS [21], which uses the more complex V8 JavaScript engine, and thus avoids even more initialization overhead."
+    },
+    {
+      "section": "7.1 Implications",
+      "sentence": "Note also that OpenWhisk’s container engine does not employ optimizations such as container reuse and snapshotting seen in the recent literature like SOCK [60], SEUSS [21], Faasm [70], and Catalyzer [26], which all provide cold-start latencies less than 20ms."
+    },
+    {
+      "section": "7.1 Implications",
+      "sentence": "Serverless functions that leverage external resources like S3 buckets can be facilitated with the appropriate virtine client support via hypercall handlers."
+    },
+    {
+      "section": "7.2 Limitations",
+      "sentence": "Our evaluation uses Duktape, which lacks features like JIT compilation, but has the benefits of compiling into a small (∼578KB) image and being easily portable."
+    },
+    {
+      "section": "7.2 Limitations",
+      "sentence": "We envision that with sufficient runtime support—in particular, a port of the C++ standard library—a V8 virtine implementation is likely feasible."
+    },
+    {
+      "section": "7.2 Limitations",
+      "sentence": "Marshalling does incur an overhead that varies with the argument types and sizes, as is typical with “copy-restore” semantics in RPC systems [19]."
+    },
+    {
+      "section": "7.2 Limitations",
+      "sentence": "As we found in Section 4.2, KVM has performance penalties due to its need to perform several ring transitions for each exit, and for VM start-up."
+    },
+    {
+      "section": "7.2 Limitations",
+      "sentence": "The closest work to virtines is Enclosures [27], which allow for programmer-guided isolation by splitting libraries into their own code, data, and configuration sections within the same binary."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "Dune is an example of an unconventional use of a virtual execution environment that provides high performance and direct access to hardware devices within a Linux system [18]."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "Several systems that support isolated execution leverage Intel’s Memory Protection Keys [37] for memory safety [24, 35, 64, 68, 72]."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "Lightweight-Contexts (LwCs) are isolated execution contexts within a process [48]."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "Software Fault Isolation [74] (SFI) enforces isolation by instrumenting applications with enforcement checks at boundary crossings, and thus does not leverage hardware support."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "We also thank the anonymous reviewers from OSDI ’20 and EuroSys ’21 for their encouraging and constructive feedback that helped improve the paper significantly."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "This work was made possible with support from the United States National Science Foundation (NSF) via grants CNS-1718252, CNS-1730689, REU-1757964, and CNS-1763612."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "Cloudflare uses V8 JavaScript “isolates” to reduce VM cold-start at the language level [23]."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "USENIX Association, 309– 322. https://www.usenix.org/conference/nsdi-08/wedge-splittingapplications-reduced-privilege-compartments [21] James Cadden, Thomas Unger, Yara Awad, Han Dong, Orran Krieger, and Jonathan Appavoo. 2020."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 22𝑛𝑑 International Conference on Architectural Support for Programming Languages and Operating Systems (Xi’an, China) (ASPLOS ’17)."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 20𝑡ℎ International Conference on Architectural Support for Programming Languages and Operating Systems (Istanbul, Turkey) (ASPLOS ’15)."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 25𝑡ℎ International Conference on Architectural Support for Programming Languages and Operating Systems (Lausanne, Switzerland) (ASPLOS ’20)."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 26𝑡ℎ ACM International Conference on Architectural Support for Programming Languages and Operating Systems (Virtual, USA) (ASPLOS ’21)."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 18𝑡ℎ International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS ’13). 461–472. [55] Filipe Manco, Costin Lupu, Florian Schmidt, Jose Mendes, Simon Kuenzer, Sumit Sati, Kenichi Yasukata, Costin Raiciu, and Felipe Huici. 2017."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 2014 USENIX Annual Technical Conference (USENIX ATC ’14). [41] Ricardo Koller and Dan Williams. 2017."
+    },
+    {
+      "section": "7.3 Other use cases",
+      "sentence": "In Proceedings of the 16𝑡ℎ International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS ’11). 291–304. [66] Chris Rohlf and Yan Ivnitskiy. 2011."
+    }
+  ],
+  "review": {
+    "file": "anjo/outputs/eurosys2022-isolating-at-the-hardware-limit-with-virtines/claim-evidence.review.md",
+    "verdicts": {
+      "C1": {
+        "verdict": "⚠",
+        "note": "Appendix says `make figure1_data` → `data/figure1_data.csv`; neither exists. The Makefile target is `table1_data` → `data/table1.csv`, which matches the claim's Table 1. Wrong target name in the appendix; evidence exists."
+      },
+      "C2": {
+        "verdict": "✔",
+        "note": "Measures per-mode latency of the same function (fib) in 16/32/64-bit virtines, which is what Figure 3 plots."
+      },
+      "C3": {
+        "verdict": "✔",
+        "note": "Appendix `[Results]` states the expected outcome (<1 ms to first response)."
+      },
+      "C4": {
+        "verdict": "⚠",
+        "note": "Stated, justified omission of Figure 2 (its bars are a subset of Figure 8's). Figure 8 chain complete; expected result described qualitatively (\"Wasp+C and Wasp+CA bars … close to the vmrun bar and outperform pthreads\")."
+      },
+      "C5": {
+        "verdict": "✔",
+        "note": "fib(n) sweep with/without snapshotting vs native, which is what Figure 11 plots. The \"100 µs\" and \"10×\" numbers are only checkable by reading the plot."
+      },
+      "C6": {
+        "verdict": "✔",
+        "note": "Direct correspondence. Paper additionally states 2.3 ms at 16 MB and 6.8 GB/s ≈ measured memcpy bandwidth; the artifact does not measure memcpy bandwidth."
+      },
+      "C7": {
+        "verdict": "⚠",
+        "note": "Paper §6.3: \"virtines with snapshots incur only a 12% decrease in throughput relative to the baseline\" — so C7 refers to the snapshot configuration and is consistent with the paper. But E7 `[Results]` only states \"Expect to see … 2× drop in throughput relative to native\" (the unoptimised virtine) and warns that snapshotting \"may actually reduce performance … on machines with limited memory bandwidth\". The appendix never states the <20%/12% expectation the claim rests on, and pre-empts its non-reproduction. Chain complete; expected result under-specified for the claimed configuration."
+      },
+      "C8": {
+        "verdict": "⚠",
+        "note": "Chain complete. Claim text is internally inconsistent (\"< 1.5×\" and \"∼2×\"); paper §6.5 says snapshotting yields \"a significant reduction in overhead–roughly 2×\", so \"∼2×\" most likely describes the snapshot improvement, not the slowdown. E8 expects \"1.5–2× range\" for the unoptimised bar. Claim text was split by a page break in the PDF text layer (structural check `claim-text-continued`)."
+      }
+    }
+  }
+}

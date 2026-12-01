@@ -1,0 +1,92 @@
+[
+ {
+  "title": "On Interaction Effects in Greybox Fuzzing",
+  "slug": "on_interaction_effects_in_greybox_fu",
+  "arxiv": "2510.19984",
+  "kind": "empirical study, fuzzing",
+  "pdf": true,
+  "pages": "12",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/on_interaction_effects_in_greybox_fu.pdf"
+ },
+ {
+  "title": "DyMA-Fuzz: Dynamic Direct Memory Access Abstraction for Re-hosted Monolithic Firmware Fuzzing",
+  "slug": "dyma_fuzz_dynamic_direct_memory_acce",
+  "arxiv": "2602.08750",
+  "kind": "tool, firmware fuzzing",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/dyma_fuzz_dynamic_direct_memory_acce.pdf"
+ },
+ {
+  "title": "CITYWALK: Enhancing LLM-Based C++ Unit Test Generation via Project-Dependency Awareness and Language-Specific Knowledge",
+  "slug": "citywalk_enhancing_llm_based_c_unit",
+  "arxiv": "2501.16155",
+  "kind": "LLM tool, unit test generation",
+  "pdf": true,
+  "pages": "33",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/citywalk_enhancing_llm_based_c_unit.pdf"
+ },
+ {
+  "title": "On the Flakiness of LLM-generated Tests for Industrial and Open-Source Database Management Systems",
+  "slug": "on_the_flakiness_of_llm_generated_te",
+  "arxiv": "2601.08998",
+  "kind": "industrial empirical, flaky tests",
+  "pdf": true,
+  "pages": "12",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/on_the_flakiness_of_llm_generated_te.pdf"
+ },
+ {
+  "title": "MutDafny: A Mutation-Based Approach to Assess Dafny Specifications",
+  "slug": "mutdafny_a_mutation_based_approach_t",
+  "arxiv": "2511.15403",
+  "kind": "formal, mutation of specifications",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/mutdafny_a_mutation_based_approach_t.pdf"
+ },
+ {
+  "title": "Precise Static Identification of Ethereum Storage Variables",
+  "slug": "precise_static_identification_of_eth",
+  "arxiv": "2503.20690",
+  "kind": "static analysis, smart contracts",
+  "pdf": true,
+  "pages": "14",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/precise_static_identification_of_eth.pdf"
+ },
+ {
+  "title": "Hybrid Fault-Driven Mutation Testing for Python",
+  "slug": "hybrid_fault_driven_mutation_testing",
+  "arxiv": "2601.19088",
+  "kind": "mutation testing, Python",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/hybrid_fault_driven_mutation_testing.pdf"
+ },
+ {
+  "title": "Misbehavior Forecasting for Focused Autonomous Driving Systems Testing",
+  "slug": "misbehavior_forecasting_for_focused",
+  "arxiv": "2512.18823",
+  "kind": "CPS/ML testing, autonomous driving",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/misbehavior_forecasting_for_focused.pdf"
+ },
+ {
+  "title": "E-Test: E'er-Improving Test Suites",
+  "slug": "e_test_e_er_improving_test_suites",
+  "arxiv": "2510.19860",
+  "kind": "test-suite evolution",
+  "pdf": true,
+  "pages": "13",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/e_test_e_er_improving_test_suites.pdf"
+ },
+ {
+  "title": "Online and Interactive Bayesian Inference Debugging",
+  "slug": "online_and_interactive_bayesian_infe",
+  "arxiv": "2510.26579",
+  "kind": "debugging, probabilistic programs",
+  "pdf": true,
+  "pages": "12",
+  "file": "/Users/timm/gits/timm/misc/26/artifacts/depends/pdfs/icse26_testing/online_and_interactive_bayesian_infe.pdf"
+ }
+]

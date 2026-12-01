@@ -1,0 +1,82 @@
+[
+ {
+  "title": "Group versus Individual Review Requests: Tradeoffs in Speed and Quality at Mozilla Firefox",
+  "slug": "group_versus_individual_review_reque",
+  "arxiv": "2601.01514",
+  "kind": "MSR quantitative (Mozilla review data)",
+  "pdf": true,
+  "pages": "11"
+ },
+ {
+  "title": "From Gains to Strains: Modeling Developer Burnout with GenAI Adoption",
+  "slug": "from_gains_to_strains_modeling_devel",
+  "arxiv": "2510.07435",
+  "kind": "survey + structural equation model",
+  "pdf": true,
+  "pages": "12"
+ },
+ {
+  "title": "Once Upon a Team: Investigating Bias in LLM-Driven Software Team Composition and Task Allocation",
+  "slug": "once_upon_a_team_investigating_bias",
+  "arxiv": "2601.03857",
+  "kind": "controlled LLM experiment (bias)",
+  "pdf": true,
+  "pages": "12"
+ },
+ {
+  "title": "Toxicity Ahead: Forecasting Conversational Derailment on GitHub",
+  "slug": "toxicity_ahead_forecasting_conversat",
+  "arxiv": "2512.15031",
+  "kind": "prediction model (conversation derailment)",
+  "pdf": true,
+  "pages": "13"
+ },
+ {
+  "title": "Staying or Leaving? How Job Satisfaction, Embeddedness and Antecedents Predict Turnover Intentions of Software Professionals",
+  "slug": "staying_or_leaving_how_job_satisfact",
+  "arxiv": "2512.00869",
+  "kind": "survey + PLS-SEM (turnover)",
+  "pdf": true,
+  "pages": "13"
+ },
+ {
+  "title": "Developer reactions to protestware in open source software: the cases of color.js and es5.ext",
+  "slug": "developer_reactions_to_protestware_i",
+  "arxiv": "2409.15674",
+  "kind": "case study, qualitative (protestware)",
+  "pdf": true,
+  "pages": "27"
+ },
+ {
+  "title": "Negativity in Self-Admitted Technical Debt: How Sentiment Influences Prioritization",
+  "slug": "negativity_in_self_admitted_technica",
+  "arxiv": "2501.01068",
+  "kind": "MSR + sentiment (SATD)",
+  "pdf": true,
+  "pages": "32"
+ },
+ {
+  "title": "Improving Code Reviewer Recommendation: Accuracy, Latency, Workload, and Bystanders",
+  "slug": "improving_code_reviewer_recommendati",
+  "arxiv": "2312.17169",
+  "kind": "tool + industrial deployment (reviewer recommendation)",
+  "pdf": true,
+  "pages": "23"
+ },
+ {
+  "title": "Practitioner Views on Mobile App Accessibility: Practices and Challenges",
+  "slug": "practitioner_views_on_mobile_app_acc",
+  "arxiv": "2601.14131",
+  "kind": "interview study (accessibility)",
+  "pdf": true,
+  "pages": "13"
+ },
+ {
+  "title": "The Software Infrastructure Attitude Scale (SIAS): A Questionnaire Instrument for Measuring Professionals\u2019 Attitudes Toward Technical and Sociotechnical Infrastructure",
+  "slug": "the_software_infrastructure_attitude",
+  "arxiv": "2512.00855",
+  "kind": "questionnaire instrument development + validation (SIAS)",
+  "pdf": true,
+  "pages": "13"
+ }
+]

@@ -1,0 +1,38 @@
+% claims_eg3.tex -- claim markup for:
+%   Thalheim, Okelmann, Unnibhavi, Gouicem, Bhatotia.
+%   "VMSH: Hypervisor-agnostic Guest Overlays for VMs". EuroSys'22.
+%   doi:10.1145/3492321.3519589
+% Assumes the artifact lives at github.com/timm/xxx. Evidence ids, make targets,
+% code paths and \cite keys are illustrative stand-ins for the authors' own.
+
+\artifact{https://github.com/timm/xxx}
+
+% ---- abstract
+(i) VMSH adds no overhead for the applications running in the VM\wording{C3},
+(ii) de-bloating images from the Docker registry can save up to 60\% of their
+size on average\wording{C6}.
+
+% ---- §1 contributions
+\item \result{K1}{Attach services to a running VM without guest or hypervisor support.}
+\item \result{K2}{Hypervisor-independent sideloading of a guest overlay and devices.}
+\item \result{K3}{VMSH: compatible, no guest slowdown, smaller images.}
+
+% ---- §6.2 (Table 1)
+\claim{C1}{K1,K2,K3}{support}{VMSH attaches to QEMU, kvmtool, Firecracker AND crosvm
+  on Linux 4.4--5.10, NOT needing the in-guest agents of prior tools \cite{qemuga}
+  UNLESS the hypervisor uses PCIe MSI-X (Cloud Hypervisor).\code{src/attach.rs}{1-150}}
+\claim{C2}{K2}{support}{porting across five years of LTS kernels took one person-week
+  BECAUSE the side-loaded code calls only ~12 kernel functions.
+  \code{src/stage1/stage1.c}{1-200}}
+% ---- §6.3 (Fig 5, 6)
+\claim{C3}{K3}{fio}{VMSH adds no overhead to the guest's own devices
+  UNLESS the host kernel lacks the ioregionfd patch (then 1.5x throughput, 6x IOPS).}
+\claim{C4}{K3}{phoronix,fio}{vmsh-blk is 1.5x slower than qemu-blk on Phoronix
+  \cite{phoronix}, AND the MORE IO goes to the page cache, the LESS the slowdown
+  BECAUSE the cost is context switches per request, NOT copying.}
+% ---- §6.3D (Fig 7)
+\claim{C5}{K1}{console}{the VMSH console responds about as fast as SSH.}
+% ---- §6.4 (Fig 8)
+\claim{C6}{K1,K3}{debloat}{removing tools VMSH can attach on demand shrinks the
+  top-40 Docker images by 60\% on average (50--97\%)
+  BECAUSE most shipped files are never opened at run time.}

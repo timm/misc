@@ -1,0 +1,183 @@
+{
+  "schema": "triple-a/claim-map@1",
+  "example_id": "eurosys2022-safepm",
+  "paper": {
+    "title": "SafePM: A Sanitizer for Persistent Memory",
+    "short_title": "SafePM",
+    "authors": ["Kartal Kaan Bozdoğan", "Dimitrios Stavrakakis", "Shady Issa", "Pramod Bhatotia"],
+    "venue": "EuroSys 2022",
+    "doi": "10.1145/3492321.3519574",
+    "local_pdf": "3492321.3519574.pdf",
+    "pages": { "first": 506, "last": 524 },
+    "references_pages": { "first": 519, "last": 522 },
+    "testbed": {
+      "text": "We conduct our experiments on a server machine, equipped with Intel(R) Xeon(R) Gold 6212U CPU with 24 cores, 192 GB (6 channels × 32 GB/DIMM) DRAM and 768 GB (6 channels × 128 GB/DIMM) Intel Optane DC DIMMs running Ubuntu 20.04.02 with Linux kernel version 5.4.0.",
+      "section": "6.1",
+      "page": 515
+    }
+  },
+  "artifact": {
+    "doi": "10.5281/zenodo.6338745",
+    "repository": "https://github.com/TUM-DSE/safepm",
+    "badges": ["available", "functional", "reproduced"],
+    "award": "Distinguished Artifact Honorable Mention"
+  },
+  "appendix": {
+    "form": "in-paper",
+    "standard": "EuroSys 2022 Artifact Appendix",
+    "pages": { "first": 523, "last": 524 },
+    "sections": [
+      { "id": "A.1", "title": "Abstract", "present": true },
+      { "id": "A.2.1", "title": "How to access", "present": true },
+      { "id": "A.2.2", "title": "Hardware dependencies", "present": true },
+      { "id": "A.2.3", "title": "Software dependencies", "present": true },
+      { "id": "A.2.4", "title": "Benchmarks", "present": true },
+      { "id": "A.3", "title": "Set-up", "present": true },
+      { "id": "A.4.1", "title": "Major Claims", "present": true },
+      { "id": "A.4.2", "title": "Experiments", "present": true },
+      { "id": "A.5", "title": "Notes on Reusability", "present": true }
+    ],
+    "access": "All the project source code along with instructions on how to evaluate and build the software are available in our git repository https://github.com/TUM-DSE/safepm or in the following persistent DOI for our artifact https://doi.org/10.5281/zenodo.6338745.",
+    "hardware": "To reproduce the results from the paper, the machine should preferably be equipped with a physical persistent memory module (e.g., Intel Optane DC) with at least 64 GB available space. The persistent memory module should be mounted using a DAX-enabled file system (e.g. EXT4-DAX), as also described in A.3. Additionally, we recommend running the pmemkv experiments on a machine with at least 24 cores, as they are configured to run with up to 24 threads. The testbed, used to conduct our experiments, is equipped with Intel(R) Xeon(R) Gold 6212U CPU with 24 cores and 768 GB (6 channels×128 GB/DIMM) Intel Optane DC DIMMs.",
+    "software": "1. Linux (tested in Ubuntu 20.04.3 LTS with kernel version 5.4.0) 2. Docker (tested with Docker version 20.10.7): Each experiment comes with its pre-configured Dockerfile. We provide scripts that automatically build the images containing the required software dependencies. 3. gcc and cmake (tested with gcc 9.3.0 and cmake 3.16.3): To build our unit tests. 4. Python 3.7 or newer (tested with Python 3.8.10): To execute our parsing and plotting scripts for the figures. To use SafePM in a native environment the required software dependencies are the same as those of PMDK v1.9.2 and can also be found in the respective Dockerfiles in our benchmarks’ directories.",
+    "setup": "To reproduce the results of SafePM, a machine equipped with a physical persistent memory module is required. SafePM requires a DAX-enabled file system, such as EXT4-DAX. [...] In case you do not have a machine with persistent memory, you can execute the experiments by emulating it with DRAM, e.g., with the /dev/shm/ directory. Further, you need to get the source code of SafePM. [...] Note that our automated scripts create the docker images, run the containers and carry out each experiment with the appropriate configuration.",
+    "workflow": {
+      "text": "To execute our experiments, navigate to the directory of cloned/downloaded source code and run: $ cd safepm/artifact_evaluation. The artifact_evaluation folder is where our automated scripts are placed. We assume /mnt/pmem0/ as the directory where PM is mounted. [...] To ease the execution of the first three experiments (E1, E2 and E3), we provide a script that collectively runs all the benchmarks and their configurations: $ ./run_all.sh /mnt/pmem0. At the same level, we provide a script that parses the results of E1 and E2 and produces all the plots of the paper and places them in safepm/artifact_evaluation/plots: $ ./safepm_figures.sh",
+      "commands": [
+        "sudo mkdir /mnt/pmem0",
+        "sudo mkfs.ext4 /dev/pmem0",
+        "sudo mount -t ext4 -o dax /dev/pmem0 /mnt/pmem0",
+        "sudo chmod -R 777 /mnt/pmem0",
+        "git clone https://github.com/TUM-DSE/safepm",
+        "cd safepm/artifact_evaluation",
+        "./run_all.sh /mnt/pmem0",
+        "./safepm_figures.sh"
+      ],
+      "reference_data": null
+    },
+    "reusability": "We include in SafePM a set of tests that contain deliberate memory safety violations. They are simple applications following the PM programming model using the PMDK APIs. Their source code is in the tests folder. To build and run the tests to validate the effectiveness of SafePM for these memory safety violations, in the root directory of the source code, run: $ ./test.sh. Note that the tests are not configured to run on PM by default. To test them on PM, the pool path should be modified in their source code in the pmemobj_create function call."
+  },
+  "evidence": [
+    { "id": "F3", "kind": "figure", "label": "Figure 3", "caption": "Performance overheads of persistent indices for PMDK w/ ASan, SafePM w/o ASan and SafePM versions.", "section": "6.2", "page": 515 },
+    { "id": "F4", "kind": "figure", "label": "Figure 4", "caption": "Performance overheads w.r.t. to native PDMK of pmemkv under different workloads and thread count.", "section": "6.2", "page": 516 },
+    { "id": "F5", "kind": "figure", "label": "Figure 5", "caption": "Performance overhead of SafePM’s wrappers for selected memory operations across different object sizes.", "section": "6.2", "page": 516 },
+    { "id": "F6", "kind": "figure", "label": "Figure 6", "caption": "Performance overheads for creating and opening pool of various sizes.", "section": "6.2", "page": 517 },
+    { "id": "T3", "kind": "table", "label": "Table 3", "caption": "Recovery time in milliseconds (ms).", "section": "6.2", "page": 517 },
+    { "id": "T4", "kind": "table", "label": "Table 4", "caption": "SafePM space overhead", "section": "6.3", "page": 517 },
+    { "id": "T5", "kind": "table", "label": "Table 5", "caption": "Number of RIPE attacks that always, sometimes or never succeed with different protection mechanisms.", "section": "6.4", "page": 518 },
+    { "id": "S6.5", "kind": "section", "label": "§6.5 Crash Consistency", "caption": "pmemcheck and memcheck run over the persistent indices and PM operations benchmarks; “neither pmemcheck nor memcheck report any error.”", "section": "6.5", "page": 518 },
+    { "id": "F7", "kind": "figure", "label": "Figure 7", "caption": "Performance overheads of persistent hashmap index with varying percentage of unsafe PM objects.", "section": "6.6", "page": 518 },
+    { "id": "S6.7", "kind": "section", "label": "§6.7 Discovered Bugs and Anomalies", "caption": "An off-by-one overflow in PMDK 1.9.2's btree example and invalid frees in the pmembench transactional operations benchmark.", "section": "6.7", "page": 518 }
+  ],
+  "claims": [
+    { "id": "C1", "label": "Performance", "page": 523, "experiments": ["E1", "E2"], "cites": ["F3", "F4", "F5", "F6", "F7"],
+      "text": "SafePM provides comprehensive memory safety, both temporal and spatial, while incurring reasonable performance overheads. This is proven by the experiments (E1 & E2) described in Section 6.2 whose results are illustrated in Figure 3, Figure 4, Figure 5 and Figure 6. These overheads can be further reduced via SafePM’s partial coverage approach as shown in Figure 7." },
+    { "id": "C2", "label": "Efficiency", "page": 523, "experiments": ["E3"], "cites": ["T5"],
+      "text": "SafePM offers the same memory safety guarantees for persistent memory as ASan provides for volatile memory. This is proven by experiment (E3) described in Section 6.4 whose results are reported in Table 5." },
+    { "id": "C3", "label": "Crash consistency", "page": 523, "experiments": ["E4"], "cites": ["S6.5"],
+      "text": "SafePM preserves the crash consistency property for both the PM residing data and its memory safety metadata. This is proven by the experiment (E4) described in Section 6.5." },
+    { "id": "C4", "label": "Bug discovery", "page": 523, "experiments": ["E5"], "cites": ["S6.7"],
+      "text": "SafePM has been used to uncover two new bugs in the PMDK software. These can be reproduced by the experiment (E5) described in Section 6.7." }
+  ],
+  "experiments": [
+    { "id": "E1", "title": "pmembench", "page": 524, "evidence": ["F3", "F5", "F6", "F7"],
+      "time": { "text": "5 human-minutes + 2 compute-hours", "human_seconds": 300, "compute_seconds": 7200 },
+      "description": "This experiment executes the defined configurations for pmembench which include the persistent indices workloads and the basic persistent memory operations (alloc/realloc/free/pool_open/pool_create). The results of pmembench are used to produce Figure 3, Figure 5, Figure 6 and Figure 7.",
+      "commands": ["./run_pmembench.sh /mnt/pmem0", "./figure_3.sh", "./figure_5.sh", "./figure_6.sh", "./figure_7.sh"],
+      "outputs": ["safepm/benchmarks/pmembench/results", "artifact_evaluation/plots (.pdf and .png)"],
+      "expected": null },
+    { "id": "E2", "title": "pmemkv", "page": 524, "evidence": ["F4"],
+      "time": { "text": "5 human-minutes + 6 compute-hours", "human_seconds": 300, "compute_seconds": 21600 },
+      "description": "This experiment executes the persistent KV store (pmemkv) workloads using pmemkv-bench. The results of pmemkv are used to produce Figure 4.",
+      "commands": ["./run_pmemkv.sh /mnt/pmem0", "./figure_4.sh"],
+      "outputs": ["safepm/benchmarks/pmemkv/results", "artifact_evaluation/plots (.pdf and .png)"],
+      "expected": null },
+    { "id": "E3", "title": "RIPE", "page": 524, "evidence": ["T5"],
+      "time": { "text": "5 human-minutes + 2.5 compute-hours", "human_seconds": 300, "compute_seconds": 9000 },
+      "description": "This experiment executes the RIPE benchmark for the different variants shown in Table 5.",
+      "commands": ["./run_ripe.sh /mnt/pmem0", "./table_4.sh"],
+      "outputs": ["safepm/benchmarks/ripe/results (.txt)", "standard output"],
+      "expected": "The following script prints in the standard output the RIPE benchmark results in a table format similar to Table 5 in the paper." },
+    { "id": "E4", "title": "Crash consistency check", "page": 524, "evidence": ["S6.5"],
+      "time": { "text": "5 human-minutes + 1.5 compute-hours", "human_seconds": 300, "compute_seconds": 5400 },
+      "description": "This experiment runs memcheck and pmemcheck on the described configurations of Section 6.5.",
+      "commands": ["./run_crash_consistency.sh /mnt/pmem0", "./valgrind_summary.sh"],
+      "outputs": ["safepm/benchmarks/crash_consistency/results", "standard output"],
+      "expected": "This script prints in the standard output the valgrind summaries to prove our claims in Section 6.5." },
+    { "id": "E5", "title": "Bug reproduction", "page": 524, "evidence": ["S6.7"],
+      "time": { "text": "5 human-minutes + 10 compute-minutes", "human_seconds": 300, "compute_seconds": 600 },
+      "description": "This experiment reproduces the PMDK bugs reported in Section 6.7.",
+      "commands": ["./run_reproduce_bugs.sh /mnt/pmem0"],
+      "outputs": ["standard output"],
+      "expected": "The executed script reproduces the bugs that SafePM discovered in PMDK. It reports the bugs on standard output with the appropriate error messages (error message report from ASan for the first bug and a failed assertion for an invalid free for the second one)." }
+  ],
+  "findings": [
+    { "id": "S-1", "severity": "warning", "category": "coverage-gap", "targets": ["T3", "T4"],
+      "summary": "Recovery time (Table 3) and space overhead (Table 4) are results in the paper that no claim or experiment names.",
+      "detail": "Uncertain: pmembench (E1) may already produce the recovery-time microbenchmark, but the appendix does not say so, and no script is listed for either table.",
+      "citations": [
+        { "page": 517, "quote": "Table 3 presents the average time of the recovery process with various log sizes" }
+      ] },
+    { "id": "S-2", "severity": "warning", "category": "missing-expectation", "targets": ["E1", "E2", "E3", "E4"],
+      "summary": "No experiment states the values or tolerances an evaluator should see; [Results] only says where outputs are written.",
+      "detail": "The only quantitative reference is the paper itself, which reports ranges such as 1.68–2.00× (insert) for Figure 3.",
+      "citations": [
+        { "page": 524, "quote": "in a table format similar to Table 5 in the paper" }
+      ] },
+    { "id": "S-3", "severity": "warning", "category": "paper-inconsistency", "targets": ["C1", "F4"],
+      "summary": "The key-value store slowdown differs between the introduction (1.20–2.62×) and §6.2 (1.20–2.55×).",
+      "citations": [
+        { "page": 507, "quote": "reasonable performance overheads, e.g., 1.20 − 2.62× slowdown for the KV store" },
+        { "page": 516, "quote": "The respective values for SafePM are 1.20-2.55×." }
+      ] },
+    { "id": "S-4", "severity": "warning", "category": "unsupported-claim", "targets": ["C4", "S6.7"],
+      "summary": "The two bug reports that back C4 are cited as GitHub issues whose URLs were never filled in.",
+      "citations": [
+        { "page": 520, "quote": "[11] 2021. GitHub issue on the btree overflow. XXX. Accessed 05-10-2021." },
+        { "page": 520, "quote": "[12] 2021. GitHub issue on the missing abort. XXX. Accessed 05-10-2021." }
+      ] },
+    { "id": "S-5", "severity": "warning", "category": "missing-requirement", "targets": ["E1", "F6"],
+      "summary": "Figure 6 creates pools of up to 128 GB, but the hardware requirement asks for at least 64 GB of persistent memory.",
+      "detail": "Uncertain whether E1 scales pool sizes to the available space.",
+      "citations": [
+        { "page": 517, "quote": "various sizes ranging from 256MB to 128GB" },
+        { "page": 523, "quote": "with at least 64 GB available space" }
+      ] },
+    { "id": "S-6", "severity": "note", "category": "naming", "targets": ["E3", "T5"],
+      "summary": "The script that prints Table 5 is named table_4.sh.",
+      "citations": [
+        { "page": 524, "quote": "$ ./table_4.sh" }
+      ] },
+    { "id": "S-7", "severity": "note", "category": "naming", "targets": ["C2"],
+      "summary": "C2 is labelled “Efficiency”, but the section it cites is titled “Effectiveness” and measures attack prevention, not cost.",
+      "citations": [
+        { "page": 518, "quote": "6.4 Effectiveness" }
+      ] },
+    { "id": "S-8", "severity": "note", "category": "scope", "targets": ["C3", "E4"],
+      "summary": "The crash-consistency check runs with ASan disabled, so it exercises SafePM's wrappers without the instrumentation used elsewhere.",
+      "citations": [
+        { "page": 515, "quote": "ASan is disabled due to its incompatibility with Valgrind." }
+      ] },
+    { "id": "S-9", "severity": "note", "category": "security-smell", "targets": [],
+      "summary": "Set-up makes the persistent-memory mount world-writable and clones the default branch without naming the evaluated ref.",
+      "detail": "examples.json records the evaluated ref as artifact_evaluation; the appendix clone command does not check it out.",
+      "citations": [
+        { "page": 523, "quote": "$ sudo chmod -R 777 /mnt/pmem0" }
+      ] },
+    { "id": "S-10", "severity": "note", "category": "missing-expectation", "targets": [],
+      "summary": "DRAM emulation via /dev/shm is offered as a fallback without saying how performance results should then be judged.",
+      "citations": [
+        { "page": 523, "quote": "you can execute the experiments by emulating it with DRAM, e.g., with the /dev/shm/ directory" }
+      ] },
+    { "id": "S-11", "severity": "strength", "category": "strength", "targets": ["E1", "E2", "E3", "E4", "E5"],
+      "summary": "Every experiment separates human from compute time, lists preparation, execution and result steps, and runs in a pre-configured Docker image.",
+      "citations": [
+        { "page": 524, "quote": "[5 human-minutes + 6 compute-hours]" }
+      ] }
+  ],
+  "provenance": {
+    "source": "3492321.3519574.pdf, Appendix A (pp. 523–524) and paper body",
+    "method": "Appendix text extracted with pypdf 5.1.0 and checked against the rendered pages; links taken only from statements in the appendix.",
+    "date": "2026-09-15"
+  }
+}

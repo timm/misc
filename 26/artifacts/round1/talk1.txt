@@ -1,0 +1,103 @@
+
+1789935626003_image.png
+author-claim-groundtruth.pdf
+pdf
+
+i trying to critique some proposed ideas on creating claim structures in se. see attachements
+
+my ideas are not coplete. 
+here ire the current notes: can uhelp me? need a very clear vert short repsonse with some very specific susgestions for changes 
+
+hey @robertfeldt : was running some prudence checks on your framwork, got any comments on the following? i think the afollowing might be addressed with minor additions to the inner details of some of your boxes?
+
+firstly, where are the topoi (statement of gradual knowledge, the more X the less Y). also where do we encourage reputable claims with word like "unless" and "becuase"?
+
+secondly, where is the postulated mechanism (X changes Y because). if i am reading Cartwright right, her main message of how to transfer "it worked THERE so it might work HERE" is a "causal layer cake" that generalizes the mechanisms seen THERE to something that might be present HERE. e.g. 
+more happiness leads to few bugs since people are willing to work the the code longer" could generalize to "search based GA runs that do extended mutation runs might find more errors"
+
+thirdly, where is the sutatued in the literature? after the Dagstuhl meeting i was reminded o langley's editorials [2,3] on how to write ML papes. Contribution claim. Name the class of methods your system instantiates. Name the class the baseline instantiates. State the causal claim: which design difference produces which behavioral difference, and why. Then say whether this paper tests that claim or leaves it as future work.
+
+[2] https://icml.cc/Conferences/2002/craft.html
+[3] https://scispace.com/pdf/machine-learning-as-an-experimental-science-1opft827yw.pdf
+
+[[1](https://web-archive.southampton.ac.uk/cogprints.org/312/1/125.htm), [2](https://medium.com/swlh/nancy-cartwright-on-the-disunity-of-science-3445c7439ede)]
+
+here is soemthing thimight be reelvant abiut clancy's horseshow and cartwright's dapled cake
+
+Did you originally encounter this connection while looking into epistemic AI / knowledge representation architectures, or are you approaching this from the philosophy of science angle? I can dive deeper into how Clancey's qualitative modeling tools mirror Cartwright's views on causality if you'd like.
+
+Medium Nancy Cartwright on the Disunity of Science | by Paul Austin Murphy | The Startup | Medium Dec 16, 2019 — Nancy Cartwright's rejection of the "unity of science" hypothesis is linked to her capacity-ascription account of science and her ...
+Encyclopedia.com Cartwright, Nancy (1944–) - Encyclopedia.com The decentering of fundamental laws from the vision of science naturally engenders skepticism about the Humean program of reducing...
+Wikipedia Nancy Cartwright (philosopher) - Wikipedia Nancy Cartwright's philosophy of science is, in her view, a form of empiricism but empiricism in the style of Neurath and Mill, ra...
+Show all
+
+Searched the web
+Not too esoteric, but only if it does work. As a fourth point it's decoration; as a one-line bridge between your second and third points it earns its keep, because the horseshoe is the shape both of them share: abstract up from the concrete finding to the class/mechanism, match across, refine back down to the new concrete setting. That's Cartwright's transfer and Langley's contrast claim drawn as one diagram.
+
+Drop this after the "secondly" paragraph:
+
+and really secondly and thirdly are the same point drawn twice. clancey's horseshoe [5]: you go up from concrete data to an abstraction, across via a heuristic match, then down to a concrete solution. cartwright's transfer is that horseshoe (up to the mechanism, across, down to HERE), and langley's contribution claim is that horseshoe too (up to the class of methods, across the design difference, down to the observed behavior). your form currently only records the bottom-left corner, the concrete finding in the studied projects. the two arms going up are what is missing.
+
+[5] Clancey, W.J. (1985). Heuristic Classification. Artificial Intelligence 27(3):289–350 — horseshoe in §4.4.
+
+If Feldt doesn't already know the diagram, "up, across, down" is enough gloss for him to follow it without the paper. Cut the bridge if the message is running long; points 2 and 3 survive alone, they just look like two complaints instead of one.
+
+cut the bridge. give me alagain
+
+loastly, a meta point. all this work has some tacit claim. what is it? to an interesting degree, we  can reivew apper claims without running the artifact? the better we document the claims then more we X : where X is "can review apeprs faster, can better find relevan work, etc etc etc. what is the tacit reason in all this for doing all this?
+
+Reworking the message and adding a self-referential closing point.
+Reworking the message and adding a self-referential closing point.
+hey @robertfeldt : was running some prudence checks on your framework, got any comments on the following? i think these might all be minor additions to the inner details of some of your boxes, not new structure.
+
+firstly, where are the topoi? the more X the less Y. box 2A already sorts most-qualified to broadest, which is the right hook, but then throws the gradient away. what did the broad wording drop? the "unless", the "in projects where", the "for tasks over size N"? that seems worth a field of its own. and 2E has no Kind for it, so a monotonic claim gets filed as "associational" and loses both its direction and its ordering. also, where do we encourage reputable claims with words like "unless" and "because"?
+
+secondly, where is the postulated mechanism? 2E lets an author tick "causal" and never say because. so: "X changes Y because ___", plus a flag for whether the mechanism is tested here, assumed, or proposed for future work. and then, where else would you expect this to hold and what has to be true there for it to hold? if i am reading Cartwright & Hardie [4] right, their main message on how to transfer "it worked THERE so it might work HERE" is that the result travels only if the causal cake travels: the mechanism plus its support factors have to be present HERE too. e.g. "more happiness leads to fewer bugs since people are willing to work the code longer" could generalize to "search-based GA runs that do extended mutation runs might find more errors". same mechanism, different instantiation. note that a mechanism is something the paper asserts, so this sits inside your scope, not in the evaluation you are deliberately excluding.
+
+thirdly, where is the situating in the literature? nothing asks what class of method the system instantiates, or what class the baseline instantiates. your own worked example smuggles it in ("...than random ordering") with nowhere to record it. after the Dagstuhl meeting i was reminded of langley's editorials [2,3] on how to write ML papers: name the class of methods your system instantiates, name the class the baseline instantiates, state which design difference produces which behavioral difference and why, then say whether this paper tests that or leaves it as future work.
+
+and one more. i think "novelty statement" in your Not-a-claim list is covering two different things. "we are the first to apply X to Y" is a statement about the literature, not about a result, and you are right to exclude it. but "methods of class A beat class B because of design feature D" is also usually written as a novelty statement, and that one IS the result: it is testable, it is what the experiments are for, and by langley it is the main claim of the paper. as your list reads now i think an author could rule it out. maybe split the bullet: bare priority claims out, contrast claims in?
+
+lastly, a meta point, and it is the one i would most like an answer to. run your own form over your own framework. what is K1? there is a tacit claim holding all of this up, something like "a paper's claims can be recovered from its text alone, without running the artifact or re-checking the evidence" which is a strong and interesting thing to assert. and then the topos: the better we document claims, the more we can X. but which X? faster reviewing, better retrieval of related work, targeting replications, meta-analysis across papers, training the tool? because X decides everything above. if X is faster reviewing then importance and coverage carry it and my three points are optional. if X is finding related work then the class and the mechanism fields are the whole game, since that is what you match papers on, and my second and third points stop being nice-to-haves. if X is replication then the dropped scope conditions from my first point are what a replicator needs and nothing else will do. i cannot tell from the form which X you are building for, and i think an author filling it in cannot either, which will show up as noise in what they give you.
+
+[2] https://icml.cc/Conferences/2002/craft.html
+[3] https://scispace.com/pdf/machine-learning-as-an-experimental-science-1opft827yw.pdf
+[4] Cartwright, N. & Hardie, J. (2012). Evidence-Based Policy: A Practical Guide to Doing It Better. Oxford University Press.
+Bridge cut, meta point added — and it turns the message from four complaints into one argument, since each choice of X makes a different one of the three points the load-bearing one.
+
+The closing move is the strongest thing here: his form asks authors for a mechanism and a contrast class, and the form itself states neither.
+
+this is all for a discor paste. can the final meta piint be paste2? can the rest go into paste1?
+
+Two pastes, in order. Paste 1 is the three questions plus the novelty bullet; paste 2 is the meta point, which opens with a line that makes it read as a follow-on rather than an orphan.
+
+hey @robertfeldt : was running some prudence checks on your framework, got any comments on the following? i think these might all be minor additions to the inner details of some of your boxes, not new structure. (two parts, second one coming.)
+
+firstly, where are the topoi? the more X the less Y. box 2A already sorts most-qualified to broadest, which is the right hook, but then throws the gradient away. what did the broad wording drop? the "unless", the "in projects where", the "for tasks over size N"? that seems worth a field of its own. and 2E has no Kind for it, so a monotonic claim gets filed as "associational" and loses both its direction and its ordering. also, where do we encourage reputable claims with words like "unless" and "because"?
+
+secondly, where is the postulated mechanism? 2E lets an author tick "causal" and never say because. so: "X changes Y because ___", plus a flag for whether the mechanism is tested here, assumed, or proposed for future work. and then, where else would you expect this to hold and what has to be true there for it to hold? if i am reading Cartwright & Hardie [4] right, their main message on how to transfer "it worked THERE so it might work HERE" is that the result travels only if the causal cake travels: the mechanism plus its support factors have to be present HERE too. e.g. "more happiness leads to fewer bugs since people are willing to work the code longer" could generalize to "search-based GA runs that do extended mutation runs might find more errors". same mechanism, different instantiation. note that a mechanism is something the paper asserts, so this sits inside your scope, not in the evaluation you are deliberately excluding.
+
+thirdly, where is the situating in the literature? nothing asks what class of method the system instantiates, or what class the baseline instantiates. your own worked example smuggles it in ("...than random ordering") with nowhere to record it. after the Dagstuhl meeting i was reminded of langley's editorials [2,3] on how to write ML papers: name the class of methods your system instantiates, name the class the baseline instantiates, state which design difference produces which behavioral difference and why, then say whether this paper tests that or leaves it as future work.
+
+and one more. i think "novelty statement" in your Not-a-claim list is covering two different things. "we are the first to apply X to Y" is a statement about the literature, not about a result, and you are right to exclude it. but "methods of class A beat class B because of design feature D" is also usually written as a novelty statement, and that one IS the result: it is testable, it is what the experiments are for, and by langley it is the main claim of the paper. as your list reads now i think an author could rule it out. maybe split the bullet: bare priority claims out, contrast claims in?
+
+[2] https://icml.cc/Conferences/2002/craft.html
+[3] https://scispace.com/pdf/machine-learning-as-an-experimental-science-1opft827yw.pdf
+[4] Cartwright, N. & Hardie, J. (2012). Evidence-Based Policy: A Practical Guide to Doing It Better. Oxford University Press.
+Paste 1 above. Paste 2:
+
+and the meta point, which is the one i would most like an answer to. run your own form over your own framework. what is K1?
+
+there is a tacit claim holding all of this up, something like "a paper's claims can be recovered from its text alone, without running the artifact or re-checking the evidence", which is a strong and interesting thing to assert. and then the topos: the better we document claims, the more we can X. but which X? faster reviewing, better retrieval of related work, targeting replications, meta-analysis across papers, training the tool?
+
+because X decides everything in the last message. if X is faster reviewing then importance and coverage already carry it and my three points are optional. if X is finding related work then the class and the mechanism fields are the whole game, since that is what you match papers on, and points two and three stop being nice-to-haves. if X is replication then the dropped scope conditions from point one are exactly what a replicator needs and nothing else will do.
+
+i cannot tell from the form which X you are building for, and i think an author filling it in cannot either, which will show up as noise in what they hand you.
+Two changes for the split: paste 1 flags that a second part is coming, and paste 2 refers back to "the last message" and "point one/two/three" so it stands on its own if Discord puts anything between them.
+
+
+,ength ok for discord?
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+

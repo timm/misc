@@ -1,0 +1,169 @@
+{
+  "schema": "triple-a/claim-map@1",
+  "example_id": "eurosys2022-vmsh",
+  "paper": {
+    "title": "VMSH: Hypervisor-agnostic Guest Overlays for VMs",
+    "short_title": "VMSH",
+    "authors": ["Jörg Thalheim", "Peter Okelmann", "Harshavardhan Unnibhavi", "Redha Gouicem", "Pramod Bhatotia"],
+    "venue": "EuroSys 2022",
+    "doi": "10.1145/3492321.3519589",
+    "local_pdf": "3492321.3519589.pdf",
+    "pages": { "first": 678, "last": 696 },
+    "references_pages": { "first": 691, "last": 694 },
+    "testbed": {
+      "text": "We perform our experiments on a machine with an Intel Core i9-9900K CPU with 8 cores (16 hyperthreads, 16 MiB L3 cache), 64 GiB of DDR4 memory. All disk benchmarks are run on a dedicated Intel P4600 NVMe 2TB drive. The host OS is Linux version 5.12.14. For performance related benchmarks, we use QEMU with KVM as the hypervisor and start the VM with 8 GiB of RAM and 4 vCPUs.",
+      "section": "6",
+      "page": 686
+    }
+  },
+  "artifact": {
+    "doi": "10.5281/zenodo.6337102",
+    "repository": "https://github.com/Mic92/vmsh",
+    "commit": "0bf900e4869d232f665f2c77518880662f2e86a5",
+    "badges": ["available", "functional", "reproduced"],
+    "award": "Distinguished Artifact Honorable Mention"
+  },
+  "appendix": {
+    "form": "in-paper",
+    "standard": "EuroSys 2022 Artifact Appendix",
+    "pages": { "first": 695, "last": 696 },
+    "sections": [
+      { "id": "A.1", "title": "Abstract", "present": true },
+      { "id": "A.2.1", "title": "How to access", "present": true },
+      { "id": "A.2.2", "title": "Hardware dependencies", "present": true },
+      { "id": "A.2.3", "title": "Software dependencies", "present": true },
+      { "id": "A.2.4", "title": "Benchmarks", "present": true },
+      { "id": "A.3", "title": "Set-up", "present": true },
+      { "id": "A.4.1", "title": "Major Claims", "present": true },
+      { "id": "A.4.2", "title": "Experiments", "present": true },
+      { "id": "A.5", "title": "Notes on Reusability", "present": false }
+    ],
+    "access": "The latest source code of VMSH can be found on github [112]. The version used during the Artifact Evaluation has been also uploaded to zenodo [113] (git sha1 0bf900e4869d232f665f2c77518880662f2e86a5). This repository also contains most of the evaluation code and graph-generation scripts with two exceptions: In the evaluation of effectiveness (Section 6.4), we forked a QEMU-based hypervisor called runq (see [55]) and extended it with tracing functionality to measure which files are used in a container. In the same repo, we also put all the scripts needed to reproduce this part of the evaluation. For the use case of the serverless debug shell in Section 6.5, we have created a separate project page [86].",
+    "hardware": "VMSH requires commodity x86-CPUs with native hardware-virtualisation. For better reproduciblity, we provide information about the hardware we used to reproduce the same results in our repository evaluation documentation [110]. For measurements we used a dedicated NVME drive that was reseted and reformatted after each run.",
+    "software": "Operating system: Linux, compiled with the CONFIG_IKHEADERS=m kernel compile option, for better performance we also optionally use the ioregionfd patch [109]. Nix [84]: For reproducibility, we use the Nix package manager to download all the build dependencies. We have fixed the package versions to ensure reproducible evaluation. Docker [29] to evaluate Experiment E7. “VM size reduction”. Python 3.7 or newer for the script to reproduce the evaluation. To test the serverless use case we also require set up vHive [119] instance.",
+    "setup": "Install nix as described on its homepage [84]. The use-case ‘serverless debug shell’ from Section 6.5 is set up by including the nix module definitions from lambda-pirate [86] into your NixOS configuration. Those modules are already applied on the machines provided by us.",
+    "workflow": {
+      "text": "The evaluation script tests/reproduce.py runs all the experiments. This script only depends on Python and Nix as referenced in the software requirements. All other dependencies will be loaded through Nix. If the script fails at any point it can be restarted—after the restart, it will continue with the incomplete builds or experiments. Each command it runs will be printed during the evaluation along with environment variable set.",
+      "commands": ["python ./tests/reproduce.py"],
+      "reference_data": null
+    },
+    "reusability": null
+  },
+  "evidence": [
+    { "id": "S6.1", "kind": "section", "label": "§6.1 Robustness", "caption": "xfstests “quick” group on vmsh-blk vs. qemu-blk: “Out of the 619 tests, all succeed natively. For both qemu-blk and vmsh-blk, three tests (0.5%) fail.”", "section": "6.1", "page": 686 },
+    { "id": "T1", "kind": "table", "label": "Table 1", "caption": "Hypervisor and kernel support.", "section": "6.2", "page": 686 },
+    { "id": "F5", "kind": "figure", "label": "Figure 5", "caption": "Relative performance of vmsh-blk for the Phoronix Test Suite compared to qemu-blk.", "section": "6.3", "page": 687 },
+    { "id": "F6", "kind": "figure", "label": "Figure 6", "caption": "fio with different configurations featuring qemu-blk and vmsh-blk with direct IO, and file IO with qemu-9p.", "section": "6.3", "page": 688 },
+    { "id": "F7", "kind": "figure", "label": "Figure 7", "caption": "VMSH-console responsiveness compared to SSH.", "section": "6.3", "page": 689 },
+    { "id": "F8", "kind": "figure", "label": "Figure 8", "caption": "VM size reduction for the top-40 Docker images (average reduction: 60%).", "section": "6.4", "page": 689 },
+    { "id": "S6.5-1", "kind": "section", "label": "§6.5 Use-case #1", "caption": "Serverless debug shell: VMSH integrated into vHive to attach an interactive shell to a faulty lambda's Firecracker VM.", "section": "6.5", "page": 690 },
+    { "id": "S6.5-2", "kind": "section", "label": "§6.5 Use-case #2", "caption": "VM rescue system: an agent-less recovery image containing chpasswd, attached while the VM is running.", "section": "6.5", "page": 690 },
+    { "id": "S6.5-3", "kind": "section", "label": "§6.5 Use-case #3", "caption": "Package security scanner: checks installed packages in Alpine Linux VMs against a vulnerability database.", "section": "6.5", "page": 690 }
+  ],
+  "claims": [
+    { "id": "C1", "label": "Generality", "page": 695, "experiments": ["E2", "E3"], "cites": ["T1"],
+      "text": "VMSH supports a wide range of KVM-based hypervisors and guest kernel versions (see Section 6.2) listed in Table 1. This claim is confirmed by the unit tests of experiments (E2) and (E3)." },
+    { "id": "C2", "label": "Performance", "page": 695, "experiments": ["E4", "E5", "E6"], "cites": ["F5", "F6"],
+      "text": "Our main goal is to not affect the performance of applications running in a guest to which VMSH is connected. The performance of attached tools and services is secondary, but they must be usable. We claim that attached tools running through VMSH are on average 1.5× slower (see Figure 5, Section 6.3). The VM and devices not connected to VMSH experience no slowdown (see Figure 6, Section 6.3). Our performance claims are confirmed by the benchmarks and graphs generated by the experiments (E4-6)." },
+    { "id": "C3", "label": "Functionality", "page": 695, "experiments": ["E1", "E7", "E8", "E9", "E10"], "cites": ["S6.1", "F8", "S6.5-1", "S6.5-2", "S6.5-3"],
+      "text": "VMSH has a correct and functional implementation. We evaluate its robustness in Section 6.1 (E1), measure the potential of VMSH to reduce the size of boot images in Section 6.4 (E7) and test the use-cases from Section 6.5 in (E8-10)." }
+  ],
+  "experiments": [
+    { "id": "E1", "title": "Robustness (xfstests)", "page": 696, "evidence": ["S6.1"],
+      "time": { "text": "~2h", "compute_seconds": 7200 },
+      "description": "Section 6.1 Robustness (xfstests): This runs xfstests and reports how many tests pass per implementation.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E2", "title": "Generality, hypervisors", "page": 696, "evidence": ["T1"],
+      "time": { "text": "5min", "compute_seconds": 300 },
+      "description": "Section 6.2 Generality, hypervisors: This is a unit test from VMSH itself, that tests attaching of VMSH against the tested hypervisors.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E3", "title": "Generality, kernels", "page": 696, "evidence": ["T1"],
+      "time": { "text": "5min", "compute_seconds": 300 },
+      "description": "Section 6.2 Generality, kernels: A unit test that attaches VMSH to guests with different LTS kernel versions. The guests run in QEMU.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E4", "title": "Phoronix vs. qemu-blk", "page": 696, "evidence": ["F5"],
+      "time": { "text": "~5h", "compute_seconds": 18000 },
+      "description": "Figure 5: Relative performance of vmsh-blk for the Phoronix Test Suite compared to qemu-blk.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E5", "title": "fio configurations", "page": 696, "evidence": ["F6"],
+      "time": { "text": "~2h", "compute_seconds": 7200 },
+      "description": "Figure 6: fio with different configurations featuring qemu-blk and vmsh-blk with direct IO, and file IO with qemu-9p.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E6", "title": "Console responsiveness", "page": 696, "evidence": ["F7"],
+      "time": { "text": "5min", "compute_seconds": 300 },
+      "description": "Figure 7: VMSH-console responsiveness compared to SSH.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E7", "title": "VM size reduction", "page": 696, "evidence": ["F8"],
+      "time": { "text": "1h with Gigabit Ethernet", "compute_seconds": 3600 },
+      "description": "Figure 8: VM size reduction for the top-40 Docker images (average reduction: 60%).",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E8", "title": "Serverless debug shell", "page": 696, "evidence": ["S6.5-1"], "interactive": true,
+      "time": { "text": "2min", "compute_seconds": 120 },
+      "description": "Section 6.5 Use-case #1, Serverless debug shell: This usecase is executed interactively following the instruction on its project page [86].",
+      "commands": [], "outputs": [], "expected": null },
+    { "id": "E9", "title": "VM rescue system", "page": 696, "evidence": ["S6.5-2"],
+      "time": { "text": "1min", "compute_seconds": 60 },
+      "description": "Section 6.5 Use-case #2, VM rescue system: A unittest that resets the password of a guest using VMSH.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null },
+    { "id": "E10", "title": "Package security scanner", "page": 696, "evidence": ["S6.5-3"],
+      "time": { "text": "1min", "compute_seconds": 60 },
+      "description": "Section 6.5 Use-case #3, Package security scanner: A unit test that scans installed alpine packages of a virtual machine using VMSH.",
+      "commands": ["python ./tests/reproduce.py"], "outputs": [], "expected": null }
+  ],
+  "findings": [
+    { "id": "M-1", "severity": "critical", "category": "contradiction", "targets": ["C2", "E5", "F6"],
+      "summary": "“No slowdown” for devices not connected to VMSH holds only with the ioregionfd kernel patch, which the appendix calls optional.",
+      "detail": "With the default wrap_syscall implementation, §6.3 reports a 1.5× read-throughput and 6× IOPS loss on qemu-blk. An evaluator on a stock kernel will see Figure 6 contradict C2. The abstract repeats the unconditional form.",
+      "citations": [
+        { "page": 695, "quote": "The VM and devices not connected to VMSH experience no slowdown (see Figure 6, Section 6.3)." },
+        { "page": 695, "quote": "for better performance we also optionally use the ioregionfd patch [109]" },
+        { "page": 688, "quote": "Read throughput is reduced by 1.5× and IOPS by 6×." },
+        { "page": 678, "quote": "VMSH adds no overhead for the applications running in the VM" }
+      ] },
+    { "id": "M-2", "severity": "warning", "category": "missing-expectation", "targets": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10"],
+      "summary": "No experiment states an expected outcome, output location or tolerance; all ten run through one script.",
+      "detail": "For E1 the paper gives a concrete pass criterion (619 tests; the same three fail on qemu-blk and vmsh-blk) that the appendix could have restated.",
+      "citations": [
+        { "page": 686, "quote": "Out of the 619 tests, all succeed natively. For both qemu-blk and vmsh-blk, three tests (0.5%) fail." }
+      ] },
+    { "id": "M-3", "severity": "warning", "category": "missing-requirement", "targets": ["C1", "E2", "T1"],
+      "summary": "Firecracker support in Table 1 depends on disabling its seccomp filter, a step the appendix never mentions.",
+      "citations": [
+        { "page": 687, "quote": "For now, we disable the seccomp filter for Firecracker as it interferes with our system call injection." }
+      ] },
+    { "id": "M-4", "severity": "warning", "category": "paper-inconsistency", "targets": ["E7", "F8"],
+      "summary": "§6.4 says every image shrinks by at least 50%, then says three images shrink by less than 10%.",
+      "citations": [
+        { "page": 689, "quote": "Image sizes are reduced by between 50% and 97%, on average by 60%." },
+        { "page": 689, "quote": "Only 3 of the 40 containers are reduced by less than 10%." }
+      ] },
+    { "id": "M-5", "severity": "warning", "category": "dataset-drift", "targets": ["E7", "F8"],
+      "summary": "E7 rebuilds its dataset from the current top-40 Docker Hub images, which change over time; no frozen image list is named.",
+      "citations": [
+        { "page": 689, "quote": "We analyse the top 40 most downloaded official container images from Docker Hub [28]." }
+      ] },
+    { "id": "M-6", "severity": "warning", "category": "missing-requirement", "targets": ["E8", "S6.5-1"],
+      "summary": "E8 is interactive and needs a vHive instance on NixOS; set-up defers to machines the authors provided.",
+      "citations": [
+        { "page": 695, "quote": "Those modules are already applied on the machines provided by us." }
+      ] },
+    { "id": "M-7", "severity": "warning", "category": "destructive-step", "targets": ["E4", "E5"],
+      "summary": "Disk measurements reset and reformat a dedicated NVMe drive, but the appendix does not name the device or how to configure it.",
+      "citations": [
+        { "page": 695, "quote": "For measurements we used a dedicated NVME drive that was reseted and reformatted after each run." }
+      ] },
+    { "id": "M-8", "severity": "note", "category": "structure", "targets": [],
+      "summary": "The appendix has no A.5 Notes on Reusability section.",
+      "citations": [] },
+    { "id": "M-9", "severity": "strength", "category": "strength", "targets": [],
+      "summary": "Dependencies are pinned through Nix, the evaluated commit is recorded, and the single reproduce script resumes after a failure.",
+      "citations": [
+        { "page": 695, "quote": "If the script fails at any point it can be restarted—after the restart, it will continue with the incomplete builds or experiments." }
+      ] }
+  ],
+  "provenance": {
+    "source": "3492321.3519589.pdf, Appendix A (pp. 695–696) and paper body",
+    "method": "Appendix text extracted with pypdf 5.1.0 and checked against the rendered pages; links taken only from statements in the appendix.",
+    "date": "2026-09-15"
+  }
+}

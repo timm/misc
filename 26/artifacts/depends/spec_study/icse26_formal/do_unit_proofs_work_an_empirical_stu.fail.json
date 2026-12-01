@@ -1,0 +1,47 @@
+{
+  "paper": "do_unit_proofs_work_an_empirical_stu",
+  "kind": "empirical study, bounded model checking (unit proofs)",
+  "n_claims": 104,
+  "n_expressible_clean": 102,
+  "fails": [
+    {
+      "claim": "Unit proofs are cost-effective: a cost-effective strategy for ensuring memory safety.",
+      "locus": "abstract p1 l38-43; §6.1 p10 l28-32; §8 p11 l12-14",
+      "class": "NO-NUMBER",
+      "nearest_dsl": "cost-effectiveness(unit-proofing, memory-safety, Systematic) = ? @ abstract p1 l38-43 §1 p2 l50-51 §6.1 p10 l28-32 §8 p11 l12-14 -- ... -- SPECFAIL:NO-NUMBER",
+      "what_is_missing": "The headline verdict is argued from measured siblings (74 % detection, 87 min / 61 s cost, ~1200 LoC/day vs AWS 75) set against a cited defect cost, so it is evidenced, but no number is its own and `?` wrongly says it is unmeasured; a because: chain reads the premises as causes, not as a benefit/cost conjunction.",
+      "proposal": "Add a derived value (e.g. `= verdict` or `⇐ {sibling refs}`) that marks a judgement composed from named sibling statements, distinct from `?`."
+    },
+    {
+      "claim": "Unit proofs average approximately one-tenth of the functional unit's size.",
+      "locus": "§5.2.1 p7 l62-64",
+      "class": "OTHER",
+      "nearest_dsl": "size(unit, loc, per=function-loc, pop=Proofs, Systematic) ≈ 0.1 × @ p7 l62-64 -- ... -- SPECFAIL:OTHER",
+      "what_is_missing": "A ratio of two measures (proof LoC over functional-unit LoC) with a constant: ∝ size(function, loc) drops the 0.1, measure-as-value cannot carry a coefficient, so the denominator is smuggled in as a made-up per= argument. (OTHER: ratio / proportionality constant between two measures.)",
+      "proposal": "Allow a scaled measure-as-value, e.g. `size(unit, loc, Systematic) ≈ 0.1× size(function, loc)`, or a `∝` value with a constant (`∝ 0.1 size(function, loc)`)."
+    }
+  ],
+  "checker_warnings": [],
+  "new_measures_used": [
+    "contribution (family: study, method, dataset, taxonomy, count)",
+    "defects (family: share, count, severity)",
+    "proof (family: size, models, share, bounds, cost, files, coverage, exec-time)",
+    "cost (family: dev-time, exec-time, throughput, cost-effectiveness)",
+    "generality (family extended: size, complexity, cost, count, share)",
+    "tooling (family: quality, share)",
+    "method (family: method, cost)",
+    "dataset (family: count)",
+    "verification (family: verification)",
+    "approach (family: consistency)",
+    "severity", "models", "bounds", "files", "coverage", "exec-time", "dev-time", "throughput", "cost-effectiveness", "complexity", "taxonomy", "consistency",
+    "unit cvss", "unit loc", "unit min"
+  ],
+  "new_verbs_wanted": [],
+  "v11_used": {"stat": 9, "set_subject": 0, "variadic_vs": 2, "family": 10, "pop": 9, "n": 0, "ns": 0, "coded": 2, "new_verb": 15, "new_relation": 2},
+  "v12_used": {"member_child": 0, "condition_vs": 8, "kofn": 15, "shown": 14, "key_subject": 76, "independent_of": 1, "novel": 2, "stat_new": 5},
+  "v13_used": {"hedge": 6, "cite_ref": 2, "best_of": 0, "mexpr_value": 2, "peaks_at": 0, "defines": 1, "cite_or_oracle": 0, "stat_v13": 3, "ordinal": 0, "goal_vs": 1},
+  "because": 16,
+  "unless": 5,
+  "assume": 5,
+  "notes": "v1.1-v1.3 carry the paper: one method (Systematic) over software populations (pop= Defects 89, Proofs 73, Timed 21, VariableModels 367, FunctionModels 113, Loops 92, Expert 8, Functions n=?), 15 k/n table cells, stat mean/median and q-percentiles for the threshold claims (q93=50 LoC, q87=60 s for 87.67 %, q93=180 s; percentiles floored so they stay true), mexpr-as-value for R² 0.852 > 0.029, condition vs for interventions/steps/samples, shown for the figure-only RQ4 (Fig. 8, n=8, no test) and RQ5 (Fig. 9) comparisons, vs AWS, [47] for the 1200 vs 75 LoC/day extrapolation. Five ! lines record internal inconsistencies of the paper: mean development time 87 min (abstract, §1) vs 82 min (RQ3 box); Table 2 allocation-size total 106 whose cells sum to 78 (21 %), and 22 % in §6.2; RQ2 box 77 % vs Table 3 86/113 = 76 %; RQ3 box reads R² = 0.852 as '85 % of the execution time'. RQ5's inference that remaining functions need less effort carries an unless: from the paper's own R² = 0.029 for program size. Clean = statement lines with a locus (104, incl. 14 goal lines and the 5 ! lines) minus 2 SPECFAIL; 13 bare root goals not counted. No artifact: lines (no package provided); checker exits 0."
+}

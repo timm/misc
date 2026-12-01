@@ -1,0 +1,85 @@
+{
+ "paper": "misbehavior_forecasting_for_focused",
+ "kind": "CPS/ML testing, autonomous driving",
+ "n_claims": 60,
+ "n_expressible_clean": 55,
+ "fails": [
+  {
+   "claim": "For InterFuser configs 6x2, 6x4, 10x2, 10x4 Foresee beats both baselines, Wilcoxon p<0.05, medium-to-large Cohen's d, Holm-Bonferroni corrected.",
+   "locus": "p8 l27-38",
+   "class": "STATISTICS",
+   "nearest_dsl": "stat: test=wilcoxon p<0.05 effect=d=medium  (under failures(collision, near-miss, interfuser, clip=10s, nrp=4, Foresee) = +186.69% vs Random) -- note: ... -- SPECFAIL:STATISTICS",
+   "what_is_missing": "stat: effect= wants a number but the paper reports Cohen bands (medium to large) and no d per cell; the multiple-comparison correction and the set of configurations the test covers have no slot, so both went into a note.",
+   "proposal": "Let effect= take a band word (small|medium|large) as well as a number, and add correction= and over= (the configurations or cells a test spans) to stat-item."
+  },
+  {
+   "claim": "For Transfuser at clip 10s, Foresee has a medium effect over SelfOracle at 10x1/10x2 and small at 10x4; p not reported.",
+   "locus": "p8 l54-58",
+   "class": "STATISTICS",
+   "nearest_dsl": "failures(collision, near-miss, transfuser, clip=10s, nrp=4, Foresee) = +21.38% vs SelfOracle @ p8 l58-59 p8 l54-56 table3 p8 l21 -- ... -- SPECFAIL:STATISTICS / stat: test=wilcoxon effect=d=small",
+   "what_is_missing": "An effect-size band without a p value: the value +21.38% is licensed by a word-valued effect size that the stat grammar cannot hold, and a stat: line with effect but no p cannot say whether the test was significant.",
+   "proposal": "Same as above (band words for effect=) plus an explicit sig=yes|no|unstated item so a stat: line without p is not read as untested."
+  },
+  {
+   "claim": "Foresee achieves a higher diversity of failure kinds than Random and SelfOracle, though F4 (lateral) dominates.",
+   "locus": "p8 l61-63, table3 p8 l22",
+   "class": "NO-MEASURE",
+   "nearest_dsl": "failures(collision, near-miss, types, clip=10s, nrp=4, Foresee) > ? vs Random, SelfOracle @ p8 l61-63 table3 p8 l22 -- ... -- SPECFAIL:NO-MEASURE",
+   "what_is_missing": "Diversity over a categorical distribution (five collision types F1-F5) has no measure; Table 3 gives the per-type counts but no diversity index, so the line is a direction with a ? value under a count measure.",
+   "proposal": "Add a diversity (or types-covered, entropy) measure to the prevalence family and allow a distribution value {f1 1.00, f2 25.33, ...} so the per-type counts can be one statement."
+  },
+  {
+   "claim": "On Transfuser at clip 10s the failure rate shows diminishing returns as more risky points are fuzzed (16.0, 16.7, 15.6%).",
+   "locus": "p7 l65-67",
+   "class": "DIRECTION",
+   "nearest_dsl": "rate(failure, risky-point, transfuser, clip=10s, Foresee) ∈ [15.6, 16.7] % @ p7 l65-67 -- ... -- SPECFAIL:DIRECTION",
+   "what_is_missing": "A saturating trend is neither increasing-in nor no-effect-on; the only legal rendering is the range with the trend in the gloss, so the sibling InterFuser lines say increasing-in nrp and this one says nothing about nrp.",
+   "proposal": "Add saturating-in (and non-monotone-in) to the relation list so a trend that flattens can be stated against its variable like increasing-in."
+  },
+  {
+   "claim": "Failures rarely stem from a single extreme factor but from nuanced combinations of TTC, distance and speed; the safe/unsafe boundary is complex.",
+   "locus": "p10 l45-54, p11 l18-20",
+   "class": "NO-NUMBER",
+   "nearest_dsl": "quality(prediction, failure-prone, boundary) ? @ p10 l72 p10 l45-46 -- ... -- SPECFAIL:NO-NUMBER",
+   "what_is_missing": "A qualitative finding evidenced by Random Forest models on exhaustive-search logs (recall 0.64-0.86, precision 0.12-0.41) and per-scenario thresholds; a quoted value needs a coded: line with raters, and there are no raters, so it degrades to ? although it is evidenced.",
+   "proposal": "Allow a quoted (qualitative) value to be licensed by a model: or stat: detail, not only by coded:, so machine-evidenced characterisations are not marked unmeasured."
+  }
+ ],
+ "checker_warnings": [
+  "icse26_testing/misbehavior_forecasting_for_focused.dsl:80: measure \"config\" is not in the family table (allowed; consider adding it to SPEC §3)",
+  "icse26_testing/misbehavior_forecasting_for_focused.dsl:81: measure \"config\" is not in the family table (allowed; consider adding it to SPEC §3)"
+ ],
+ "new_measures_used": [
+  "effectiveness (family)",
+  "efficiency (family)",
+  "dataset (family)",
+  "failures",
+  "coverage",
+  "yield",
+  "time",
+  "size",
+  "config",
+  "rate (reused under effectiveness)",
+  "auc (reused under efficiency, not quality)",
+  "frequency, stability, information, length, trajectory, oscillation, drift, visibility, speed (chain links only)"
+ ],
+ "new_verbs_wanted": [
+  "complement (A adds failures beyond B on B's residue) — expressed here with increase + {DriveFuzz, Foresee} set subject vs Plain, so not logged"
+ ],
+ "v11_used": {
+  "stat": 6,
+  "set_subject": 2,
+  "variadic_vs": 3,
+  "family": 4,
+  "pop": 2,
+  "n": 6,
+  "ns": 2,
+  "coded": 0,
+  "new_verb": 5,
+  "new_relation": 1
+ },
+ "because": 5,
+ "unless": 2,
+ "assume": 1,
+ "notes": "Systems paper with one capitalised subject, five single-word baselines and two ADS as lower-case benchmarks, so v1.1 carries almost all of it (60 claim statements, 55 clean); the five failures are two effect-size bands with no number, a categorical diversity claim, a saturating trend, and a model-evidenced qualitative finding; the tree also flags three text/table disagreements with ! (proximity baseline out-finds Foresee on Transfuser by count, the RQ4 box's 'DriveFuzz found none' against Table 5, and Scenario 9 recall 0.31 outside the quoted band) and derives the abstract's 6.74% (121.99/1811) and 1.42x/2.49x (ratios of summed AUCs) from Table 3 and the per-ADS AUCs; loci are arXiv 2512.18823v1 pages in ACM layout, declared with paper-version:."
+}

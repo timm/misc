@@ -1,0 +1,69 @@
+{
+ "paper": "dyma_fuzz_dynamic_direct_memory_acce",
+ "kind": "tool, firmware fuzzing",
+ "n_claims": 63,
+ "n_expressible_clean": 60,
+ "fails": [
+  {
+   "claim": "DyMA-Fuzz achieves up to 122% higher code coverage than state-of-the-art tools",
+   "locus": "p1 l36-39 (abstract), p2 l90-93",
+   "class": "OTHER",
+   "nearest_dsl": "coverage(blocks, median, 96h, coverage-set, DyMAFuzz) ≤ +122 % vs MultiFuzz, MultiFuzzDICE, SEmu @ abstract p1 l36-39 p2 l90-93 -- \"up to 122% higher code coverage\"; ... -- SPECFAIL:OTHER",
+   "what_is_missing": "An 'up to X' improvement is the upper end of an envelope whose lower end the paper never prints; written as a bound (≤ +122 %) it is legal but rule 3 flags ≤ under increase, and ∈ [?, +122] % has no form.",
+   "proposal": "Allow an open range value (∈ [?, +122] % or 'up-to +122 %') that rule 3 reads by the sign of the printed end, so headline 'up to' claims sit under increase without a warning."
+  },
+  {
+   "claim": "GPS Receiver coverage 44.1% vs MultiFuzz 12.1% (p<0.01), SEmu 11.8% (p<0.01), MultiFuzz-DICE 43.4% (no test, memory corruption)",
+   "locus": "p8 l11 (Table 3)",
+   "class": "STATISTICS",
+   "nearest_dsl": "coverage(blocks, median, 96h, coverage-set, gps-receiver, DyMAFuzz) = 44.1 % vs MultiFuzz, SEmu, MultiFuzzDICE @ table3 p8 l11 -- ... p<0.01 against the first two, no test against MultiFuzzDICE -- SPECFAIL:STATISTICS  /  stat: test=mann-whitney-u p<0.01 n=10",
+   "what_is_missing": "A variadic vs line carries one comparison per baseline but stat: items have no baseline slot, so a stat: line cannot say which of the listed baselines its p-value tests against (here one baseline has p<0.01, another none at all); the same gap sits under every multi-baseline line of Table 3.",
+   "proposal": "Add an optional 'vs=Name' stat-item (stat: test=mann-whitney-u p<0.01 n=10 vs=MultiFuzz) so one statement with several references can carry one stat: line per reference."
+  },
+  {
+   "claim": "DyMA-Fuzz is as effective as the manual oracle: similar survival probabilities and profiles over 96 hours for the eight CVEs",
+   "locus": "p9 l33-34 (Fig 6), p10 l38-42",
+   "class": "NO-NUMBER",
+   "nearest_dsl": "survival(bugs, cve, contiki, 96h, DyMAFuzz) ? vs Oracle @ fig6 p9 l33-34 p10 l38-42 -- Key Takeaway iii: ... -- SPECFAIL:NO-NUMBER",
+   "what_is_missing": "The evidence is eight survival curves in a figure with no summary statistic; '?' says asserted-and-unmeasured, 'ns' needs a test the paper did not run, and 'similar' is a banned subjective word.",
+   "proposal": "Add a value token for figure-evidenced equivalence without a number (e.g. '≈ fig' or 'same-as' requiring a fig locus) distinct from '?' so a measured-but-unsummarised comparison is not flagged as unmeasured."
+  }
+ ],
+ "checker_warnings": [
+  "icse26_testing/dyma_fuzz_dynamic_direct_memory_acce.dsl:90: \"≤\" under an increase statement"
+ ],
+ "new_measures_used": [
+  "coverage",
+  "time-to-coverage",
+  "recall",
+  "false-positives",
+  "detections",
+  "share",
+  "interfaces",
+  "locations",
+  "layout",
+  "component",
+  "time-to-bug",
+  "survival",
+  "count",
+  "platforms",
+  "effort"
+ ],
+ "new_verbs_wanted": [],
+ "v11_used": {
+  "stat": 20,
+  "set_subject": 8,
+  "variadic_vs": 12,
+  "family": 5,
+  "pop": 6,
+  "n": 5,
+  "ns": 3,
+  "coded": 0,
+  "new_verb": 8,
+  "new_relation": 1
+ },
+ "because": 14,
+ "unless": 9,
+ "assume": 3,
+ "notes": "A systems-style tool paper that v1.1 carries almost entirely: 63 claims, 60 clean; the three failures are an 'up to X%' envelope with no printed low end, stat: lines that cannot name which of several vs baselines a p-value belongs to, and a figure-only survival-curve equivalence with no number; 14 because: chains cover the paper's stated mechanisms (pointer-rarity heuristic, adjacent-pointer heuristic misses, dynamic hook region, fuzzer resets, structured-message coverage gains)."
+}

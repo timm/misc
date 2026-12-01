@@ -1,0 +1,601 @@
+{
+  "generated_by": "anjo/claim_evidence.py",
+  "version": "0.2",
+  "generated_at": "2026-09-15",
+  "inputs": {
+    "paper": "appendix-paper-examples/3492321.3519574.pdf",
+    "appendix_source": "in-paper",
+    "artifact_roots": [
+      "appendix-paper-examples/artifacts/eurosys2022-safepm/zenodo-extracted/TUM-DSE-safepm-9197f68"
+    ],
+    "artifact_file_count": 106,
+    "review_file": "anjo/outputs/eurosys2022-safepm/claim-evidence.review.md"
+  },
+  "appendix": {
+    "found": true,
+    "start_line": 2226,
+    "subheadings": [
+      "A.1 Abstract",
+      "A.3 Set-up",
+      "A.2 Description & Requirements",
+      "A.2.1 How to access. All the project source code along",
+      "A.2.2 Hardware dependencies. To reproduce the results",
+      "A.4 Evaluation workflow1",
+      "A.4.1 Major Claims.",
+      "A.2.3 Software dependencies. We require the following",
+      "A.2.4 Benchmarks. In our evaluation, we run the following benchmarking applications:",
+      "A.4.2 Experiments.",
+      "A.5 Notes on Reusability"
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Performance: SafePM provides comprehensive memory safety, both temporal and spatial, while incurring reasonable performance overheads. This is proven by the experiments (E1 & E2) described in Section 6.2 whose results are illustrated in Figure 3, Figure 4, Figure 5 and Figure 6. These overheads can be further reduced via SafePM’s partial coverage approach as shown in Figure 7.",
+      "experiments": [
+        "E1",
+        "E2"
+      ],
+      "sections": [
+        "6.2"
+      ],
+      "figures": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 54
+    },
+    {
+      "id": "C2",
+      "text": "Efficiency: SafePM offers the same memory safety guarantees for persistent memory as ASan provides for volatile memory. This is proven by experiment (E3) described in Section 6.4 whose results are reported in Table 5.",
+      "experiments": [
+        "E3"
+      ],
+      "sections": [
+        "6.4"
+      ],
+      "figures": [],
+      "tables": [
+        5
+      ],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 58
+    },
+    {
+      "id": "C3",
+      "text": "Crash consistency: SafePM preserves the crash consistency property for both the PM residing data and its memory safety metadata. This is proven by the experiment (E4) described in Section 6.5.",
+      "experiments": [
+        "E4"
+      ],
+      "sections": [
+        "6.5"
+      ],
+      "figures": [],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 61
+    },
+    {
+      "id": "C4",
+      "text": "Bug discovery: SafePM has been used to uncover two new bugs in the PMDK software. These can be reproduced by the experiment (E5) described in Section 6.7.",
+      "experiments": [
+        "E5"
+      ],
+      "sections": [
+        "6.7"
+      ],
+      "figures": [],
+      "tables": [],
+      "truncated": false,
+      "continuation": null,
+      "appendix_line": 64
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "title": "pmembench",
+      "text": "[pmembench] [5 human-minutes + 2 compute-hours]: This experiment executes the defined configurations for pmembench which include the persistent indices workloads and the basic persistent memory operations (alloc/realloc/free/pool_open/pool_create). The results of pmembench are used to produce Figure 3, Figure 5, Figure 6 and Figure 7. [Preparation] None. [Execution] Our automated script runs pmembench for all the configurations. It exports the results in ‘;‘ delimited files which are placed in safepm/benchmarks/pmembench/results. $ ./run_pmembench.sh /mnt/pmem0 [Results] To obtain the figures, follow the commands below: $ ./figure_3.sh $ ./figure_5.sh $ ./figure_6.sh $ ./figure_7.sh These scripts import the results and place the figures in a folder named plots in the artifact_evaluation directory both in .pdf and in .png formats.",
+      "time_cost": "5 human-minutes + 2 compute-hours",
+      "sections": [],
+      "figures": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "tables": [],
+      "commands": [
+        "./run_pmembench.sh /mnt/pmem0",
+        "./figure_3.sh",
+        "./figure_5.sh",
+        "./figure_6.sh",
+        "./figure_7.sh"
+      ],
+      "file_tokens": [
+        "./figure_3.sh",
+        "./figure_5.sh",
+        "./figure_6.sh",
+        "./figure_7.sh",
+        "./run_pmembench.sh"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 120,
+      "references": [
+        {
+          "token": "./figure_3.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/figure_3.sh"
+          ],
+          "method": "basename"
+        },
+        {
+          "token": "./figure_5.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/figure_5.sh"
+          ],
+          "method": "basename"
+        },
+        {
+          "token": "./figure_6.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/figure_6.sh"
+          ],
+          "method": "basename"
+        },
+        {
+          "token": "./figure_7.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/figure_7.sh"
+          ],
+          "method": "basename"
+        },
+        {
+          "token": "./run_pmembench.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/run_pmembench.sh"
+          ],
+          "method": "basename"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E2",
+      "title": "pmemkv",
+      "text": "[pmemkv] [5 human-minutes + 6 compute-hours]: This experiment executes the persistent KV store (pmemkv) workloads using pmemkv-bench. The results of pmemkv are used to produce Figure 4. [Preparation] None. [Execution] This automated script runs the pmemkv for all the configurations. It exports the results in ‘,‘ delimited files which are placed in safepm/benchmarks/pmemkv/results. $ ./run_pmemkv.sh /mnt/pmem0 [Results] To obtain the figure, execute the following command: $ ./figure_4.sh These scripts import the results and place the figures in a folder named plots in the artifact_evaluation directory both in .pdf and in .png formats.",
+      "time_cost": "5 human-minutes + 6 compute-hours",
+      "sections": [],
+      "figures": [
+        4
+      ],
+      "tables": [],
+      "commands": [
+        "./run_pmemkv.sh /mnt/pmem0",
+        "./figure_4.sh"
+      ],
+      "file_tokens": [
+        "./figure_4.sh",
+        "./run_pmemkv.sh"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 167,
+      "references": [
+        {
+          "token": "./figure_4.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/figure_4.sh"
+          ],
+          "method": "basename"
+        },
+        {
+          "token": "./run_pmemkv.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/run_pmemkv.sh"
+          ],
+          "method": "basename"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E3",
+      "title": "RIPE",
+      "text": "[RIPE] [5 human-minutes + 2.5 computehours]: This experiment executes the RIPE benchmark for the different variants shown in Table 5. [Preparation] None. [Execution] This automated script runs the RIPE benchmark for all the different variants. It produces the results in .txt files which are placed in safepm/benchmarks/ripe/results. $ ./run_ripe.sh /mnt/pmem0 524",
+      "time_cost": "5 human-minutes + 2.5 computehours",
+      "sections": [],
+      "figures": [],
+      "tables": [
+        5
+      ],
+      "commands": [
+        "./run_ripe.sh /mnt/pmem0"
+      ],
+      "file_tokens": [
+        "./run_ripe.sh"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 193,
+      "references": [
+        {
+          "token": "./run_ripe.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/run_ripe.sh"
+          ],
+          "method": "basename"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E4",
+      "title": "Crash consistency check",
+      "text": "[Crash consistency check] [5 humanminutes + 1.5 compute-hours]: This experiment runs memcheck and pmemcheck on the described configurations of Section 6.5. [Preparation] None. [Execution] This automated script redirects the valgrind output to files that are placed in safepm/benchmarks/crash_consistency/results. $ ./run_crash_consistency.sh /mnt/pmem0 [Results] To observe the summaries of valgrind for these experiments, run: $ ./valgrind_summary.sh This script prints in the standard output the valgrind summaries to prove our claims in Section 6.5.",
+      "time_cost": "5 humanminutes + 1.5 compute-hours",
+      "sections": [
+        "6.5"
+      ],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "./run_crash_consistency.sh /mnt/pmem0",
+        "./valgrind_summary.sh"
+      ],
+      "file_tokens": [
+        "./run_crash_consistency.sh",
+        "./valgrind_summary.sh"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 139,
+      "references": [
+        {
+          "token": "./run_crash_consistency.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/run_crash_consistency.sh"
+          ],
+          "method": "basename"
+        },
+        {
+          "token": "./valgrind_summary.sh",
+          "resolved": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/valgrind_summary.sh"
+          ],
+          "method": "basename"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "E5",
+      "title": "Bug reproduction",
+      "text": "[Bug reproduction] [5 human-minutes + 10 compute-minutes]: This experiment reproduces the PMDK bugs reported in Section 6.7. [Preparation] None. [Execution] To reproduce the bugs, run the command: $ ./run_reproduce_bugs.sh /mnt/pmem0 [Results] The executed script reproduces the bugs that SafePM discovered in PMDK. It reports the bugs on standard output with the appropriate error messages (error message report from ASan for the first bug and a failed assertion for an invalid free for the second one).",
+      "time_cost": "5 human-minutes + 10 compute-minutes",
+      "sections": [
+        "6.7"
+      ],
+      "figures": [],
+      "tables": [],
+      "commands": [
+        "./run_reproduce_bugs.sh /mnt/pmem0"
+      ],
+      "file_tokens": [
+        "./run_reproduce_bugs.sh"
+      ],
+      "output_tokens": [],
+      "manual_hints": [],
+      "appendix_line": 155,
+      "references": [
+        {
+          "token": "./run_reproduce_bugs.sh",
+          "resolved": [],
+          "method": "unresolved",
+          "suggestions": [
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/reproduce_bugs.sh",
+            "TUM-DSE-safepm-9197f68/artifact_evaluation/run_ripe.sh"
+          ]
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "shared_entry_points": {
+    "commands": [
+      "sudo mkdir /mnt/pmem0",
+      "sudo mkfs.ext4 /dev/pmem0",
+      "sudo mount −t ext4 −o dax /dev/pmem0 /mnt/pmem0",
+      "sudo chmod −R 777 /mnt/pmem0",
+      "git clone https://github.com/TUM−DSE/safepm",
+      "cd safepm/artifact_evaluation",
+      "./table_4.sh",
+      "./run_all.sh /mnt/pmem0",
+      "./safepm_figures.sh",
+      "./test.sh"
+    ],
+    "file_tokens": [
+      "./run_all.sh",
+      "./safepm_figures.sh",
+      "./table_4.sh",
+      "./test.sh"
+    ],
+    "references": [
+      {
+        "token": "./run_all.sh",
+        "resolved": [
+          "TUM-DSE-safepm-9197f68/artifact_evaluation/run_all.sh"
+        ],
+        "method": "basename"
+      },
+      {
+        "token": "./safepm_figures.sh",
+        "resolved": [
+          "TUM-DSE-safepm-9197f68/artifact_evaluation/safepm_figures.sh"
+        ],
+        "method": "basename"
+      },
+      {
+        "token": "./table_4.sh",
+        "resolved": [
+          "TUM-DSE-safepm-9197f68/artifact_evaluation/table_4.sh"
+        ],
+        "method": "basename"
+      },
+      {
+        "token": "./test.sh",
+        "resolved": [
+          "TUM-DSE-safepm-9197f68/test.sh"
+        ],
+        "method": "path"
+      }
+    ]
+  },
+  "links": [
+    {
+      "claim": "C1",
+      "experiment": "E1",
+      "status": "resolved"
+    },
+    {
+      "claim": "C1",
+      "experiment": "E2",
+      "status": "resolved"
+    },
+    {
+      "claim": "C2",
+      "experiment": "E3",
+      "status": "resolved"
+    },
+    {
+      "claim": "C3",
+      "experiment": "E4",
+      "status": "resolved"
+    },
+    {
+      "claim": "C4",
+      "experiment": "E5",
+      "status": "partially-resolved"
+    }
+  ],
+  "checks": [
+    {
+      "type": "unresolved-reference",
+      "severity": "warning",
+      "subject": "E5",
+      "message": "Not found in artifact: ./run_reproduce_bugs.sh (closest: TUM-DSE-safepm-9197f68/artifact_evaluation/reproduce_bugs.sh, TUM-DSE-safepm-9197f68/artifact_evaluation/run_ripe.sh)"
+    }
+  ],
+  "paper_claim_candidates": [
+    {
+      "section": "Abstract",
+      "sentence": "For instance, apart from several well-known memory safety violations [1, 6, 43], three major projects: Chromium [8], Android [5] and Windows [4] report that 70 − 75% of their discovered issues are memory safety bugs."
+    },
+    {
+      "section": "Abstract",
+      "sentence": "Our evaluation shows that SafePM offers the same memory safety guarantees for persistent memory as ASan provides for volatile memory with reasonable performance overheads, e.g., 1.20 − 2.62× slowdown for the KV store, while ensuring crash consistency."
+    },
+    {
+      "section": "2.1 Persistent Memory",
+      "sentence": "Intel has developed a collection of libraries in Persistent Memory Development Kit (PMDK) [18] to support and facilitate application development for PM."
+    },
+    {
+      "section": "2.1 Persistent Memory",
+      "sentence": "ranging from low-level primitives [15] to a persistent transactional object store [51] and a persistent key-value store [50]. libpmemobj. libpmemobj [51] is a core component of PMDK that implements software based transactions to provide support for atomic updates to PM data leveraging redo and undo logging."
+    },
+    {
+      "section": "2.1 Persistent Memory",
+      "sentence": "This is a fat-pointer scheme, where each object is described by a 16B structure, called PMEMoid, containing a pool_id and an offset relative to the start of the pool. libpmemobj exposes the pmemobj_direct() function to construct the native pointer for an object, based on its offset within the pool and the virtual address where the pool is mapped."
+    },
+    {
+      "section": "2.3 ASan: a Shadow Memory-based Approach",
+      "sentence": "ASan supports both GCC [10] and Clang/LLVM [9]."
+    },
+    {
+      "section": "2.2 Memory Safety",
+      "sentence": "SafePM supports PMDK’s PM management APIs, requiring no source code modifications. #2: Compatibility with ASan."
+    },
+    {
+      "section": "4.1 Persistent Memory Safety Metadata",
+      "sentence": "For instance, in case that two objects are separated by a 16 B red zone, SafePM will not detect under-/overflows of more than 16 B as the problematic memory access might fall within another object’s boundaries."
+    },
+    {
+      "section": "4.1 Persistent Memory Safety Metadata",
+      "sentence": "The size of the PSM is at least 1/8𝑡ℎ of the pool size requested by the application."
+    },
+    {
+      "section": "1 PMEMobjpool pmemobj_open(path) {",
+      "sentence": "Furthermore, in SafePM, the persistent shadow memory is allocated and handled as an individual PM pool object and cannot exceed the size of 16 GB [30]."
+    },
+    {
+      "section": "1 PMEMobjpool pmemobj_open(path) {",
+      "sentence": "Thus, since the persistent shadow memory occupies one eighth of the persistent pool, SafePM can currently support persistent pools up to 128 GB in size."
+    },
+    {
+      "section": "1 PMEMobjpool pmemobj_open(path) {",
+      "sentence": "To be able to perform the overmap operation, the size of the PSM must be a multiple of the page size (4KB for x86/AMD64). mmap also requires that the in-file offset of the portion to be memory-mapped is a multiple of the page size."
+    },
+    {
+      "section": "1 PMEMobjpool pmemobj_open(path) {",
+      "sentence": "SafePM can be modified to support other shadow-memory based approaches [27, 78] by adopting their logic for the shadow memory handling and memory safety metadata updates."
+    },
+    {
+      "section": "1 PMEMobjpool pmemobj_open(path) {",
+      "sentence": "We also report some memory safety bugs and programming anomalies discovered during our experiments (§ 6.7)."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "The reported values are the average of at least 3 runs."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "In general, SafePM is 1.68-2.00×, 1.16-1.50× and 1.68-1.87× slower than the native PMDK for the insert, get and remove operations, respectively."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "We conduct our experiments on a server machine, equipped with Intel(R) Xeon(R) Gold 6212U CPU with 24 cores, 192 GB (6 channels × 32 GB/DIMM) DRAM and 768 GB (6 channels × 128 GB/DIMM) Intel Optane DC DIMMs running Ubuntu 20.04.02 with Linux kernel version 5.4.0."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "We use the pmemkv-bench [48] benchmark suite with different workloads: (i) update intensive (50% reads-50% writes), (ii) read intensive (95% reads-5%writes), (iii) random reads and (iv) sequential reads."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "Enabling ASan with PMDK slows down the queries’ execution by 1.14-2.36× depending on the workload."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "The respective values for SafePM are 1.20-2.55×."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "For object allocation, we observe that the overhead decreases for both atomic and transactional allocation as the object size grows (2.4-5.8×)."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "The reallocation operation maintains a relatively constant overhead for all the tested data sizes (1.85-2.25×)."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "SafePM incurs a higher performance overhead for the free operation (3.5-7.0×) compared to alloc and realloc for every object size."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "We created a microbenchmark using the pmembench framework where we create/open PM pools of various sizes ranging from 256MB to 128GB."
+    },
+    {
+      "section": "6.2 Performance Overheads",
+      "sentence": "We observe that opening a pool with SafePM takes ∼30ms instead of 10ms with native PMDK, a slowdown of up to 3×."
+    },
+    {
+      "section": "6.3 Space Overhead",
+      "sentence": "The persistent shadow memory always occupies one eighth of the pool which corresponds to an overhead of 12.5%."
+    },
+    {
+      "section": "6.3 Space Overhead",
+      "sentence": "For this experiment, we design a microbenchmark where we create a PM pool, allocate persistent objects, each being 1 KB in size, and snapshot their content in the undo log of a transaction."
+    },
+    {
+      "section": "6.3 Space Overhead",
+      "sentence": "With ASan disabled, SafePM’s wrappers introduce insignificant overhead (<300 𝜇s) in the recovery time compared to PMDK."
+    },
+    {
+      "section": "6.3 Space Overhead",
+      "sentence": "When we enable ASan, the shadow memory checks incur an inevitable, but minor, overhead (approximately 10 ms)."
+    },
+    {
+      "section": "6.4 Effectiveness",
+      "sentence": "The number of operations for each index is limited to 10000 to keep the runtime reasonable despite the slowdown caused by Valgrind."
+    },
+    {
+      "section": "6.7 Discovered Bugs and Anomalies",
+      "sentence": "Our experiments led to discovering and reporting the following bugs [11, 12] : (i) in the btree example of PMDK version 1.9.2, a call to memmove on line 378 of btree_map.c causes an off-by-one overflow on PM residing data objects and (ii) in the transactional operations benchmark, shipped as part of pmembench, a configuration file lacks the configuration setting nestings."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "NVHeaps [28] is a lightweight, high-performance persistent object system with transaction support and persistency semantics."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "Cheri [88] ensures memory safety bug detection with the support of hardware capabilities."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (Virtual, USA) (ASPLOS 2021)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (Virtual, USA) (ASPLOS 2021)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In In Proc. of the Winter 1992 USENIX Conference. 125–138. [43] Red Hat. 2015."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (Virtual, USA) (ASPLOS 2021)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the Twenty-Fifth International Conference on Architectural Support for Programming Languages and Operating Systems (Lausanne, Switzerland) (ASPLOS ’20)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the Twenty-Fourth International Conference on Architectural Support for Programming Languages and Operating Systems (Providence, RI, USA) (ASPLOS ’19)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In 2017 USENIX Annual Technical Conference (USENIX ATC 17)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (Virtual, USA) (ASPLOS 2021)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "Proc. of the 2002 USENIX Annual Technical Conference, 275–288. [58] Anuj Kalia, David Andersen, and Michael Kaminsky. 2020."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (Virtual, USA) (ASPLOS 2021)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In 2019 USENIX Annual Technical Conference (USENIX ATC 19)."
+    },
+    {
+      "section": "6.5 Crash Consistency",
+      "sentence": "In 2012 USENIX Annual Technical Conference (USENIX ATC 12)."
+    }
+  ],
+  "review": {
+    "file": "anjo/outputs/eurosys2022-safepm/claim-evidence.review.md",
+    "verdicts": {
+      "C1": {
+        "verdict": "⚠",
+        "note": "Chain complete and figure numbers match the camera-ready paper. Scripts plot the reproduced numbers only; no comparison against the paper's values is shipped. C1 conflates a safety claim (\"comprehensive memory safety\") with the performance experiments; safety itself is covered by E3. Fig 7 is §6.6, not §6.2 as the claim implies."
+      },
+      "C2": {
+        "verdict": "⚠",
+        "note": "Traceable. Two mismatches: (1) label \"Efficiency\" vs. content (a safety-equivalence claim); (2) the printing script is named `table_4.sh` and the appendix says it prints a table \"similar to Table 5\" — in the camera-ready paper Table 4 is space overhead, Table 5 is RIPE. Numbering drift between artifact and paper. `table_4.sh` is only introduced in the A.4.2 preamble, not under E3."
+      },
+      "C3": {
+        "verdict": "⚠",
+        "note": "Traceable. Evidence is a pass/fail summary from valgrind (memcheck + pmemcheck); the appendix states no expected output or number to compare against (\"to prove our claims in Section 6.5\"). Reviewer must read §6.5 to know what a passing run looks like."
+      },
+      "C4": {
+        "verdict": "⚠",
+        "note": "Appendix command `./run_reproduce_bugs.sh` does not exist; the script is `reproduce_bugs.sh` (structural check flags it). Expected output described qualitatively (ASan report; failed assertion on invalid free) and matches §6.7."
+      }
+    }
+  }
+}

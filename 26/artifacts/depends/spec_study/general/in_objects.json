@@ -1,0 +1,2421 @@
+[
+ {
+  "object": "rv",
+  "count": 94,
+  "measures": [
+   "count",
+   "detections",
+   "memory",
+   "overhead",
+   "share",
+   "speedup",
+   "time",
+   "wins"
+  ],
+  "examples": [
+   "speedup(rv, evolution-aware, project, FineMOP) \u2248 1.7 \u00d7 vs Ps1c  [formal: runtime verification, evolution-aware spec re-monitoring]",
+   "speedup(rv, evolution-aware, project, FineMOP[mthdnop,c1]) \u2248 1.7 \u00d7 vs Ps1c  [formal: runtime verification, evolution-aware spec re-monitoring]"
+  ]
+ },
+ {
+  "object": "theorem",
+  "count": 65,
+  "measures": [
+   "added-value",
+   "count",
+   "success-rate",
+   "tokens",
+   "wins"
+  ],
+  "examples": [
+   "success-rate(theorem, coq, pop=CoqGym100, Cobblestone) = 48% vs CoqHammer, Proverbot9001, ChainOfThought, LinearRegen  [formal: LLM-for-proofs, Coq proof synthesis]",
+   "success-rate(theorem, coq, pop=Wigderson100, Cobblestone) = 38% vs CoqHammer, Proverbot9001, ChainOfThought, LinearRegen  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "object": "unit-test",
+  "count": 56,
+  "measures": [
+   "correctness",
+   "covb",
+   "covl",
+   "csr",
+   "epr",
+   "mutation-score"
+  ],
+  "examples": [
+   "csr(unit-test, cpp, Citywalk) = 83.39% vs GPT4o, CodeGeeX4, DeepSeekV3, GPT35, ChatTester, HITS, TestPilot  [testing: LLM tool, unit test generation]",
+   "csr(unit-test, cpp, Citywalk) = +51.55 pp vs GPT4o  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "proof-synthesis",
+  "count": 51,
+  "measures": [
+   "applicability",
+   "baseline",
+   "collaboration",
+   "completeness",
+   "contribution",
+   "diversity",
+   "dominance",
+   "failures"
+  ],
+  "examples": [
+   "completeness(proof-synthesis, coq, consolidation, ProofCoop[union]) ?  [formal: deductive verification, multi-model Coq proof synthesis]",
+   "tradeoff(proof-synthesis, coq, collaboration, voting, ProofCoop[voting]) ?  [formal: deductive verification, multi-model Coq proof synthesis]"
+  ]
+ },
+ {
+  "object": "selection",
+  "count": 49,
+  "measures": [
+   "accuracy",
+   "odds"
+  ],
+  "examples": [
+   "odds(selection, team) depends-on demographics  [human: controlled LLM experiment (bias)]",
+   "odds(selection, team, pronouns=they-them) < 1\u00d7 vs he-him  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "object": "fuzzbench",
+  "count": 47,
+  "measures": [
+   "coverage",
+   "time-to-coverage"
+  ],
+  "examples": [
+   "coverage(fuzzbench, 24h, MuoFuzz) > ? vs AFLpp, MOPT  [testing: empirical study, fuzzing]",
+   "coverage(fuzzbench, 24h, strong-interaction, MuoFuzz) > ? vs AFLpp, MOPT  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "object": "correctness-classification",
+  "count": 41,
+  "measures": [
+   "fnr",
+   "fpr",
+   "mcc",
+   "tokens",
+   "tpr"
+  ],
+  "examples": [
+   "mcc(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +61% vs ZeroShotCoT  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "mcc(correctness-classification, cococlanel, llm, pop=Pairs, n=645, HoarePrompt) = +72% vs Vanilla  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "object": "sat",
+  "count": 38,
+  "measures": [
+   "runtime",
+   "slowdown",
+   "speedup"
+  ],
+  "examples": [
+   "runtime(sat, linux) increasing-in year  [formal: empirical study, SAT solving of feature models]",
+   "runtime(sat, linux, pop=Winners) increasing-in year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "k=1",
+  "count": 34,
+  "measures": [
+   "accept",
+   "fail-to-pass",
+   "pass-and-validation",
+   "validation-recall"
+  ],
+  "examples": [
+   "fail-to-pass(pop=Human, k=1, {Abstention,Validation}) \u2264 +15 pp vs BuildTest  [ai4se: industrial LLM policy, agentic program repair]",
+   "fail-to-pass(pop=Human, k=1, Abstention) = +13 pp vs Validation[binary]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "harness",
+  "count": 33,
+  "measures": [
+   "attempts",
+   "cost",
+   "errors",
+   "success-rate",
+   "time"
+  ],
+  "examples": [
+   "errors(harness, api-invocation, llm-direct) ?  [formal: Rust verification, LLM harness generation]",
+   "errors(harness, nondet-construction, complex-types, llm-direct) ?  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "translation",
+  "count": 31,
+  "measures": [
+   "accuracy",
+   "concurrency",
+   "safety",
+   "technique"
+  ],
+  "examples": [
+   "technique(translation, c-to-rust, project-level, skeleton-guided, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "concurrency(translation, c-to-rust, project-level, skeleton-guided, EvoC2Rust) ?  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "object": "c-to-rust",
+  "count": 29,
+  "measures": [
+   "acc-rate",
+   "icomp-rate",
+   "parameters",
+   "safe-rate",
+   "scalability",
+   "sec-per-loc",
+   "test-rate",
+   "translation"
+  ],
+  "examples": [
+   "translation(c-to-rust, project-level, EvoC2Rust) ? vs C2Rust, C2SaferRust, SelfRepair, Tymcrat, DirectPrompting  [ai4se: tool, project-level code translation]",
+   "icomp-rate(c-to-rust, project-level, c2rbench, pop=C2RProjects, n=6, EvoC2Rust[deepseek]) = 93.84 % vs C2Rust  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "object": "collision",
+  "count": 28,
+  "measures": [
+   "auc",
+   "failures",
+   "speedup",
+   "throughput",
+   "yield"
+  ],
+  "examples": [
+   "failures(collision, near-miss, Foresee) ? vs Random, SelfOracle  [testing: CPS/ML testing, autonomous driving]",
+   "failures(collision, near-miss, clip=10s, nrp=4, Foresee) = +128.70% vs Random  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "object": "blocks",
+  "count": 26,
+  "measures": [
+   "coverage",
+   "time-to-coverage"
+  ],
+  "examples": [
+   "coverage(blocks, median, 96h, coverage-set, DyMAFuzz) \u2264 +122 % vs MultiFuzz, MultiFuzzDICE, SEmu  [testing: tool, firmware fuzzing]",
+   "coverage(blocks, median, 96h, coverage-set, n=14, DyMAFuzz) > 0 % vs MultiFuzz  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "object": "classification",
+  "count": 26,
+  "measures": [
+   "f1",
+   "latency",
+   "precision",
+   "recall",
+   "tokens"
+  ],
+  "examples": [
+   "f1(classification, scenarios, total, ETest) > 0.39 vs Llama3[8b,rag], FASTpp, Random, FieldReady  [testing: test-suite evolution]",
+   "f1(classification, scenarios, total, ETest) = +61.8 % vs FASTpp  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "object": "reviewer-recommendation",
+  "count": 25,
+  "measures": [
+   "accuracy",
+   "clicks",
+   "coverage",
+   "feature-catalogue",
+   "guardrail-metrics",
+   "importance",
+   "latency"
+  ],
+  "examples": [
+   "accuracy(reviewer-recommendation, top1, abtest, n=82k-diffs, RevRecV2) = +9.14 pp vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "accuracy(reviewer-recommendation, top3, abtest, RevRecV2) = +14.19 pp vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "object": "assignment",
+  "count": 24,
+  "measures": [
+   "risk"
+  ],
+  "examples": [
+   "risk(assignment, task) depends-on demographics  [human: controlled LLM experiment (bias)]",
+   "risk(assignment, task, clerical, pronouns=she-her) > 1\u00d7 vs he-him  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "object": "validation",
+  "count": 24,
+  "measures": [
+   "effort",
+   "fpr",
+   "precision",
+   "recall"
+  ],
+  "examples": [
+   "precision(validation, pop=Human, positive, Validation[binary]) = 0.3 vs Validation[nospec,binary], NoSkill  [ai4se: industrial LLM policy, agentic program repair]",
+   "recall(validation, pop=Human, positive, Validation[binary]) = 0.76 vs Validation[nospec,binary]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "perturbed",
+  "count": 24,
+  "measures": [
+   "grir",
+   "pass1"
+  ],
+  "examples": [
+   "pass1(perturbed, CREME) = +63 % vs Base, LoRA, ROME, DINM, SelfDenoising  [ai4se: model editing, code-LLM robustness]",
+   "pass1(perturbed, CREME) = +64 % vs Base  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "fl",
+  "count": 23,
+  "measures": [
+   "accuracy",
+   "latency",
+   "leakage",
+   "ordering"
+  ],
+  "examples": [
+   "accuracy(fl, {GPT4oMini, DeepseekChat}) depends-on order  [ai4se: empirical bias study, input order]",
+   "accuracy(fl, top1, pop=Defects4J, order=worst, {GPT4oMini, DeepseekChat}) \u2248 -40 pp vs order=perfect  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "object": "ranking",
+  "count": 22,
+  "measures": [
+   "accuracy"
+  ],
+  "examples": [
+   "accuracy(ranking, k=5, LAT) = 8/8 vs Pass1  [ai4se: interpretability, probing]",
+   "accuracy(ranking, benchmark=humaneval, LAT) = +21.3 % vs Pass1  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "object": "llm-judge",
+  "count": 22,
+  "measures": [
+   "accuracy",
+   "adoption",
+   "alpha",
+   "bias",
+   "kappa",
+   "share"
+  ],
+  "examples": [
+   "share(llm-judge, code-generation, invalid-output, prompt=cot, {GPT35, GPT4}) \u2264 0.55 %  [ai4se: empirical evaluation methodology]",
+   "share(llm-judge, code-generation, invalid-output, prompt=cot, DSC13B) \u2264 5.70 %  [ai4se: empirical evaluation methodology]"
+  ]
+ },
+ {
+  "object": "developers",
+  "count": 18,
+  "measures": [
+   "autonomy",
+   "burnout",
+   "implications",
+   "learning-resources",
+   "organizational-pressure",
+   "workload"
+  ],
+  "examples": [
+   "burnout(developers, genai, GenAI) increasing-in job-demands  [human: survey + structural equation model]",
+   "burnout(developers, genai, GenAI) increasing-in workload  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "object": "llm",
+  "count": 17,
+  "measures": [
+   "bias",
+   "cost",
+   "distrust",
+   "fairness",
+   "latency",
+   "support",
+   "trust"
+  ],
+  "examples": [
+   "bias(llm, team-composition, task-allocation) depends-on demographics  [human: controlled LLM experiment (bias)]",
+   "bias(llm, team-composition, task-allocation, stereotypes) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "object": "derailment",
+  "count": 17,
+  "measures": [
+   "f1",
+   "precision",
+   "recall"
+  ],
+  "examples": [
+   "f1(derailment, derailed, theta=0.3, LtM[qwen]) = +0.154 vs Hua  [human: prediction model (conversation derailment)]",
+   "f1(derailment, derailed, theta=0.3, LtM[qwen]) = +0.321 vs CRAFT  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "plausible",
+  "count": 16,
+  "measures": [
+   "detection",
+   "resolved",
+   "share",
+   "tests"
+  ],
+  "examples": [
+   "resolved(plausible, verified, validation=all, {CodeStory,LearnByInteract,OpenHands}) = -4.5 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]",
+   "resolved(plausible, verified, validation=all, CodeStory) = -5.2 points vs validation=modified  [ai4se: empirical audit of a benchmark (SWE-bench)]"
+  ]
+ },
+ {
+  "object": "component",
+  "count": 14,
+  "measures": [
+   "comp-rate",
+   "contribution",
+   "fcomp-rate",
+   "icomp-rate",
+   "safe-rate",
+   "test-rate"
+  ],
+  "examples": [
+   "contribution(component, feature-mapping, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "contribution(component, repair-chain, EvoC2Rust) ?  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "object": "job",
+  "count": 12,
+  "measures": [
+   "embeddedness",
+   "path",
+   "satisfaction"
+  ],
+  "examples": [
+   "satisfaction(job) depends-on {worklife, socio-attitude, tech-attitude, quality, extraversion, conscientiousness, neuroticism}  [human: survey + PLS-SEM (turnover)]",
+   "satisfaction(job) increasing-in quality  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "object": "generated",
+  "count": 12,
+  "measures": [
+   "cause",
+   "count",
+   "csr",
+   "led",
+   "mutants",
+   "share"
+  ],
+  "examples": [
+   "mutants(generated, dafny, MutDafny) depends-on operator  [testing: formal, mutation of specifications]",
+   "share(generated, flaky, {Gpt4o,Mistral}) depends-on project  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "object": "review",
+  "count": 11,
+  "measures": [
+   "bystander-effect",
+   "effort",
+   "importance",
+   "latency",
+   "practice"
+  ],
+  "examples": [
+   "latency(review, accept, GroupReview) \u2248 0 s vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "latency(review, accept, firefox, GroupReview) = -12533 s vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "object": "accessibility",
+  "count": 11,
+  "measures": [
+   "agreement",
+   "challenges",
+   "debt",
+   "familiarity",
+   "features",
+   "gap",
+   "practices",
+   "testing"
+  ],
+  "examples": [
+   "agreement(accessibility, mobile, themes, coders) ?  [human: interview study (accessibility)]",
+   "gap(accessibility, mobile, developers, perception, practice) ?  [human: interview study (accessibility)]"
+  ]
+ },
+ {
+  "object": "intention",
+  "count": 11,
+  "measures": [
+   "path",
+   "turnover"
+  ],
+  "examples": [
+   "turnover(intention) depends-on {satisfaction, worklife, embeddedness}  [human: survey + PLS-SEM (turnover)]",
+   "turnover(intention) decreasing-in satisfaction  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "object": "unit",
+  "count": 11,
+  "measures": [
+   "bounds",
+   "cost",
+   "coverage",
+   "exec-time",
+   "files",
+   "models",
+   "size"
+  ],
+  "examples": [
+   "size(unit, loc, pop=Proofs, Systematic) \u2264 50 loc  [formal: empirical study, bounded model checking (unit proofs)]",
+   "size(unit, loc, pop=Proofs, Systematic) correlates-with size(function, loc)  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "object": "codegen",
+  "count": 10,
+  "measures": [
+   "atp",
+   "correct"
+  ],
+  "examples": [
+   "correct(codegen, cococlanel, feedback, llm, pop=Problems, n=100, HoarePrompt) = +12.7% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "correct(codegen, cococlanel, feedback, llm, pop=Problems, n=100, HoarePrompt) \u2208 [12, 14]% vs Testing  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "object": "symbolic-execution",
+  "count": 10,
+  "measures": [
+   "coverage",
+   "time"
+  ],
+  "examples": [
+   "time(symbolic-execution, program, pop=Algorithms, KLEE[loopscc]) \u2208 [1.13, 1.32] s vs KLEE  [formal: symbolic analysis, loop summarization]",
+   "time(symbolic-execution, program=cohendiv, pop=Algorithms, KLEE[loopscc]) = 1.15 s vs KLEE  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "object": "test-case",
+  "count": 9,
+  "measures": [
+   "adoption-effort",
+   "assertion-quality",
+   "layout",
+   "mocks",
+   "naming"
+  ],
+  "examples": [
+   "mocks(test-case, best-practice, Citywalk) ?  [testing: LLM tool, unit test generation]",
+   "naming(test-case, cpp, n=25, Citywalk) = 2.87 vs DeepSeekV3, GPT4o, CodeGeeX4, GPT35  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "dma",
+  "count": 9,
+  "measures": [
+   "detections",
+   "false-positives",
+   "layout",
+   "recall",
+   "size",
+   "time-to-bug"
+  ],
+  "examples": [
+   "layout(dma, descriptor, McuStudy) depends-on product  [testing: tool, firmware fuzzing]",
+   "false-positives(dma, detection, coverage-set, MultiFuzzDICE) > 0  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "object": "inference",
+  "count": 9,
+  "measures": [
+   "cancellations",
+   "debugging",
+   "latency",
+   "overhead",
+   "runs"
+  ],
+  "examples": [
+   "debugging(inference, mcmc, Holmes) ? vs Baseline  [testing: debugging, probabilistic programs]",
+   "runs(inference, taskA, Holmes) = 4.33 vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "deobfuscation",
+  "count": 9,
+  "measures": [
+   "correctness",
+   "errors",
+   "explainability",
+   "latency",
+   "technique",
+   "throughput",
+   "verifiability"
+  ],
+  "examples": [
+   "technique(deobfuscation, javascript, string, obfuscator-io, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "technique(deobfuscation, javascript, jsir, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "object": "summarization",
+  "count": 9,
+  "measures": [
+   "accuracy",
+   "memory",
+   "soundness",
+   "technique",
+   "time"
+  ],
+  "examples": [
+   "technique(summarization, loop, scc, LoopSCC) ?  [formal: symbolic analysis, loop summarization]",
+   "technique(summarization, loop, dynamic-programming, spath-conditions, LoopSCC) ?  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "object": "reviewer",
+  "count": 8,
+  "measures": [
+   "workload"
+  ],
+  "examples": [
+   "workload(reviewer, top1, abtest, n=28k-authors, RevRecWL) = -18.06 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]",
+   "workload(reviewer, top1, backtest, n=1.2M-diffs, RevRecWL[timespent]) = -72.79 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "object": "diagnosis",
+  "count": 8,
+  "measures": [
+   "accuracy",
+   "cost",
+   "latency",
+   "maintainability",
+   "perception",
+   "rank",
+   "time"
+  ],
+  "examples": [
+   "rank(diagnosis, test=integration, complaint, pop=EngSat) \u2264 5  [ai4se: industrial deployment, test-failure diagnosis at Google]",
+   "time(diagnosis, test=integration, pop=Survey2) > ? vs test=unit  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "object": "antecedent",
+  "count": 8,
+  "measures": [
+   "runner-up",
+   "selection",
+   "top"
+  ],
+  "examples": [
+   "top(antecedent, pop=Practitioners) independent-of task  [ai4se: survey and qualitative, trust in LLMs]",
+   "top(antecedent, pop=Practitioners) independent-of llm-experience  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "trust",
+  "count": 8,
+  "measures": [
+   "antecedents",
+   "calibration",
+   "definition",
+   "metrics"
+  ],
+  "examples": [
+   "definition(trust, llm4se, validated) ?  [ai4se: survey and qualitative, trust in LLMs]",
+   "antecedents(trust, llm4se, prioritized) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "revision",
+  "count": 7,
+  "measures": [
+   "abandonment",
+   "association",
+   "regressions",
+   "reviewers"
+  ],
+  "examples": [
+   "regressions(revision, GroupReview) < 1\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]",
+   "regressions(revision, odds, firefox, GroupReview) = 0.70\u00d7 vs Individual  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "object": "variables",
+  "count": 7,
+  "measures": [
+   "precision",
+   "recall"
+  ],
+  "examples": [
+   "precision(variables, types, Dyels) independent-of low-level  [testing: static analysis, smart contracts]",
+   "recall(variables, types, ground-truth, n=374959, Dyels) \u2265 90.58%  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "object": "accuracy",
+  "count": 7,
+  "measures": [
+   "gap",
+   "sd",
+   "spread"
+  ],
+  "examples": [
+   "sd(accuracy, selection, mcqa, LAT) depends-on fit-source  [ai4se: interpretability, probing]",
+   "spread(accuracy, fl, pop=Defects4J, order=random, shuffles=3, GPT4oMini) > 5.56 faults vs shuffles=1  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "object": "diff",
+  "count": 6,
+  "measures": [
+   "timeinreview",
+   "timespent"
+  ],
+  "examples": [
+   "timeinreview(diff, abtest, RevRecV2) \u2248 0 % vs RevRecV1  [human: tool + industrial deployment (reviewer recommendation)]",
+   "timeinreview(diff, abtest, RevRecWL) \u2248 0 % vs RevRecV2  [human: tool + industrial deployment (reviewer recommendation)]"
+  ]
+ },
+ {
+  "object": "mutation-testing",
+  "count": 6,
+  "measures": [
+   "runtime",
+   "support",
+   "usage"
+  ],
+  "examples": [
+   "usage(mutation-testing, dafny, incremental, MutDafny) ?  [testing: formal, mutation of specifications]",
+   "runtime(mutation-testing, dafny, per-file, phase=generation, MutDafny) \u2248 1\u00d7 vs MutDafny[analysis]  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "object": "r2",
+  "count": 6,
+  "measures": [
+   "delta"
+  ],
+  "examples": [
+   "delta(r2, interesting-inputs, mutator-pair, adjusted, re2, AFLpp) = +0.226 vs Additive  [testing: empirical study, fuzzing]",
+   "delta(r2, interesting-inputs, mutator-pair, adjusted, json, AFLpp) = +0.220 vs Additive  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "object": "issues",
+  "count": 6,
+  "measures": [
+   "solved"
+  ],
+  "examples": [
+   "solved(issues, taskB, Holmes) = 69.45% vs Baseline  [testing: debugging, probabilistic programs]",
+   "solved(issues, taskC, Holmes) = 75.00% vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "model",
+  "count": 6,
+  "measures": [
+   "changes",
+   "trust"
+  ],
+  "examples": [
+   "changes(model, taskB, Holmes) = 3.92 vs Baseline  [testing: debugging, probabilistic programs]",
+   "changes(model, taskC, Holmes) = 4.75 vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "prelude",
+  "count": 6,
+  "measures": [
+   "accuracy",
+   "response-rate",
+   "robustness",
+   "rules"
+  ],
+  "examples": [
+   "response-rate(prelude, obfuscator-io, eth150k, pop=Samples, Gemini[flash]) decreasing-in level  [ai4se: industrial LLM tool, JS deobfuscation at Google]",
+   "accuracy(prelude, obfuscator-io, code-format, Webcrack) depends-on code-format  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "object": "clean",
+  "count": 6,
+  "measures": [
+   "pass1",
+   "pass10"
+  ],
+  "examples": [
+   "pass1(clean, CREME) \u2208 [-0.22, +0.68] % vs Base  [ai4se: model editing, code-LLM robustness]",
+   "pass1(clean, model=codellama, pop=HumanEval, CREME) = -0.17 % vs Base  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "unit-proofing",
+  "count": 6,
+  "measures": [
+   "cost",
+   "dev-time",
+   "exec-time",
+   "throughput"
+  ],
+  "examples": [
+   "cost(unit-proofing, memory-safety, strategy=top-down) > ? vs strategy=bottom-up  [formal: empirical study, bounded model checking (unit proofs)]",
+   "dev-time(unit-proofing, memory-safety, step=modeling, pop=Timed, Systematic) > shown vs step=setup, step=coverage  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "object": "transactions",
+  "count": 6,
+  "measures": [
+   "detections",
+   "fp-rate"
+  ],
+  "examples": [
+   "detections(transactions, malicious, control-flows, function-level) ?  [formal: smart-contract security, control-flow integrity enforcement]",
+   "fp-rate(transactions, benign, pop=Protocols, n=37, CrossGuard) decreasing-in heuristics  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "bug-detection",
+  "count": 6,
+  "measures": [
+   "success-rate",
+   "wins"
+  ],
+  "examples": [
+   "success-rate(bug-detection, kadane, annotation, llm, prompts=6, HoarePrompt) ? vs annotation=none  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "success-rate(bug-detection, kadane, annotation=nsp, llm=qwen7b, prompts=6, temperature=0.5, HoarePrompt) = 7/60 vs annotation=none  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "object": "loop",
+  "count": 6,
+  "measures": [
+   "semantics",
+   "support"
+  ],
+  "examples": [
+   "support(loop, multi-branch, irregular-transitions, connected-cycle, WSummarizer) ?  [formal: symbolic analysis, loop summarization]",
+   "semantics(loop, equivalence, LoopSCC) = exact vs CBMC, CPAchecker, VeriAbsL, ICRA  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "object": "satd",
+  "count": 5,
+  "measures": [
+   "perception",
+   "practice",
+   "priority"
+  ],
+  "examples": [
+   "priority(satd) increasing-in negativity  [human: MSR + sentiment (SATD)]",
+   "priority(satd, negativity, perception=disagree) \u2248 1 odds-ratio vs Neutral  [human: MSR + sentiment (SATD)]"
+  ]
+ },
+ {
+  "object": "attitude",
+  "count": 5,
+  "measures": [
+   "ave-sqrt",
+   "communality",
+   "htmt",
+   "reliability",
+   "sample"
+  ],
+  "examples": [
+   "sample(attitude, infrastructure, demographics, SIAS) ?  [human: questionnaire instrument development + validation (SIAS)]",
+   "communality(attitude, infrastructure, construct, efa, SIAS) \u2265 0.55  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "object": "mutation",
+  "count": 5,
+  "measures": [
+   "candidates",
+   "equivalent-mutants",
+   "runtime",
+   "technique"
+  ],
+  "examples": [
+   "technique(mutation, python, hybrid, PyTation) ?  [testing: mutation testing, Python]",
+   "candidates(mutation, python, hybrid, by=operator, PyTation) depends-on analysis-mode  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "object": "issue",
+  "count": 5,
+  "measures": [
+   "detected",
+   "hazard"
+  ],
+  "examples": [
+   "hazard(issue, detected, pooled, Holmes) = 30.35\u00d7 vs Baseline  [testing: debugging, probabilistic programs]",
+   "hazard(issue, detected, taskA, Holmes) = 7.13\u00d7 vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "warnings",
+  "count": 5,
+  "measures": [
+   "enjoyment",
+   "share",
+   "trust"
+  ],
+  "examples": [
+   "trust(warnings, general, Holmes) ?  [testing: debugging, probabilistic programs]",
+   "share(warnings, general, understand, response=agree-or-strongly-agree, Holmes) > 50%  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "abstention",
+  "count": 5,
+  "measures": [
+   "ap",
+   "wasserstein"
+  ],
+  "examples": [
+   "wasserstein(abstention, pop=Human, Abstention[r2]) = 0.126 vs Abstention[r1]  [ai4se: industrial LLM policy, agentic program repair]",
+   "wasserstein(abstention, pop=Human, Abstention[r2]) \u2248 0.35\u00d7 vs Abstention[r1]  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "verification",
+  "count": 5,
+  "measures": [
+   "accuracy",
+   "effort"
+  ],
+  "examples": [
+   "effort(verification, developer, LAT) ?  [ai4se: interpretability, probing]",
+   "accuracy(verification, svcomp24, pop=SVCOMP, LoopSCC) = 86% vs max{CBMC, CPAchecker, VeriAbsL, Proteus}  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "object": "trace",
+  "count": 5,
+  "measures": [
+   "length",
+   "variables"
+  ],
+  "examples": [
+   "variables(trace, pop=Requirements, ARTEMIS[d10]) ? vs LTLTalk  [formal: specification synthesis, NL requirements to LTL]",
+   "variables(trace, pop=Requirements, max-ratio, LTLTalk) = 6\u00d7 vs ARTEMIS  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "object": "prompt",
+  "count": 4,
+  "measures": [
+   "shots",
+   "temperature",
+   "tokens"
+  ],
+  "examples": [
+   "temperature(prompt, ETest) no-effect-on f1  [testing: test-suite evolution]",
+   "shots(prompt, GPT4Turbo) no-effect-on f1  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "object": "failure",
+  "count": 4,
+  "measures": [
+   "frequency",
+   "rate"
+  ],
+  "examples": [
+   "rate(failure, risky-point, interfuser, clip=6s, Foresee) increasing-in nrp  [testing: CPS/ML testing, autonomous driving]",
+   "rate(failure, risky-point, interfuser, clip=10s, Foresee) increasing-in nrp  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "object": "magma",
+  "count": 4,
+  "measures": [
+   "bugs",
+   "time-to-bug"
+  ],
+  "examples": [
+   "bugs(magma, 24h, MuoFuzz) = +3 bugs vs AFLpp  [testing: empirical study, fuzzing]",
+   "bugs(magma, 24h, MuoFuzz) = +0 bugs vs MOPT  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "object": "injected",
+  "count": 4,
+  "measures": [
+   "transfer"
+  ],
+  "examples": [
+   "transfer(injected, flaky, {Gpt4o,Mistral}) depends-on project  [testing: industrial empirical, flaky tests]",
+   "transfer(injected, flaky, hana, Gpt4o) = 0.88\u00d7 vs Mistral  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "object": "",
+  "count": 4,
+  "measures": [
+   "accept",
+   "fail-to-pass",
+   "lift"
+  ],
+  "examples": [
+   "fail-to-pass(pop=Human, Abstention[r2]) increasing-in k  [ai4se: industrial LLM policy, agentic program repair]",
+   "fail-to-pass(pop=Human, Validation) saturating-in k  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "linux",
+  "count": 4,
+  "measures": [
+   "count",
+   "growth",
+   "sloc"
+  ],
+  "examples": [
+   "count(linux, features) increasing-in year  [formal: empirical study, SAT solving of feature models]",
+   "sloc(linux) increasing-in year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "blocked",
+  "count": 4,
+  "measures": [
+   "attacks"
+  ],
+  "examples": [
+   "attacks(blocked, hacks, pop=Protocols, n=37, split=test, CrossGuard) = 35/37 vs max{Trace2Inv[gcdfu], Trace2Inv[obdfu]}  [formal: smart-contract security, control-flow integrity enforcement]",
+   "attacks(blocked, hacks, pop=Protocols, n=37, split=test, CrossGuard[ts]) = 35/37 vs max{Trace2Inv[gcdfu], Trace2Inv[obdfu]}  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "discussion",
+  "count": 3,
+  "measures": [
+   "engagement"
+  ],
+  "examples": [
+   "engagement(discussion, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]",
+   "engagement(discussion, github, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "object": "survey",
+  "count": 3,
+  "measures": [
+   "collinearity",
+   "loadings",
+   "sample"
+  ],
+  "examples": [
+   "loadings(survey, jdr) \u2265 0.70  [human: survey + structural equation model]",
+   "collinearity(survey, jdr) < 3 VIF  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "object": "test-cases",
+  "count": 3,
+  "measures": [
+   "count",
+   "rate"
+  ],
+  "examples": [
+   "rate(test-cases, failed, Citywalk) = 36.66% vs TestPilot, GPT4o, GPT35, DeepSeekV3, ChatTester, CodeGeeX4, HITS  [testing: LLM tool, unit test generation]",
+   "count(test-cases, generated, Citywalk) = 2785 vs CodeGeeX4, DeepSeekV3, GPT35, GPT4o, HITS  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "generation",
+  "count": 3,
+  "measures": [
+   "cost",
+   "latency",
+   "tokens"
+  ],
+  "examples": [
+   "latency(generation, focal-method, Citywalk) = 34.59 s vs HITS, ChatTester, DeepSeekV3, TestPilot, GPT4o, CodeGeeX4, GPT35  [testing: LLM tool, unit test generation]",
+   "tokens(generation, focal-method, Citywalk) = 5726 vs HITS, DeepSeekV3, GPT4o, CodeGeeX4, ChatTester, GPT35, TestPilot  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "bugs",
+  "count": 3,
+  "measures": [
+   "count",
+   "share",
+   "survival"
+  ],
+  "examples": [
+   "survival(bugs, cve, contiki, 96h, DyMAFuzz) ? vs Oracle  [testing: tool, firmware fuzzing]",
+   "share(bugs, pop=Human, low-success, Passerine) > 50%  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "hooks",
+  "count": 3,
+  "measures": [
+   "slowdown",
+   "throughput"
+  ],
+  "examples": [
+   "throughput(hooks, executions, 12h, non-dma, n=6, DyMAFuzz) \u2208 [-8, +7] % vs DyMAFuzz[unhooked]  [testing: tool, firmware fuzzing]",
+   "throughput(hooks, executions, 12h, non-dma, DyMAFuzz[unoptimised]) \u2208 [-72, -35] % vs DyMAFuzz[unhooked]  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "object": "tests",
+  "count": 3,
+  "measures": [
+   "association",
+   "inadequacies",
+   "survivors"
+  ],
+  "examples": [
+   "inadequacies(tests, python, PyTation) ?  [testing: mutation testing, Python]",
+   "survivors(tests, python, by=operator, PyTation[remmetcall]) > 0  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "object": "dataset",
+  "count": 3,
+  "measures": [
+   "count",
+   "size"
+  ],
+  "examples": [
+   "size(dataset, failures, Foresee) > 609 failures  [testing: CPS/ML testing, autonomous driving]",
+   "size(dataset, eth150k, obfuscator-io, file) increasing-in level  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "object": "next-mutator",
+  "count": 3,
+  "measures": [
+   "probability"
+  ],
+  "examples": [
+   "probability(next-mutator, learned, chunk, first=unit, MuoFuzz) > ?  [testing: empirical study, fuzzing]",
+   "probability(next-mutator, learned, unit, openssl, MuoFuzz) > ?  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "object": "time",
+  "count": 3,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(time, inference, taskA, Holmes) = 54% vs Baseline  [testing: debugging, probabilistic programs]",
+   "share(time, inference, taskB, Holmes) = 56% vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "visualizations",
+  "count": 3,
+  "measures": [
+   "enjoyment",
+   "satisfaction"
+  ],
+  "examples": [
+   "satisfaction(visualizations, selection, Holmes) ?  [testing: debugging, probabilistic programs]",
+   "satisfaction(visualizations, online, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "repair",
+  "count": 3,
+  "measures": [
+   "effectiveness",
+   "success-rate",
+   "technique"
+  ],
+  "examples": [
+   "technique(repair, compilation, cascade, EvoC2Rust) ?  [ai4se: tool, project-level code translation]",
+   "effectiveness(repair, compilation, order=rules-then-llm, EvoC2Rust) ? vs order=rules-only, order=llm-only  [ai4se: tool, project-level code translation]"
+  ]
+ },
+ {
+  "object": "definition",
+  "count": 3,
+  "measures": [
+   "share",
+   "themes"
+  ],
+  "examples": [
+   "share(definition, trust, theme=functional-correctness, pop=Practitioners) > ? vs theme=understandability, theme=security, theme=usability, theme=reliability  [ai4se: survey and qualitative, trust in LLMs]",
+   "share(definition, trust, theme=reliability, pop=Practitioners) < ? vs theme=functional-correctness, theme=understandability, theme=security, theme=usability  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "suggestion",
+  "count": 3,
+  "measures": [
+   "acceptance",
+   "trust"
+  ],
+  "examples": [
+   "acceptance(suggestion, multiline, pop=Corpus) increasing-in change-size  [ai4se: survey and qualitative, trust in LLMs]",
+   "acceptance(suggestion, file=test, pop=Corpus) < ? vs file=non-test  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "code",
+  "count": 3,
+  "measures": [
+   "credibility",
+   "reasoning",
+   "share"
+  ],
+  "examples": [
+   "credibility(code, author=human, pop=Practitioners) > ? vs author=llm  [ai4se: survey and qualitative, trust in LLMs]",
+   "reasoning(code, llm, {GPT4oMini, DeepseekChat}) ?  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "object": "runtime",
+  "count": 3,
+  "measures": [
+   "outlier",
+   "predictability",
+   "variance"
+  ],
+  "examples": [
+   "predictability(runtime, sat, linux, versions, pop=Winners, Kissat[y2024]) < predictability(runtime, sat, linux, versions, pop=Winners, Kissat[y2020,y2021,y2022])  [formal: empirical study, SAT solving of feature models]",
+   "variance(runtime, sat, linux, transformation=kconfigreader) = +72.6% vs transformation=z3  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "functions",
+  "count": 3,
+  "measures": [
+   "complexity",
+   "cost",
+   "size"
+  ],
+  "examples": [
+   "size(functions, nloc, sample=proved, pop=Functions, Systematic) > shown vs sample=all  [formal: empirical study, bounded model checking (unit proofs)]",
+   "complexity(functions, ccn, sample=proved, pop=Functions, Systematic) > shown vs sample=all  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "object": "scenarios",
+  "count": 3,
+  "measures": [
+   "count",
+   "coverage",
+   "precision"
+  ],
+  "examples": [
+   "precision(scenarios, preservation, HarnessLLM[gpt41]) independent-of macro-generated-functions  [formal: Rust verification, LLM harness generation]",
+   "count(scenarios, HarnessLLM[sparse]) < ? vs HarnessLLM[gpt41]  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "protestware",
+  "count": 2,
+  "measures": [
+   "posts",
+   "pvalue"
+  ],
+  "examples": [
+   "pvalue(protestware, chi2, style, stance, Protestware) < 0.001  [human: case study, qualitative (protestware)]",
+   "posts(protestware, rights=any, Protestware) > 50%  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "object": "burnout",
+  "count": 2,
+  "measures": [
+   "fit",
+   "model"
+  ],
+  "examples": [
+   "fit(burnout, developers, genai, GenAI) < 0.10 SRMR  [human: survey + structural equation model]",
+   "model(burnout, jdr, genai, GenAI) ?  [human: survey + structural equation model]"
+  ]
+ },
+ {
+  "object": "regression",
+  "count": 2,
+  "measures": [
+   "validity"
+  ],
+  "examples": [
+   "validity(regression, collinearity) < 3 vif  [human: controlled LLM experiment (bias)]",
+   "validity(regression, multinomial, convergence) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "object": "turnover",
+  "count": 2,
+  "measures": [
+   "r2"
+  ],
+  "examples": [
+   "r2(turnover) = +46 pp vs Sharma  [human: survey + PLS-SEM (turnover)]",
+   "r2(turnover) = +32 pp vs Trinkenreich  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "object": "infrastructure",
+  "count": 2,
+  "measures": [
+   "definition"
+  ],
+  "examples": [
+   "definition(infrastructure, technical) ?  [human: questionnaire instrument development + validation (SIAS)]",
+   "definition(infrastructure, sociotechnical) ?  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "object": "execution-fix",
+  "count": 2,
+  "measures": [
+   "false-positives"
+  ],
+  "examples": [
+   "false-positives(execution-fix, compiler-feedback, GPT4o) \u2265 1  [testing: LLM tool, unit test generation]",
+   "false-positives(execution-fix, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "training-data",
+  "count": 2,
+  "measures": [
+   "leakage"
+  ],
+  "examples": [
+   "leakage(training-data, unit-test) no-effect-on mutation-score  [testing: LLM tool, unit test generation]",
+   "leakage(training-data, unit-test) no-effect-on csr  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "test-suite",
+  "count": 2,
+  "measures": [
+   "effort",
+   "size"
+  ],
+  "examples": [
+   "effort(test-suite, maintenance, ETest) ?  [testing: test-suite evolution]",
+   "size(test-suite, augmented, ETest) ?  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "object": "spec",
+  "count": 2,
+  "measures": [
+   "mutation-score",
+   "weaknesses"
+  ],
+  "examples": [
+   "mutation-score(spec, dafny, per-program, MutDafny[existing]) > ? vs MutDafny[novel]  [testing: formal, mutation of specifications]",
+   "weaknesses(spec, dafny, revealed, per-operator, MutDafny) correlates-with mutant-count  [testing: formal, mutation of specifications]"
+  ]
+ },
+ {
+  "object": "mutator-pair",
+  "count": 2,
+  "measures": [
+   "interaction",
+   "interesting-inputs"
+  ],
+  "examples": [
+   "interesting-inputs(mutator-pair, AFLpp) moderated-by previous-mutator  [testing: empirical study, fuzzing]",
+   "interaction(mutator-pair, AFLpp) independent-of campaign-length  [testing: empirical study, fuzzing]"
+  ]
+ },
+ {
+  "object": "adopters",
+  "count": 2,
+  "measures": [
+   "count"
+  ],
+  "examples": [
+   "count(adopters, users, registered, dedaub-app, Dyels) > 10K users  [testing: static analysis, smart contracts]",
+   "count(adopters, tools, external, Dyels) \u2265 1 tools  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "object": "pass1",
+  "count": 2,
+  "measures": [
+   "wins"
+  ],
+  "examples": [
+   "wins(pass1, perturbed, CREME) = 7/8 vs LoRA, ROME, DINM, SelfDenoising  [ai4se: model editing, code-LLM robustness]",
+   "wins(pass1, perturbed, CREME) = 8/8 vs Base  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "key-layer",
+  "count": 2,
+  "measures": [
+   "layer"
+  ],
+  "examples": [
+   "layer(key-layer, CREME) depends-on model  [ai4se: model editing, code-LLM robustness]",
+   "layer(key-layer, CREME) depends-on perturbation-type  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "programs",
+  "count": 2,
+  "measures": [
+   "loc",
+   "share"
+  ],
+  "examples": [
+   "loc(programs, translation, c-to-rust, prior-approaches, effective) \u2264 100 LoC  [ai4se: tool, project-level code translation]",
+   "share(programs, marked-incorrect, llm, Tester) > 90%  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "object": "finding",
+  "count": 2,
+  "measures": [
+   "feedback-rate",
+   "not-helpful-rate"
+  ],
+  "examples": [
+   "not-helpful-rate(finding, AutoDiagnose) < 10%  [ai4se: industrial deployment, test-failure diagnosis at Google]",
+   "feedback-rate(finding, AutoDiagnose) \u2248 ? vs Tools  [ai4se: industrial deployment, test-failure diagnosis at Google]"
+  ]
+ },
+ {
+  "object": "distinguishes",
+  "count": 2,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(distinguishes, trust, trustworthiness, pop=Corpus) ?  [ai4se: survey and qualitative, trust in LLMs]",
+   "share(distinguishes, review, llm-code, pop=Practitioners) depends-on task  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "setup",
+  "count": 2,
+  "measures": [
+   "break-even",
+   "latency"
+  ],
+  "examples": [
+   "latency(setup, refit, LAT) ?  [ai4se: interpretability, probing]",
+   "break-even(setup, LAT) \u2248 3M tasks vs RankEF  [ai4se: interpretability, probing]"
+  ]
+ },
+ {
+  "object": "faults",
+  "count": 2,
+  "measures": [
+   "count"
+  ],
+  "examples": [
+   "count(faults, top1, pop=Defects4J, GPT4oMini[depgraph]) < 299 faults vs DepGraph  [ai4se: empirical bias study, input order]",
+   "count(faults, top1, pop=Defects4J, GPT4oMini[ochiai]) > 101 faults vs Ochiai  [ai4se: empirical bias study, input order]"
+  ]
+ },
+ {
+  "object": "trace-generation",
+  "count": 2,
+  "measures": [
+   "latency"
+  ],
+  "examples": [
+   "latency(trace-generation, pop=Requirements, ARTEMIS[d10]) ? vs LTLTalk  [formal: specification synthesis, NL requirements to LTL]",
+   "latency(trace-generation, pop=Requirements, ARTEMIS) increasing-in d  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "object": "bdtg",
+  "count": 2,
+  "measures": [
+   "latency"
+  ],
+  "examples": [
+   "latency(bdtg, n, ARTEMIS) \u221d n-squared vs Exhaustive  [formal: specification synthesis, NL requirements to LTL]",
+   "latency(bdtg, n, Exhaustive) \u221d 2-to-n  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "object": "formalization",
+  "count": 2,
+  "measures": [
+   "effort"
+  ],
+  "examples": [
+   "effort(formalization, worst-case, ARTEMIS) \u221d log-n vs Manual  [formal: specification synthesis, NL requirements to LTL]",
+   "effort(formalization, worst-case, Manual) \u221d plausible-n  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "object": "memory-safety",
+  "count": 2,
+  "measures": [
+   "severity",
+   "share"
+  ],
+  "examples": [
+   "severity(memory-safety, new, fixed, Systematic) > 8.0 cvss  [formal: empirical study, bounded model checking (unit proofs)]",
+   "share(memory-safety, recreated, detected, engineer=other, Systematic) \u2248 ? vs engineer=authors  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "object": "control-flows",
+  "count": 2,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(control-flows, non-trivial, actor=external, pop=Protocols) > share(transactions, actor=external, pop=Protocols)  [formal: smart-contract security, control-flow integrity enforcement]",
+   "share(control-flows, non-trivial, actor=same-protocol, pop=Protocols) < share(transactions, actor=same-protocol, pop=Protocols)  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "whitelisting",
+  "count": 2,
+  "measures": [
+   "soundness"
+  ],
+  "examples": [
+   "soundness(whitelisting, policies, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]",
+   "soundness(whitelisting, heuristics, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "correctness",
+  "count": 2,
+  "measures": [
+   "technique"
+  ],
+  "examples": [
+   "technique(correctness, natural-hoare-triple, HoarePrompt) ?  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]",
+   "technique(correctness, k-induction, HoarePrompt) ?  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "object": "dependency",
+  "count": 1,
+  "measures": [
+   "abandonment"
+  ],
+  "examples": [
+   "abandonment(dependency, Protestware) ? vs Vulnerability  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "object": "dependents",
+  "count": 1,
+  "measures": [
+   "popularity"
+  ],
+  "examples": [
+   "popularity(dependents, Colors) ? vs Uaparser  [human: case study, qualitative (protestware)]"
+  ]
+ },
+ {
+  "object": "focus-group",
+  "count": 1,
+  "measures": [
+   "agreement"
+  ],
+  "examples": [
+   "agreement(focus-group, models) ?  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "object": "mozilla",
+  "count": 1,
+  "measures": [
+   "novelty"
+  ],
+  "examples": [
+   "novelty(mozilla, review, post-2018) ?  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "object": "group-review",
+  "count": 1,
+  "measures": [
+   "recommendation"
+  ],
+  "examples": [
+   "recommendation(group-review, industry) ?  [human: MSR quantitative (Mozilla review data)]"
+  ]
+ },
+ {
+  "object": "technical-debt",
+  "count": 1,
+  "measures": [
+   "priority"
+  ],
+  "examples": [
+   "priority(technical-debt, issue-tracker) ?  [human: MSR + sentiment (SATD)]"
+  ]
+ },
+ {
+  "object": "experiment",
+  "count": 1,
+  "measures": [
+   "respondents"
+  ],
+  "examples": [
+   "respondents(experiment, age, experience) \u2248 ? vs StackOverflow  [human: MSR + sentiment (SATD)]"
+  ]
+ },
+ {
+  "object": "github-profiles",
+  "count": 1,
+  "measures": [
+   "dataset"
+  ],
+  "examples": [
+   "dataset(github-profiles, bio, country, pronouns) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "object": "package",
+  "count": 1,
+  "measures": [
+   "replication"
+  ],
+  "examples": [
+   "replication(package, data, code) ?  [human: controlled LLM experiment (bias)]"
+  ]
+ },
+ {
+  "object": "professionals",
+  "count": 1,
+  "measures": [
+   "retention"
+  ],
+  "examples": [
+   "retention(professionals) depends-on {satisfaction, embeddedness}  [human: survey + PLS-SEM (turnover)]"
+  ]
+ },
+ {
+  "object": "scale-construction",
+  "count": 1,
+  "measures": [
+   "exemplar"
+  ],
+  "examples": [
+   "exemplar(scale-construction, se, SIAS) ?  [human: questionnaire instrument development + validation (SIAS)]"
+  ]
+ },
+ {
+  "object": "toxic",
+  "count": 1,
+  "measures": [
+   "fraction"
+  ],
+  "examples": [
+   "fraction(toxic, after-derailment, after=7d, derailed) > 25%  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "second-person",
+  "count": 1,
+  "measures": [
+   "rate"
+  ],
+  "examples": [
+   "rate(second-person, derailment, derailed) = +16.8% vs Regular  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "negation",
+  "count": 1,
+  "measures": [
+   "rate"
+  ],
+  "examples": [
+   "rate(negation, derailment, derailed) = +14.9% vs Regular  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "wh-question",
+  "count": 1,
+  "measures": [
+   "rate"
+  ],
+  "examples": [
+   "rate(wh-question, derailment, derailed) = +13.2% vs Regular  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "scd",
+  "count": 1,
+  "measures": [
+   "explainability"
+  ],
+  "examples": [
+   "explainability(scd, LtM) ?  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "moderation",
+  "count": 1,
+  "measures": [
+   "threshold"
+  ],
+  "examples": [
+   "threshold(moderation, alert, LtM) > 0.7  [human: prediction model (conversation derailment)]"
+  ]
+ },
+ {
+  "object": "framework",
+  "count": 1,
+  "measures": [
+   "novelty"
+  ],
+  "examples": [
+   "novelty(framework, unit-test, cpp, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "zenodo",
+  "count": 1,
+  "measures": [
+   "artifacts"
+  ],
+  "examples": [
+   "artifacts(zenodo, Citywalk) ?  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "test-file",
+  "count": 1,
+  "measures": [
+   "mock-frequency"
+  ],
+  "examples": [
+   "mock-frequency(test-file, cpp, Citywalk) = 41.73% vs CodeGeeX4, DeepSeekV3, GPT4o, HITS, ChatTester, GPT35, TestPilot  [testing: LLM tool, unit test generation]"
+  ]
+ },
+ {
+  "object": "values",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(values, mmio-writable, ram-pointer, mcu=stm32f0) < 0.001 %  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "object": "cve",
+  "count": 1,
+  "measures": [
+   "time-to-bug"
+  ],
+  "examples": [
+   "time-to-bug(cve, contiki, max, DyMAFuzz) \u2264 51 h  [testing: tool, firmware fuzzing]"
+  ]
+ },
+ {
+  "object": "eer-improving-test-suite",
+  "count": 1,
+  "measures": [
+   "definition"
+  ],
+  "examples": [
+   "definition(eer-improving-test-suite) ?  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "object": "executions",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(executions, production, tested, ETest) ?  [testing: test-suite evolution]"
+  ]
+ },
+ {
+  "object": "mutants",
+  "count": 1,
+  "measures": [
+   "unique-mutants"
+  ],
+  "examples": [
+   "unique-mutants(mutants, python, scope, PyTation) \u2248 17% vs CosmicRay  [testing: mutation testing, Python]"
+  ]
+ },
+ {
+  "object": "prediction",
+  "count": 1,
+  "measures": [
+   "quality"
+  ],
+  "examples": [
+   "quality(prediction, failure-prone, boundary) ?  [testing: CPS/ML testing, autonomous driving]"
+  ]
+ },
+ {
+  "object": "suite",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(suite, flaky, llm-amplified, {Gpt4o,Mistral}) ?  [testing: industrial empirical, flaky tests]"
+  ]
+ },
+ {
+  "object": "online",
+  "count": 1,
+  "measures": [
+   "debugging"
+  ],
+  "examples": [
+   "debugging(online, inference, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "solved",
+  "count": 1,
+  "measures": [
+   "cliffs"
+  ],
+  "examples": [
+   "cliffs(solved, issues, Holmes) increasing-in latent-variables vs Baseline  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "inference-class",
+  "count": 1,
+  "measures": [
+   "support"
+  ],
+  "examples": [
+   "support(inference-class, vi, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "ppl",
+  "count": 1,
+  "measures": [
+   "support"
+  ],
+  "examples": [
+   "support(ppl, Holmes) ?  [testing: debugging, probabilistic programs]"
+  ]
+ },
+ {
+  "object": "nesting",
+  "count": 1,
+  "measures": [
+   "depth"
+  ],
+  "examples": [
+   "depth(nesting, mappings, VarLifter) \u2264 2 levels  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "object": "arrays",
+  "count": 1,
+  "measures": [
+   "dims"
+  ],
+  "examples": [
+   "dims(arrays, static, VarLifter) \u2264 2 dimensions  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "object": "frameworks",
+  "count": 1,
+  "measures": [
+   "support"
+  ],
+  "examples": [
+   "support(frameworks, ssa-lifters, Dyels) ?  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "object": "contracts",
+  "count": 1,
+  "measures": [
+   "count"
+  ],
+  "examples": [
+   "count(contracts, low-level, deployments, mainnet, Dyels) > 300K contracts  [testing: static analysis, smart contracts]"
+  ]
+ },
+ {
+  "object": "k=20",
+  "count": 1,
+  "measures": [
+   "fail-to-pass"
+  ],
+  "examples": [
+   "fail-to-pass(pop=Human, k=20, Abstention[r2]) = 44.74% vs NoFilter  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "k=4",
+  "count": 1,
+  "measures": [
+   "accept"
+  ],
+  "examples": [
+   "accept(pop=Sanitizer, k=4, ReproTest) = 0.74 vs Validation  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "type=data-race",
+  "count": 1,
+  "measures": [
+   "lift"
+  ],
+  "examples": [
+   "lift(pop=Sanitizer, type=data-race, Validation) < 1\u00d7 vs ReproTest  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "type=uninit",
+  "count": 1,
+  "measures": [
+   "lift"
+  ],
+  "examples": [
+   "lift(pop=Sanitizer, type=uninit, ReproTest) independent-of validation  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "patch",
+  "count": 1,
+  "measures": [
+   "operations"
+  ],
+  "examples": [
+   "operations(patch, pop=Human, line-level, decision=accept, Validation[p75]) > 1\u00d7 vs decision=reject  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "score",
+  "count": 1,
+  "measures": [
+   "drift"
+  ],
+  "examples": [
+   "drift(score, percentile, Validation[p75]) ?  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "compute",
+  "count": 1,
+  "measures": [
+   "cost"
+  ],
+  "examples": [
+   "cost(compute, futile-attempts, Abstention) ?  [ai4se: industrial LLM policy, agentic program repair]"
+  ]
+ },
+ {
+  "object": "obfuscation",
+  "count": 1,
+  "measures": [
+   "importance"
+  ],
+  "examples": [
+   "importance(obfuscation, obfuscator-io, technique=string) ? vs technique=control-flow, technique=arithmetic  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "object": "reverse-engineering",
+  "count": 1,
+  "measures": [
+   "effort"
+  ],
+  "examples": [
+   "effort(reverse-engineering, malware-detection, google, CASCADE) ?  [ai4se: industrial LLM tool, JS deobfuscation at Google]"
+  ]
+ },
+ {
+  "object": "editing",
+  "count": 1,
+  "measures": [
+   "robustness"
+  ],
+  "examples": [
+   "robustness(editing, prompt-perturbation, CREME) ? vs ROME, DINM  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "generalization",
+  "count": 1,
+  "measures": [
+   "metric"
+  ],
+  "examples": [
+   "metric(generalization, grir) ?  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "grir",
+  "count": 1,
+  "measures": [
+   "wins"
+  ],
+  "examples": [
+   "wins(grir, perturbed, CREME) = 7/8 vs LoRA, ROME, DINM  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "layer",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(layer, key-layer, model=codellama, layers=28+30, CREME) > 40 %  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "train",
+  "count": 1,
+  "measures": [
+   "time"
+  ],
+  "examples": [
+   "time(train, CREME) = 5.3 s vs DINM, LoRA, ROME  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "test",
+  "count": 1,
+  "measures": [
+   "time"
+  ],
+  "examples": [
+   "time(test, CREME) = 3.0 s vs SelfDenoising, LoRA, ROME, DINM  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "localization",
+  "count": 1,
+  "measures": [
+   "time"
+  ],
+  "examples": [
+   "time(localization, CREME[lite]) ?  [ai4se: model editing, code-LLM robustness]"
+  ]
+ },
+ {
+  "object": "defines",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(defines, trustworthiness, pop=Corpus) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "addresses",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(addresses, distrust, pop=Corpus) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "antecedent=accuracy",
+  "count": 1,
+  "measures": [
+   "selection"
+  ],
+  "examples": [
+   "selection(antecedent=accuracy, pop=Practitioners) > ? vs antecedent=robustness, antecedent=controllability, antecedent=interpretability, antecedent=ethicality, antecedent=source-reputation, antecedent=workflow-integration, antecedent=endorsement, antecedent=community-engagement  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "antecedent=controllability",
+  "count": 1,
+  "measures": [
+   "selection"
+  ],
+  "examples": [
+   "selection(antecedent=controllability, pop=Practitioners) decreasing-in llm-experience  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "antecedent=ethicality",
+  "count": 1,
+  "measures": [
+   "selection"
+  ],
+  "examples": [
+   "selection(antecedent=ethicality, pop=Practitioners) decreasing-in llm-experience  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "antecedent=interpretability",
+  "count": 1,
+  "measures": [
+   "selection"
+  ],
+  "examples": [
+   "selection(antecedent=interpretability, pop=Practitioners) increasing-in llm-experience  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "antecedent=workflow-integration",
+  "count": 1,
+  "measures": [
+   "selection"
+  ],
+  "examples": [
+   "selection(antecedent=workflow-integration, pop=Practitioners) increasing-in llm-experience  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "antecedent=robustness",
+  "count": 1,
+  "measures": [
+   "selection"
+  ],
+  "examples": [
+   "selection(antecedent=robustness, se-experience=intermediate, pop=Practitioners) < ? vs se-experience=novice, se-experience=expert  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "security",
+  "count": 1,
+  "measures": [
+   "trust"
+  ],
+  "examples": [
+   "trust(security, code, author=machine, pop=Corpus) > ? vs author=human  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "metric=accuracy",
+  "count": 1,
+  "measures": [
+   "mentions"
+  ],
+  "examples": [
+   "mentions(metric=accuracy, pop=Practitioners) > ? vs metric=usability  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "output",
+  "count": 1,
+  "measures": [
+   "scrutiny"
+  ],
+  "examples": [
+   "scrutiny(output, pop=Practitioners) decreasing-in trust  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "integrates",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(integrates, user-metrics, technical-metrics, pop=Broader) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "captures",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(captures, temporal-dynamics, pop=Broader) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "llm4se",
+  "count": 1,
+  "measures": [
+   "distrust"
+  ],
+  "examples": [
+   "distrust(llm4se, studied) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "trustworthiness",
+  "count": 1,
+  "measures": [
+   "index"
+  ],
+  "examples": [
+   "index(trustworthiness, llm4se) ?  [ai4se: survey and qualitative, trust in LLMs]"
+  ]
+ },
+ {
+  "object": "nodes",
+  "count": 1,
+  "measures": [
+   "count"
+  ],
+  "examples": [
+   "count(nodes, decomposition-tree, pop=Requirements, max, ARTEMIS) < 4  [formal: specification synthesis, NL requirements to LTL]"
+  ]
+ },
+ {
+  "object": "sat-solving",
+  "count": 1,
+  "measures": [
+   "runtime"
+  ],
+  "examples": [
+   "runtime(sat-solving, satcomp2022) decreasing-in solver-year  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "analyses",
+  "count": 1,
+  "measures": [
+   "scalability"
+  ],
+  "examples": [
+   "scalability(analyses, linux, repeated-queries) decreasing-in runtime  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "maintenance",
+  "count": 1,
+  "measures": [
+   "effort"
+  ],
+  "examples": [
+   "effort(maintenance, solver-exchange, featureide, Pragmatic) ?  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "extractor",
+  "count": 1,
+  "measures": [
+   "choice"
+  ],
+  "examples": [
+   "choice(extractor, linux) depends-on use-case  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "transformation",
+  "count": 1,
+  "measures": [
+   "choice"
+  ],
+  "examples": [
+   "choice(transformation, linux) depends-on extractor  [formal: empirical study, SAT solving of feature models]"
+  ]
+ },
+ {
+  "object": "proof",
+  "count": 1,
+  "measures": [
+   "soundness"
+  ],
+  "examples": [
+   "soundness(proof, coq, Cobblestone) ?  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "object": "tokens",
+  "count": 1,
+  "measures": [
+   "wins"
+  ],
+  "examples": [
+   "wins(tokens, theorem, coq, Cobblestone) = 4/4 vs LinearRegen  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "object": "evaluation",
+  "count": 1,
+  "measures": [
+   "price"
+  ],
+  "examples": [
+   "price(evaluation, llm) > 8K USD  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "object": "unproven",
+  "count": 1,
+  "measures": [
+   "length"
+  ],
+  "examples": [
+   "length(unproven, coq, human-proof, tactics, pop=Unproven, n=14) \u2265 20 tactics  [formal: LLM-for-proofs, Coq proof synthesis]"
+  ]
+ },
+ {
+  "object": "exec-time",
+  "count": 1,
+  "measures": [
+   "r2"
+  ],
+  "examples": [
+   "r2(exec-time, predictor=formula-size, pop=Proofs, Systematic) > r2(exec-time, predictor=program-size, pop=Proofs, Systematic)  [formal: empirical study, bounded model checking (unit proofs)]"
+  ]
+ },
+ {
+  "object": "defi",
+  "count": 1,
+  "measures": [
+   "losses"
+  ],
+  "examples": [
+   "losses(defi, smart-contracts, vulnerabilities, cumulative) > 11.21 B-USD  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "cfi",
+  "count": 1,
+  "measures": [
+   "technique"
+  ],
+  "examples": [
+   "technique(cfi, smart-contracts, whitelisting, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "history",
+  "count": 1,
+  "measures": [
+   "training-data"
+  ],
+  "examples": [
+   "training-data(history, transactions, CrossGuard) = 0 transactions vs Trace2Inv, [66]  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "gas",
+  "count": 1,
+  "measures": [
+   "overhead"
+  ],
+  "examples": [
+   "overhead(gas, benchmark=hyperithm, pop=HyperithmTx, n=166, CrossGuard) = 0.22 % vs SphereX  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "retrofit",
+  "count": 1,
+  "measures": [
+   "support"
+  ],
+  "examples": [
+   "support(retrofit, upgradable-protocols, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "threats",
+  "count": 1,
+  "measures": [
+   "support"
+  ],
+  "examples": [
+   "support(threats, emerging, CrossGuard) ?  [formal: smart-contract security, control-flow integrity enforcement]"
+  ]
+ },
+ {
+  "object": "codebases",
+  "count": 1,
+  "measures": [
+   "share"
+  ],
+  "examples": [
+   "share(codebases, lang=rust, high-quality-tests) > ? vs lang=c-cpp  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "harnesses",
+  "count": 1,
+  "measures": [
+   "count"
+  ],
+  "examples": [
+   "count(harnesses, generated, preserved-only, HarnessLLM[gpt41]) \u2264 272  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "statement",
+  "count": 1,
+  "measures": [
+   "coverage"
+  ],
+  "examples": [
+   "coverage(statement, harness, HarnessLLM) ?  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "api",
+  "count": 1,
+  "measures": [
+   "misuse"
+  ],
+  "examples": [
+   "misuse(api, harness, HarnessLLM) ? vs [29, 55]  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "scenario-extraction",
+  "count": 1,
+  "measures": [
+   "robustness"
+  ],
+  "examples": [
+   "robustness(scenario-extraction, generics-closures, approach=llm) > ? vs approach=mir-pass  [formal: Rust verification, LLM harness generation]"
+  ]
+ },
+ {
+  "object": "automated",
+  "count": 1,
+  "measures": [
+   "verification"
+  ],
+  "examples": [
+   "verification(automated, informal-proofs, HoarePrompt) ?  [formal: LLM correctness reasoning, Hoare-style strongest postconditions]"
+  ]
+ },
+ {
+  "object": "periodic",
+  "count": 1,
+  "measures": [
+   "subintervals"
+  ],
+  "examples": [
+   "subintervals(periodic, scc, scc-order=high) \u2264 values(oscillatory-interval)  [formal: symbolic analysis, loop summarization]"
+  ]
+ },
+ {
+  "object": "summary",
+  "count": 1,
+  "measures": [
+   "complexity"
+  ],
+  "examples": [
+   "complexity(summary, scc, scc-order=high, time) \u221d values-in-interval  [formal: symbolic analysis, loop summarization]"
+  ]
+ }
+]

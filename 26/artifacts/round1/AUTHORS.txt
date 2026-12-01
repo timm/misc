@@ -1,0 +1,29 @@
+MARKING UP YOUR MAIN RESULTS AND CLAIMS      (\usepackage{claims})
+We record what the paper asserts, not whether it is true or well supported.
+
+MAIN RESULTS (K). In your contributions list, 1-7 results whose loss would change the paper:
+    \item \result{K1}{History-based prioritisation finds failing tests earlier.}
+
+CLAIMS (C). One scientific assertion each, boxed next to its evidence, in plain words:
+    \claim{C1}{K1}{apfd}{history ordering BEATS random ordering \cite{roth01} on APFD
+      BECAUSE recent failures recur UNLESS the suite churns heavily.}
+  - {K1}: the results this claim carries. Many-to-many is fine.
+  - {apfd}: evidence id = the table/figure \label = a make target that rebuilds it.
+  - Same assertion worded elsewhere? End that sentence with \wording{C1}.
+    A wording in the title or abstract marks the claim as high importance.
+  - No stronger verb, new condition, or wider scope than your own wordings.
+  - Split a C only if its parts could be true or false separately.
+  - Caps: AND OR NOT UNLESS(scope) BECAUSE(mechanism) MORE..LESS(trend). These give
+    the kind: BECAUSE = causal, MORE..LESS = associational, otherwise descriptive.
+  - If X beats Y, say what kind of method Y is and cite where it came from.
+  - Box what a careful reader might doubt. What no one would dispute is background.
+
+CODE. Once: \artifact{https://github.com/timm/xxx}  (its Makefile has `install`).
+  Inside a claim, \code{src/apfd.py}{40-72} footnotes a link to those lines.
+
+NOT A CLAIM: study description, background, method detail, "we are the first to...",
+  recommendations, premises, repeats of a listed claim.
+
+COVERAGE. Every K needs at least one C, or a sentence saying why not.
+CHECK. python3 check.py paper.pdf [repo/]
+  unique ids, K coverage, no dangling ??, make targets and code lines exist.

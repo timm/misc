@@ -1,0 +1,1035 @@
+<title>Claim Trace</title>
+<meta name="description" content="Links each artifact appendix's major claims to its experiments and to the figures, tables and sections of the paper, and marks where the links break.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400;1,500&display=swap">
+<style>
+:root {
+  --ground: #F2F4F7;
+  --surface: #FFFFFF;
+  --sunken: #E7EBF0;
+  --ink: #172131;
+  --ink-2: #435064;
+  --muted: #677386;
+  --rule: #D5DBE3;
+  --rule-strong: #A9B4C3;
+  --accent: #2B59A3;
+  --accent-soft: #DDE6F4;
+  --accent-ink: #1D447F;
+  --edge: #A3AFBF;
+  --crit: #B3372A;
+  --crit-soft: #F5E0DC;
+  --warn: #8F6210;
+  --warn-soft: #F2E7CE;
+  --note: #586478;
+  --note-soft: #E5E9EF;
+  --good: #2A7552;
+  --good-soft: #DAEEE2;
+  --acm-functional: #D4254B;
+  --acm-available: #1F8745;
+  --acm-reproduced: #213F8C;
+  --shadow: 0 1px 2px rgba(23, 33, 49, 0.06), 0 8px 24px rgba(23, 33, 49, 0.06);
+
+  --serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Public Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.84rem;
+  --fs-base: 0.94rem;
+  --fs-md: 1.06rem;
+  --fs-lg: 1.32rem;
+  --fs-xl: 1.8rem;
+  --fs-xxl: 2.6rem;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0E131A;
+    --surface: #151C25;
+    --sunken: #1B2430;
+    --ink: #E3E8EF;
+    --ink-2: #B6C0CD;
+    --muted: #8894A6;
+    --rule: #27313E;
+    --rule-strong: #3C4859;
+    --accent: #88AAE6;
+    --accent-soft: #1C2A42;
+    --accent-ink: #AEC6F1;
+    --edge: #465367;
+    --crit: #EE8676;
+    --crit-soft: #3A201C;
+    --warn: #E2B35E;
+    --warn-soft: #342A16;
+    --note: #9AA5B6;
+    --note-soft: #222B36;
+    --good: #6FC49C;
+    --good-soft: #15302A;
+    --acm-functional: #F0708B;
+    --acm-available: #5EC180;
+    --acm-reproduced: #7F9DE2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0E131A;
+  --surface: #151C25;
+  --sunken: #1B2430;
+  --ink: #E3E8EF;
+  --ink-2: #B6C0CD;
+  --muted: #8894A6;
+  --rule: #27313E;
+  --rule-strong: #3C4859;
+  --accent: #88AAE6;
+  --accent-soft: #1C2A42;
+  --accent-ink: #AEC6F1;
+  --edge: #465367;
+  --crit: #EE8676;
+  --crit-soft: #3A201C;
+  --warn: #E2B35E;
+  --warn-soft: #342A16;
+  --note: #9AA5B6;
+  --note-soft: #222B36;
+  --good: #6FC49C;
+  --good-soft: #15302A;
+  --acm-functional: #F0708B;
+  --acm-available: #5EC180;
+  --acm-reproduced: #7F9DE2;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  padding-inline: clamp(16px, 3.5vw, 48px);
+  padding-block: 28px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1480px; margin-inline: auto; display: grid; gap: 40px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow {
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Masthead ---------------------------------------------------------------- */
+.masthead { display: grid; gap: 10px; max-width: 72ch; }
+.masthead h1 {
+  font-family: var(--serif); font-weight: 600; font-size: var(--fs-xxl); line-height: 1.05; letter-spacing: -0.01em;
+}
+.masthead h1 .notation { font-family: var(--mono); font-weight: 400; font-size: 0.42em; color: var(--muted); letter-spacing: 0; vertical-align: 0.5em; margin-left: 0.5em; }
+.masthead .lede { color: var(--ink-2); font-size: var(--fs-md); max-width: 66ch; }
+
+/* Paper tabs -------------------------------------------------------------- */
+.papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.paper-tab {
+  display: grid; gap: 6px; text-align: left; cursor: pointer;
+  background: transparent; border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.paper-tab:hover { border-color: var(--rule-strong); background: var(--surface); }
+.paper-tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.paper-tab .tab-title { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); line-height: 1.1; }
+.paper-tab .tab-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--fs-xs); color: var(--muted); }
+.badges { display: inline-flex; gap: 4px; align-items: center; }
+.badge-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.badge-dot.available { background: var(--acm-available); }
+.badge-dot.functional { background: var(--acm-functional); }
+.badge-dot.reproduced { background: var(--acm-reproduced); }
+.tab-counts { display: inline-flex; gap: 6px; }
+
+/* Severity chips ---------------------------------------------------------- */
+.sev {
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 3px;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; line-height: 1; padding: 3px 5px; white-space: nowrap;
+}
+.sev-critical { background: var(--crit); color: var(--surface); }
+.sev-warning { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 35%, transparent); }
+.sev-note { background: transparent; color: var(--note); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.sev-strength { background: var(--good-soft); color: var(--good); }
+
+/* Paper head -------------------------------------------------------------- */
+.paper-head { display: grid; gap: 22px; }
+.paper-title-row { display: grid; gap: 8px; }
+.paper-head h2 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-xl); line-height: 1.15; max-width: 40ch; }
+.authors { color: var(--ink-2); }
+.paper-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-sm); color: var(--muted); }
+.paper-links span b { font-weight: 600; color: var(--ink-2); margin-right: 6px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 0; padding-block: 14px; border-block: 1px solid var(--rule); }
+.stats div { display: grid; gap: 2px; }
+.stats dt { font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+.stats dd { margin: 0; font-family: var(--mono); font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
+.stats dd small { font-size: var(--fs-xs); color: var(--muted); margin-left: 4px; }
+.stats dd .tab-counts { vertical-align: 2px; }
+
+/* Page strip */
+.pages { display: grid; gap: 6px; }
+.pages-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--muted); }
+.page-strip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.page-cell {
+  position: relative; min-height: 58px; border-radius: 2px; background: var(--surface);
+  border: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding: 4px 0 3px; gap: 3px;
+}
+.page-cell.refs { background: var(--sunken); }
+.page-cell.appendix { border-color: var(--accent); background: var(--accent-soft); }
+.page-cell .pno { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); line-height: 1; }
+.page-marks { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.mark {
+  width: 10px; height: 10px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid var(--accent); background: var(--accent);
+}
+.mark.unreached { background: var(--surface); border-color: var(--crit); }
+.mark.elided { background: var(--rule-strong); border-color: var(--rule-strong); }
+.mark[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pages-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-xs); color: var(--muted); align-items: center; }
+.pages-key span { display: inline-flex; gap: 6px; align-items: center; }
+.key-swatch { width: 14px; height: 10px; border-radius: 2px; border: 1px solid var(--rule); background: var(--surface); display: inline-block; }
+.key-swatch.refs { background: var(--sunken); }
+.key-swatch.appendix { background: var(--accent-soft); border-color: var(--accent); }
+.pages-key .mark { cursor: default; width: 9px; height: 9px; }
+
+/* Trace ------------------------------------------------------------------- */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; margin-bottom: 14px; }
+.section-head h2 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); }
+.section-head p { color: var(--muted); font-size: var(--fs-sm); max-width: 70ch; }
+.trace-layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1180px) { .trace-layout { grid-template-columns: minmax(0, 1fr) 400px; } }
+.trace-scroll { overflow-x: auto; padding-bottom: 6px; }
+.trace {
+  position: relative; min-width: 780px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; align-items: start;
+}
+.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.4; }
+.edge.flag-critical { stroke: var(--crit); stroke-dasharray: 5 4; }
+.edge.flag-warning { stroke: var(--warn); stroke-dasharray: 5 4; }
+.trace.has-selection .edge { opacity: 0.18; }
+.trace.has-selection .edge.active { opacity: 1; stroke-width: 2.2; }
+.trace.has-selection .edge.active:not(.flag-critical):not(.flag-warning) { stroke: var(--accent); }
+.col { position: relative; display: grid; gap: 10px; align-content: start; }
+.col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 2px; }
+.col-head h3 { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.02em; }
+.col-head span { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+
+.node {
+  position: relative; display: grid; gap: 6px; width: 100%; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 12px;
+}
+.node:hover { border-color: var(--rule-strong); }
+.node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.trace.has-selection .node:not(.linked) { opacity: 0.42; }
+.node-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.nid { font-family: var(--mono); font-weight: 500; font-size: var(--fs-sm); color: var(--accent-ink); flex: none; }
+.nlabel { font-weight: 600; font-size: var(--fs-sm); line-height: 1.3; min-width: 0; }
+.npage { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; flex: none; }
+.flags { margin-left: auto; display: inline-flex; gap: 3px; flex: none; }
+.nquote {
+  font-family: var(--serif); font-style: italic; font-size: 0.93rem; line-height: 1.4; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ncaption {
+  font-family: var(--serif); font-size: 0.9rem; line-height: 1.38; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.node-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: var(--fs-xs); color: var(--muted); }
+.tag {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+  padding: 2px 5px; border-radius: 3px; background: var(--note-soft); color: var(--note); white-space: nowrap;
+}
+.tag.unreached { background: var(--crit-soft); color: var(--crit); }
+.tag.missing { background: var(--warn-soft); color: var(--warn); }
+.node.evidence.unreached { border-style: dashed; border-color: color-mix(in srgb, var(--crit) 55%, var(--rule)); }
+.node.evidence.elided { background: var(--sunken); }
+
+.timebar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.timebar .track { position: relative; height: 5px; background: var(--sunken); border-radius: 3px; overflow: hidden; }
+.timebar .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
+.timebar .fill.human { background: var(--warn); opacity: 0.8; }
+.timebar .ttext { font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: var(--fs-xs); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { flex: none; }
+.legend .lg-node { display: inline-block; width: 16px; height: 11px; border-radius: 3px; border: 1px solid var(--rule-strong); background: var(--surface); }
+.legend .lg-node.unreached { border: 1px dashed var(--crit); }
+.legend .lg-node.elided { background: var(--sunken); }
+
+/* Detail panel */
+.detail {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 20px 20px; display: grid; gap: 16px; align-content: start;
+}
+@media (min-width: 1180px) {
+  .detail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); max-height: calc(100vh - 32px); overflow-y: auto; }
+}
+.detail-kicker { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: var(--fs-xs); color: var(--muted); }
+.detail h3 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-lg); line-height: 1.2; }
+.source-quote {
+  margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.55; color: var(--ink);
+  padding-left: 14px; border-left: 2px solid var(--rule-strong);
+}
+.source-quote.claim { font-style: italic; border-left-color: var(--accent); }
+.field { display: grid; gap: 6px; }
+.field-label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: baseline; gap: 6px; cursor: pointer; text-align: left;
+  border: 1px solid var(--rule); background: var(--ground); border-radius: 4px; padding: 3px 8px; font-size: var(--fs-sm);
+}
+.chip:hover { border-color: var(--accent); }
+.chip .nid { font-size: var(--fs-xs); }
+.chip.static { cursor: default; }
+.chip.static:hover { border-color: var(--rule); }
+pre.cmd {
+  margin: 0; overflow-x: auto; background: var(--sunken); border-radius: 4px; padding: 10px 12px;
+  font-family: var(--mono); font-size: 0.8rem; line-height: 1.6; color: var(--ink);
+}
+pre.cmd .prompt { color: var(--muted); user-select: none; }
+.callout { border-radius: 4px; padding: 10px 12px; font-size: var(--fs-sm); display: grid; gap: 6px; }
+.callout.warn { background: var(--warn-soft); color: var(--ink); }
+.callout.crit { background: var(--crit-soft); color: var(--ink); }
+.callout.muted { background: var(--sunken); color: var(--ink-2); }
+.callout b { font-weight: 600; }
+.mini-findings { display: grid; gap: 10px; }
+.mini-finding { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.mini-finding p { font-size: var(--fs-sm); }
+.mini-finding .mf-head { display: flex; gap: 8px; align-items: center; }
+
+/* Findings ---------------------------------------------------------------- */
+.checks-layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .checks-layout { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.filter {
+  cursor: pointer; border: 1px solid var(--rule); background: transparent; border-radius: 999px; padding: 4px 11px; font-size: var(--fs-sm);
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.filter .count { font-family: var(--mono); font-size: var(--fs-xs); opacity: 0.75; }
+.finding-list { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.finding { display: grid; gap: 8px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.finding-head .fid { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.finding-head .fcat { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.finding-head .chips { margin-left: auto; }
+.finding-summary { font-weight: 600; max-width: 75ch; line-height: 1.42; }
+.finding-detail { color: var(--ink-2); max-width: 75ch; font-size: var(--fs-sm); }
+.citations { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.citations li { display: grid; grid-template-columns: 4.2em 1fr; gap: 8px; align-items: baseline; }
+.citations .cpage { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); text-align: right; }
+.citations q { font-family: var(--serif); font-style: italic; color: var(--ink-2); font-size: 0.95rem; max-width: 70ch; }
+.derived { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.derived-item { display: grid; gap: 6px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.derived-item .dmsg { font-size: var(--fs-sm); font-weight: 600; }
+.derived-item .dcode { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+.empty { color: var(--muted); font-size: var(--fs-sm); padding-block: 12px; }
+
+/* Appendix ---------------------------------------------------------------- */
+.checklist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.checklist span {
+  display: inline-flex; gap: 6px; align-items: baseline; font-size: var(--fs-sm); padding: 4px 9px; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--rule);
+}
+.checklist span .mono { font-size: var(--fs-xs); color: var(--accent-ink); }
+.checklist span.absent { background: var(--warn-soft); border-color: transparent; color: var(--warn); text-decoration: line-through; text-decoration-thickness: 1px; }
+.checklist span.absent .mono { color: var(--warn); }
+.appendix-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.apx-block { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.apx-block summary {
+  cursor: pointer; list-style: none; padding: 12px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  font-weight: 600; font-size: var(--fs-sm);
+}
+.apx-block summary::-webkit-details-marker { display: none; }
+.apx-block summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+.apx-block[open] summary::after { content: "\2212"; }
+.apx-block summary .mono { font-weight: 400; font-size: var(--fs-xs); color: var(--muted); margin-left: auto; }
+.apx-body { padding: 0 16px 16px; display: grid; gap: 10px; }
+.apx-body p { font-family: var(--serif); font-size: 0.98rem; line-height: 1.58; color: var(--ink); max-width: 68ch; }
+
+footer.prov { border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 6px; font-size: var(--fs-xs); color: var(--muted); max-width: 90ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .node, .edge, .chip, .paper-tab { transition: opacity 160ms ease, border-color 160ms ease, stroke 160ms ease; }
+}
+@media (max-width: 560px) {
+  .masthead h1 { font-size: 2rem; }
+  .masthead h1 .notation { display: block; margin: 6px 0 0; vertical-align: 0; }
+  .page-cell { min-height: 46px; }
+  .page-cell .pno { font-size: 0.5rem; }
+  .finding-head .chips { margin-left: 0; }
+}
+</style>
+
+<div class="wrap" id="app">
+  <header class="masthead">
+    <p class="eyebrow">Triple-A &middot; Agentic Artifact Appendices</p>
+    <h1>Claim Trace <span class="notation">P, A &rArr; L</span></h1>
+    <p class="lede">An artifact appendix states the paper&rsquo;s major claims, names the experiments that test them, and points to the figures, tables and sections where the results appear. This page draws those links for each paper and marks where they break.</p>
+  </header>
+
+  <nav class="papers" id="papers" role="tablist" aria-label="Papers"></nav>
+
+  <section class="paper-head" id="paper-head" aria-live="polite"></section>
+
+  <section id="trace-section" aria-labelledby="trace-title">
+    <div class="section-head">
+      <h2 id="trace-title">Claims, experiments, evidence</h2>
+      <p>Select any item to follow its links. Every link comes from a statement in the appendix; none are inferred.</p>
+    </div>
+    <div class="trace-layout">
+      <div>
+        <div class="trace-scroll">
+          <div class="trace" id="trace">
+            <svg class="edges" id="edges" aria-hidden="true"></svg>
+            <div class="col" id="col-claims">
+              <div class="col-head"><h3>Major claims</h3><span>A.4.1</span></div>
+            </div>
+            <div class="col" id="col-experiments">
+              <div class="col-head"><h3>Experiments</h3><span>A.4.2 &middot; log time</span></div>
+            </div>
+            <div class="col" id="col-evidence">
+              <div class="col-head"><h3>Paper evidence</h3><span>by page</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend" aria-label="Legend">
+          <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--edge)" stroke-width="1.6"/></svg>Link stated in the appendix</span>
+          <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--crit)" stroke-width="1.8" stroke-dasharray="5 4"/></svg>Both ends named in one critical finding</span>
+          <span><svg width="28" height="8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/></svg>&hellip; in one warning</span>
+          <span><i class="lg-node unreached"></i>Result no experiment reproduces</span>
+          <span><i class="lg-node elided"></i>Result the authors elided</span>
+        </div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite" aria-label="Selected item"></aside>
+    </div>
+  </section>
+
+  <section id="checks-section" aria-labelledby="checks-title">
+    <div class="section-head">
+      <h2 id="checks-title">Findings</h2>
+      <p>Reviewer findings cite the printed page and quote the source. Link checks are computed from the links alone.</p>
+    </div>
+    <div class="checks-layout">
+      <div>
+        <div class="filters" id="filters" role="group" aria-label="Filter findings by severity"></div>
+        <div class="finding-list" id="findings"></div>
+      </div>
+      <div>
+        <h3 class="field-label" style="margin-bottom:10px">Link checks</h3>
+        <div class="derived" id="derived"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appendix-section" aria-labelledby="appendix-title">
+    <div class="section-head">
+      <h2 id="appendix-title">The appendix as written</h2>
+      <p id="appendix-sub"></p>
+    </div>
+    <div class="checklist" id="checklist" aria-label="Template sections"></div>
+    <div class="appendix-grid" id="appendix-grid"></div>
+  </section>
+
+  <footer class="prov" id="prov"></footer>
+</div>
+
+<script type="application/json" id="claim-map-data">{"generated":"2026-09-15","schema":"triple-a/claim-map@1","maps":[{"schema":"triple-a/claim-map@1","example_id":"eurosys2022-isolating-at-the-hardware-limit-with-virtines","paper":{"title":"Isolating Functions at the Hardware Limit with Virtines","short_title":"Virtines","authors":["Nicholas C. Wanninger","Joshua J. Bowden","Kirtankumar Shetty","Ayush Garg","Kyle C. Hale"],"venue":"EuroSys 2022","doi":"10.1145/3492321.3519553","local_pdf":"3492321.3519553.pdf","pages":{"first":644,"last":662},"references_pages":{"first":658,"last":660},"testbed":{"text":"on tinker, an AMD EPYC 7281 (Naples; 16 cores; 2.69 GHz) machine with 32 GB DDR4 memory running stock Linux kernel version 5.9.12. [...] We used a Dell XPS 9500 with an Intel i7 10750H (Comet Lake; 6 cores) for SGX measurements. This machine has 32 GB DDR4 and runs stock Ubuntu 20.04 (kernel version 5.13.0-28). We used gcc 10.2.1 to compile Wasp (C/C++), clang 10.0.1 for our C-based virtine language extensions, and NASM v2.14 for assembly-only virtines.","section":"4.1","page":647}},"artifact":{"doi":"10.5281/zenodo.6350453","repository":"https://github.com/virtines/wasp","badges":["available","functional","reproduced"],"award":"Distinguished Artifact"},"appendix":{"form":"in-paper","standard":"EuroSys 2022 Artifact Appendix","pages":{"first":661,"last":662},"sections":[{"id":"A.1","title":"Abstract","present":true},{"id":"A.2.1","title":"How to access","present":true},{"id":"A.2.2","title":"Hardware dependencies","present":true},{"id":"A.2.3","title":"Software dependencies","present":true},{"id":"A.2.4","title":"Benchmarks","present":true},{"id":"A.3","title":"Set-up","present":true},{"id":"A.4.1","title":"Major Claims","present":true},{"id":"A.4.2","title":"Experiments","present":true},{"id":"A.5","title":"Notes on Reusability","present":true}],"access":"All code for virtines and Wasp is organized under the Virtines Github organization. This can be accessed at https://github.com/virtines. The primary repository that will be used for this Artifact is Wasp, which is at https://github.com/virtines/wasp. The DOI for our artifact is 10.5281/zenodo.6350453.","hardware":"Wasp currently supports x64 hardware, including AMD and Intel. Hardware virtualization extensions are a requirement (SVM on AMD, VT-x on Intel), so hardware from the last decade or so should work fine.","software":"The primary dependence is on a hosted hypervisor framework (namely, kvm on Linux). While early versions of Wasp ran on Hyper-V, the port of our compiler extensions and benchmarks is not yet complete, so for this artifact we focus on Linux. We also rely on the following packages and libraries: netwide assembler (nasm); curl development libraries (libcurl-dev on Debian-based distros); Clang C compiler (version 10 or newer); LLVM and development headers (llvm and llvm-dev); cmake; Virtual environments for Python3 (python3.8-venv). It is possible to run Wasp in a nested virtualization environment (as long as nested virtualization with kvm is enabled), but we recommend running on a bare-metal machine to get reasonable performance.","setup":"We recommend evaluators follow the guidance in our repo (README.md). To build Wasp, see the sections titled “Environment Setup,” “Prerequisites,” and “Building and Installing.” As described there, we recommend an environment like Cloudlab or Chameleon Cloud. We provide a Cloudlab profile and instructions for Chameleon in our README document.","workflow":{"text":"To re-run all experiments, you can simply run make artifacts.tar as described in our README. This will take roughly five minutes to run to completion and generate data and plots, which can then be found in artifacts.tar. Once the results are generated, they can be compared with the data from the paper (which can be also be found in data_example/gold/). We have also provided data we have generated on many other machines. These can also be found in data_example/*; the machine and software environment descriptions can be found in data_example/README.md.","commands":["make smoketest","make artifacts.tar"],"reference_data":"data_example/gold/"},"reusability":"If you would like to explore using embedded Wasp with your programs, we provide additional guidance in the “Embedding Wasp” section of our repo’s README. Developers can interact with the runtime library directly using our API or indirectly using our compiler extensions."},"evidence":[{"id":"F2","kind":"figure","label":"Figure 2","caption":"Lower bounds on execution context creation in cycles (measured with rdtsc).","section":"4.2","page":647,"elided":{"page":661,"quote":"Note that we see Figure 2 as a subset of the results in Figure 8, so we elide it in the artifact."}},{"id":"T1","kind":"table","label":"Table 1","caption":"Boot time breakdown for our minimal runtime environment on KVM. These are minimum latencies observed per component, measured in cycles.","section":"4.2","page":648},{"id":"F3","kind":"figure","label":"Figure 3","caption":"Latency to run a function in the three classic operating modes on x86. Note the use of a false origin to highlight relative differences.","section":"4.2","page":648},{"id":"F4","kind":"figure","label":"Figure 4","caption":"Latency for echo server startup milestones in protected mode (no paging).","section":"4.2","page":648},{"id":"F8","kind":"figure","label":"Figure 8","caption":"Creation latencies for execution contexts on modern AMD and Intel platforms, including Wasp virtines and SGX where available. Note the log scale on the horizontal axis.","section":"5.2","page":651},{"id":"F11","kind":"figure","label":"Figure 11","caption":"Latency of virtines as computational intensity increases. Note the log scale on the vertical axis.","section":"6.1","page":652},{"id":"T2","kind":"table","label":"Table 2","caption":"Comparing costs of crossing isolation boundaries.","section":"6.1","page":652},{"id":"F12","kind":"figure","label":"Figure 12","caption":"Impact of image size on start-up latency.","section":"6.2","page":652},{"id":"F13","kind":"figure","label":"Figure 13","caption":"Mean response latency (a) and harmonic mean of throughput (b) for a simple HTTP server written in C, with each request handled natively and in a virtine (with and without snapshotting).","section":"6.3","page":653},{"id":"S6.4","kind":"section","label":"§6.4 Integration with Library Code","caption":"OpenSSL AES block cipher run in virtine context; “virtines only incur a 17× slowdown relative to native execution with snapshotting.”","section":"6.4","page":653},{"id":"F14","kind":"figure","label":"Figure 14","caption":"Slowdown of JavaScript virtines relative to native. The baseline latency is 419μs.","section":"6.5","page":654},{"id":"F15","kind":"figure","label":"Figure 15","caption":"Serverless virtine performance compared to OpenWhisk’s container-based platform.","section":"7.1","page":655}],"claims":[{"id":"C1","label":"Boot components","page":661,"experiments":["E1"],"cites":["T1"],"text":"The core components of virtual context creation comprise only a few tens of thousands of cycles. We show this in experiment (E1) described in Section 4.2, whose results are shown in Table 1."},{"id":"C2","label":"Processor modes","page":661,"experiments":["E2"],"cites":["F3"],"text":"The latency to run a function in different processor modes can vary (e.g., 16-bit mode is cheaper on some microarchitectures), presenting an opportunity for optimization when building virtual contexts. We show this in experiment (E2) in Section 4.2 of the paper, whose results are depicted in Figure 3."},{"id":"C3","label":"Sub-millisecond server","page":661,"experiments":["E3"],"cites":["F4"],"text":"A runtime system that boots a basic server in a minimal execution environment can achieve response times <1ms, even without optimizations. We show this in experiment (E3) in Section 4.2 of the paper, whose results are shown in Figure 4."},{"id":"C4","label":"Hardware limit","page":661,"experiments":["E4"],"cites":["F8"],"text":"Virtual context creation latencies with Wasp approach the hardware limit of the vmrun/vmcall instruction by employing optimizations. We show this in experiment (E4) in Section 5.2 of the paper (Figure 8). Note that we see Figure 2 as a subset of the results in Figure 8, so we elide it in the artifact."},{"id":"C5","label":"Amortization","page":661,"experiments":["E5"],"cites":["F11"],"text":"Virtine creation overheads can be amortized with roughly 100μs of work. In finer-grained scenarios, snapshotting can reduce overheads significantly, pushing the amortization point down by about 10×. We show this in experiment (E5) in Section 6.1 of the paper (Figure 11)."},{"id":"C6","label":"Image size","page":661,"experiments":["E6"],"cites":["F12"],"text":"Once virtine image size reaches around 2MB, start-up latency becomes bottlenecked by memory bandwidth. We show this in experiment (E6) in Section 6.2 of the paper (Figure 12)."},{"id":"C7","label":"HTTP throughput","page":661,"experiments":["E7"],"cites":["F13"],"text":"An HTTP server using our virtine compiler extensions experiences a less than 20% drop in throughput relative to a native environment. We show this in experiment (E7) in Section 6.3 of the paper (Figure 13)."},{"id":"C8","label":"JavaScript engine","page":661,"experiments":["E8"],"cites":["F14"],"text":"Virtines can be integrated with an off-the-shelf Javascript engine, with acceptable (< 1.5×) slow-downs (∼2×). Snapshotting improves performance when environment setup in the virtual context is non-trival. We show this in experiment (E8) in Section 6.5 of the paper (Figure 14)."}],"experiments":[{"id":"E1","title":"Boot Breakdown","page":662,"evaluates":["C1"],"evidence":["T1"],"time":{"text":"1 sec.","compute_seconds":1},"description":"This experiment evaluates the various components that comprise booting a virtual context. Use this to evaluate claim (C1).","commands":["make figure1_data"],"outputs":["data/figure1_data.csv"],"expected":"The results will appear in data/figure1_data.csv. You should see that the total average cycle counts less than ∼100K cycles (ignoring the first run). The transition to protected mode (prot) and the identity mapping (id map) will be the most expensive components of the boot process."},{"id":"E2","title":"Mode latency","page":662,"evaluates":["C2"],"evidence":["F3"],"time":{"text":"5 sec.","compute_seconds":5},"description":"This experiment evaluates the time to run a recursive implementation of fib(20) in 16-bit mode, 32-bit (protected) mode, and 64-bit (long) mode. Use this to evaluate claim (C2).","commands":["make fig3.pdf"],"outputs":["fig3.pdf"],"expected":"You can see the results in fig3.pdf. In most machines the time to run the function will vary with processor modes, but on some there is little difference. The point here is that there is room for a virtine compiler to leverage hardware knowledge to optimize code generated for virtine context."},{"id":"E3","title":"Echo server","page":662,"evaluates":["C3"],"evidence":["F4"],"time":{"text":"5 sec.","compute_seconds":5},"description":"This experiment shows that with a minimal virtual exection context, an HTTP server can achieve response times <1ms. Use this to evaluate claim (C3).","commands":["make fig4.pdf"],"outputs":["fig4.pdf"],"expected":"You can see the results in fig4.pdf. You should see that the time to get an HTTP response should be somewhere between 100K and 500K cycles."},{"id":"E4","title":"Context creation","page":662,"evaluates":["C4"],"evidence":["F8"],"time":{"text":"5 sec.","compute_seconds":5},"description":"This experiment shows that Wasp can achieve start-up latencies close to the hardware limit (the vmrun/vmcall instruction on x86 hardware). Use this to evaluate claim (C4).","commands":["make fig8.pdf"],"outputs":["fig8.pdf"],"expected":"You can see the results in fig8.pdf. You should see that the “Wasp+C” and “Wasp+CA” bars appear relatively close to the vmrun bar and outperform pthreads."},{"id":"E5","title":"Virtine overheads","page":662,"evaluates":["C5"],"evidence":["F11"],"time":{"text":"30 sec.","compute_seconds":30},"description":"This experiment demonstrate how much computation is necessary to amortize virtine creation overheads. Use this to evaluate claim (C5).","commands":["make fig11.pdf"],"outputs":["fig11.pdf"],"expected":"You can see the results in fig11.pdf. You should see the bars even out in the 100μs range, indicating that 100μs of computation are necessary to amortize creation overheads. Snapshotting should significantly improve call latency for smaller image sizes."},{"id":"E6","title":"Image size impact","page":662,"evaluates":["C6"],"evidence":["F12"],"time":{"text":"3 sec.","compute_seconds":3},"description":"This experiment demonstrates the impact of image size on virtine creation latency. Use this to evaluate claim (C6).","commands":["make fig12.pdf"],"outputs":["fig12.pdf"],"expected":"You can see the results in fig12.pdf. You should see a knee in the curve somewhere around 1-2MB. This is where virtine creation is becoming memory bandwidth bound. Where exactly the knee occurs depends on the memory copy bandwidth of the machine."},{"id":"E7","title":"HTTP server","page":662,"evaluates":["C7"],"evidence":["F13"],"time":{"text":"1 min.","compute_seconds":60},"description":"This shows the latency and throughput of serving HTTP requests in a virtine (with and without snapshotting optimization) vs. native execution. Use this to evaluate claim (C7).","commands":["make fig13_lat.pdf","make fig13_tput.pdf"],"outputs":["fig13_lat.pdf","fig13_tput.pdf"],"expected":"You can see the results in fig13_lat.pdf and fig13_tput.pdf. Expect to see a little more than 2× increase in latency and 2× drop in throughput relative to native. Snapshotting may actually reduce performance on this experiment on machines with limited memory bandwidth. Most of the performance drop is caused by hypercall interactions."},{"id":"E8","title":"Javascript virtines","page":662,"evaluates":["C8"],"evidence":["F14"],"time":{"text":"3 sec.","compute_seconds":3},"description":"This shows the slowdown of launching Javascript virtines with various optimizations. Use this to evaluate claim (C8).","commands":["make fig14.pdf"],"outputs":["fig14.pdf"],"expected":"You can see the results in fig14.pdf. You should see that snapshotting has a real effect given the amount of runtime initialization that takes place in the Duktape JavaScript engine. The slowdown for virtines without optimizations (the leftmost bar) should be in the 1.5–2× range."}],"findings":[{"id":"V-1","severity":"critical","category":"contradiction","targets":["C7","E7","F13"],"summary":"The claim promises a throughput drop under 20%; the experiment tells evaluators to expect a 2× drop.","detail":"An evaluator who sees the 2× drop that E7 predicts cannot confirm C7 as written. The paper body reports 12% for the snapshotting variant only, so the claim also leaves unstated which variant it covers.","citations":[{"page":661,"quote":"experiences a less than 20% drop in throughput relative to a native environment"},{"page":662,"quote":"Expect to see a little more than 2× increase in latency and 2× drop in throughput relative to native."},{"page":653,"quote":"virtines with snapshots incur only a 12% decrease in throughput relative to the baseline"}]},{"id":"V-2","severity":"warning","category":"unsupported-claim","targets":["C5","F11"],"summary":"The “about 10×” snapshotting gain in C5 does not appear in §6.1, which reports 2.5×.","detail":"E5's expected result only asks for bars that “even out in the 100μs range”, so nothing in the workflow tests the 10× figure.","citations":[{"page":661,"quote":"pushing the amortization point down by about 10×"},{"page":652,"quote":"producing an overall speedup of 2.5× relative to virtines without snapshotting for fib(0)"}]},{"id":"V-3","severity":"warning","category":"contradiction","targets":["C8","E8","F14"],"summary":"C8 gives two slowdown bounds at once (< 1.5× and ∼2×); E8 expects 1.5–2×; Figure 14 labels the unoptimized bar 543μs against a 419μs baseline.","detail":"543/419 ≈ 1.30×, which satisfies the claim's “< 1.5×” but falls outside E8's 1.5–2× expectation. The tolerance an evaluator should apply is ambiguous.","citations":[{"page":661,"quote":"with acceptable (< 1.5×) slow-downs (∼2×)"},{"page":662,"quote":"The slowdown for virtines without optimizations (the leftmost bar) should be in the 1.5–2× range."},{"page":654,"quote":"The baseline latency is 419μs."}]},{"id":"V-4","severity":"warning","category":"coverage-gap","targets":["F15","S6.4","T2"],"summary":"Three result-bearing parts of the paper have no claim or experiment: the OpenWhisk serverless comparison (Figure 15), the OpenSSL integration (§6.4) and the isolation-cost comparison (Table 2).","detail":"Table 2 mostly quotes published numbers, so its omission is defensible; Figure 15 and the 17× OpenSSL slowdown are measured results presented as evidence in the paper.","citations":[{"page":654,"quote":"virtines only incur a 17× slowdown relative to native execution with snapshotting"}]},{"id":"V-5","severity":"warning","category":"missing-requirement","targets":["E4","F8"],"summary":"Half of Figure 8 is measured on an SGX-enabled Intel laptop, but A.2.2 lists only x64 with SVM or VT-x.","detail":"The appendix does not say whether E4 regenerates the SGX panel or what happens on hardware without SGX.","citations":[{"page":650,"quote":"We also measured these costs on a recent SGX-enabled Intel platform and observed similar behavior, as shown in the bottom half of Figure 8."}]},{"id":"V-6","severity":"note","category":"missing-expectation","targets":["C3","E3"],"summary":"C3 is stated in milliseconds; E3's pass range is stated in cycles (100K–500K), with no conversion for the evaluator's CPU.","citations":[{"page":662,"quote":"the time to get an HTTP response should be somewhere between 100K and 500K cycles"}]},{"id":"V-7","severity":"note","category":"naming","targets":["E1","T1"],"summary":"E1's make target and output are named figure1_data, but they reproduce Table 1.","citations":[{"page":662,"quote":"Run make figure1_data."}]},{"id":"V-8","severity":"note","category":"pinning","targets":[],"summary":"Toolchain versions are open-ended (“version 10 or newer”), while §4.1 records gcc 10.2.1, clang 10.0.1, NASM v2.14 and Linux 5.9.12.","citations":[{"page":661,"quote":"Clang C compiler (version 10 or newer)"}]},{"id":"V-9","severity":"strength","category":"strength","targets":["E1","E2","E3","E4","E5","E6","E7","E8"],"summary":"Every experiment names one make target, its output file and a concrete expected result, and gold data ships for comparison.","citations":[{"page":662,"quote":"they can be compared with the data from the paper (which can be also be found in data_example/gold/)"}]}],"provenance":{"source":"3492321.3519553.pdf, Appendix A (pp. 661–662) and paper body","method":"Appendix text extracted with pypdf 5.1.0 and checked against the rendered pages; links taken only from statements in the appendix.","date":"2026-09-15"},"derived":[{"code":"evidence-elided","message":"Paper results the appendix deliberately leaves out","targets":["F2"]},{"code":"evidence-unreached","message":"Paper results no experiment reproduces","targets":["T2","S6.4","F15"]}],"stats":{"claims":8,"experiments":8,"evidence_total":11,"evidence_reached":8,"evidence_elided":1,"compute_seconds":112,"human_seconds":0,"findings":{"critical":1,"warning":4,"note":3,"strength":1}}},{"schema":"triple-a/claim-map@1","example_id":"eurosys2022-safepm","paper":{"title":"SafePM: A Sanitizer for Persistent Memory","short_title":"SafePM","authors":["Kartal Kaan Bozdoğan","Dimitrios Stavrakakis","Shady Issa","Pramod Bhatotia"],"venue":"EuroSys 2022","doi":"10.1145/3492321.3519574","local_pdf":"3492321.3519574.pdf","pages":{"first":506,"last":524},"references_pages":{"first":519,"last":522},"testbed":{"text":"We conduct our experiments on a server machine, equipped with Intel(R) Xeon(R) Gold 6212U CPU with 24 cores, 192 GB (6 channels × 32 GB/DIMM) DRAM and 768 GB (6 channels × 128 GB/DIMM) Intel Optane DC DIMMs running Ubuntu 20.04.02 with Linux kernel version 5.4.0.","section":"6.1","page":515}},"artifact":{"doi":"10.5281/zenodo.6338745","repository":"https://github.com/TUM-DSE/safepm","badges":["available","functional","reproduced"],"award":"Distinguished Artifact Honorable Mention"},"appendix":{"form":"in-paper","standard":"EuroSys 2022 Artifact Appendix","pages":{"first":523,"last":524},"sections":[{"id":"A.1","title":"Abstract","present":true},{"id":"A.2.1","title":"How to access","present":true},{"id":"A.2.2","title":"Hardware dependencies","present":true},{"id":"A.2.3","title":"Software dependencies","present":true},{"id":"A.2.4","title":"Benchmarks","present":true},{"id":"A.3","title":"Set-up","present":true},{"id":"A.4.1","title":"Major Claims","present":true},{"id":"A.4.2","title":"Experiments","present":true},{"id":"A.5","title":"Notes on Reusability","present":true}],"access":"All the project source code along with instructions on how to evaluate and build the software are available in our git repository https://github.com/TUM-DSE/safepm or in the following persistent DOI for our artifact https://doi.org/10.5281/zenodo.6338745.","hardware":"To reproduce the results from the paper, the machine should preferably be equipped with a physical persistent memory module (e.g., Intel Optane DC) with at least 64 GB available space. The persistent memory module should be mounted using a DAX-enabled file system (e.g. EXT4-DAX), as also described in A.3. Additionally, we recommend running the pmemkv experiments on a machine with at least 24 cores, as they are configured to run with up to 24 threads. The testbed, used to conduct our experiments, is equipped with Intel(R) Xeon(R) Gold 6212U CPU with 24 cores and 768 GB (6 channels×128 GB/DIMM) Intel Optane DC DIMMs.","software":"1. Linux (tested in Ubuntu 20.04.3 LTS with kernel version 5.4.0) 2. Docker (tested with Docker version 20.10.7): Each experiment comes with its pre-configured Dockerfile. We provide scripts that automatically build the images containing the required software dependencies. 3. gcc and cmake (tested with gcc 9.3.0 and cmake 3.16.3): To build our unit tests. 4. Python 3.7 or newer (tested with Python 3.8.10): To execute our parsing and plotting scripts for the figures. To use SafePM in a native environment the required software dependencies are the same as those of PMDK v1.9.2 and can also be found in the respective Dockerfiles in our benchmarks’ directories.","setup":"To reproduce the results of SafePM, a machine equipped with a physical persistent memory module is required. SafePM requires a DAX-enabled file system, such as EXT4-DAX. [...] In case you do not have a machine with persistent memory, you can execute the experiments by emulating it with DRAM, e.g., with the /dev/shm/ directory. Further, you need to get the source code of SafePM. [...] Note that our automated scripts create the docker images, run the containers and carry out each experiment with the appropriate configuration.","workflow":{"text":"To execute our experiments, navigate to the directory of cloned/downloaded source code and run: $ cd safepm/artifact_evaluation. The artifact_evaluation folder is where our automated scripts are placed. We assume /mnt/pmem0/ as the directory where PM is mounted. [...] To ease the execution of the first three experiments (E1, E2 and E3), we provide a script that collectively runs all the benchmarks and their configurations: $ ./run_all.sh /mnt/pmem0. At the same level, we provide a script that parses the results of E1 and E2 and produces all the plots of the paper and places them in safepm/artifact_evaluation/plots: $ ./safepm_figures.sh","commands":["sudo mkdir /mnt/pmem0","sudo mkfs.ext4 /dev/pmem0","sudo mount -t ext4 -o dax /dev/pmem0 /mnt/pmem0","sudo chmod -R 777 /mnt/pmem0","git clone https://github.com/TUM-DSE/safepm","cd safepm/artifact_evaluation","./run_all.sh /mnt/pmem0","./safepm_figures.sh"],"reference_data":null},"reusability":"We include in SafePM a set of tests that contain deliberate memory safety violations. They are simple applications following the PM programming model using the PMDK APIs. Their source code is in the tests folder. To build and run the tests to validate the effectiveness of SafePM for these memory safety violations, in the root directory of the source code, run: $ ./test.sh. Note that the tests are not configured to run on PM by default. To test them on PM, the pool path should be modified in their source code in the pmemobj_create function call."},"evidence":[{"id":"F3","kind":"figure","label":"Figure 3","caption":"Performance overheads of persistent indices for PMDK w/ ASan, SafePM w/o ASan and SafePM versions.","section":"6.2","page":515},{"id":"F4","kind":"figure","label":"Figure 4","caption":"Performance overheads w.r.t. to native PDMK of pmemkv under different workloads and thread count.","section":"6.2","page":516},{"id":"F5","kind":"figure","label":"Figure 5","caption":"Performance overhead of SafePM’s wrappers for selected memory operations across different object sizes.","section":"6.2","page":516},{"id":"F6","kind":"figure","label":"Figure 6","caption":"Performance overheads for creating and opening pool of various sizes.","section":"6.2","page":517},{"id":"T3","kind":"table","label":"Table 3","caption":"Recovery time in milliseconds (ms).","section":"6.2","page":517},{"id":"T4","kind":"table","label":"Table 4","caption":"SafePM space overhead","section":"6.3","page":517},{"id":"T5","kind":"table","label":"Table 5","caption":"Number of RIPE attacks that always, sometimes or never succeed with different protection mechanisms.","section":"6.4","page":518},{"id":"S6.5","kind":"section","label":"§6.5 Crash Consistency","caption":"pmemcheck and memcheck run over the persistent indices and PM operations benchmarks; “neither pmemcheck nor memcheck report any error.”","section":"6.5","page":518},{"id":"F7","kind":"figure","label":"Figure 7","caption":"Performance overheads of persistent hashmap index with varying percentage of unsafe PM objects.","section":"6.6","page":518},{"id":"S6.7","kind":"section","label":"§6.7 Discovered Bugs and Anomalies","caption":"An off-by-one overflow in PMDK 1.9.2's btree example and invalid frees in the pmembench transactional operations benchmark.","section":"6.7","page":518}],"claims":[{"id":"C1","label":"Performance","page":523,"experiments":["E1","E2"],"cites":["F3","F4","F5","F6","F7"],"text":"SafePM provides comprehensive memory safety, both temporal and spatial, while incurring reasonable performance overheads. This is proven by the experiments (E1 & E2) described in Section 6.2 whose results are illustrated in Figure 3, Figure 4, Figure 5 and Figure 6. These overheads can be further reduced via SafePM’s partial coverage approach as shown in Figure 7."},{"id":"C2","label":"Efficiency","page":523,"experiments":["E3"],"cites":["T5"],"text":"SafePM offers the same memory safety guarantees for persistent memory as ASan provides for volatile memory. This is proven by experiment (E3) described in Section 6.4 whose results are reported in Table 5."},{"id":"C3","label":"Crash consistency","page":523,"experiments":["E4"],"cites":["S6.5"],"text":"SafePM preserves the crash consistency property for both the PM residing data and its memory safety metadata. This is proven by the experiment (E4) described in Section 6.5."},{"id":"C4","label":"Bug discovery","page":523,"experiments":["E5"],"cites":["S6.7"],"text":"SafePM has been used to uncover two new bugs in the PMDK software. These can be reproduced by the experiment (E5) described in Section 6.7."}],"experiments":[{"id":"E1","title":"pmembench","page":524,"evidence":["F3","F5","F6","F7"],"time":{"text":"5 human-minutes + 2 compute-hours","human_seconds":300,"compute_seconds":7200},"description":"This experiment executes the defined configurations for pmembench which include the persistent indices workloads and the basic persistent memory operations (alloc/realloc/free/pool_open/pool_create). The results of pmembench are used to produce Figure 3, Figure 5, Figure 6 and Figure 7.","commands":["./run_pmembench.sh /mnt/pmem0","./figure_3.sh","./figure_5.sh","./figure_6.sh","./figure_7.sh"],"outputs":["safepm/benchmarks/pmembench/results","artifact_evaluation/plots (.pdf and .png)"],"expected":null},{"id":"E2","title":"pmemkv","page":524,"evidence":["F4"],"time":{"text":"5 human-minutes + 6 compute-hours","human_seconds":300,"compute_seconds":21600},"description":"This experiment executes the persistent KV store (pmemkv) workloads using pmemkv-bench. The results of pmemkv are used to produce Figure 4.","commands":["./run_pmemkv.sh /mnt/pmem0","./figure_4.sh"],"outputs":["safepm/benchmarks/pmemkv/results","artifact_evaluation/plots (.pdf and .png)"],"expected":null},{"id":"E3","title":"RIPE","page":524,"evidence":["T5"],"time":{"text":"5 human-minutes + 2.5 compute-hours","human_seconds":300,"compute_seconds":9000},"description":"This experiment executes the RIPE benchmark for the different variants shown in Table 5.","commands":["./run_ripe.sh /mnt/pmem0","./table_4.sh"],"outputs":["safepm/benchmarks/ripe/results (.txt)","standard output"],"expected":"The following script prints in the standard output the RIPE benchmark results in a table format similar to Table 5 in the paper."},{"id":"E4","title":"Crash consistency check","page":524,"evidence":["S6.5"],"time":{"text":"5 human-minutes + 1.5 compute-hours","human_seconds":300,"compute_seconds":5400},"description":"This experiment runs memcheck and pmemcheck on the described configurations of Section 6.5.","commands":["./run_crash_consistency.sh /mnt/pmem0","./valgrind_summary.sh"],"outputs":["safepm/benchmarks/crash_consistency/results","standard output"],"expected":"This script prints in the standard output the valgrind summaries to prove our claims in Section 6.5."},{"id":"E5","title":"Bug reproduction","page":524,"evidence":["S6.7"],"time":{"text":"5 human-minutes + 10 compute-minutes","human_seconds":300,"compute_seconds":600},"description":"This experiment reproduces the PMDK bugs reported in Section 6.7.","commands":["./run_reproduce_bugs.sh /mnt/pmem0"],"outputs":["standard output"],"expected":"The executed script reproduces the bugs that SafePM discovered in PMDK. It reports the bugs on standard output with the appropriate error messages (error message report from ASan for the first bug and a failed assertion for an invalid free for the second one)."}],"findings":[{"id":"S-1","severity":"warning","category":"coverage-gap","targets":["T3","T4"],"summary":"Recovery time (Table 3) and space overhead (Table 4) are results in the paper that no claim or experiment names.","detail":"Uncertain: pmembench (E1) may already produce the recovery-time microbenchmark, but the appendix does not say so, and no script is listed for either table.","citations":[{"page":517,"quote":"Table 3 presents the average time of the recovery process with various log sizes"}]},{"id":"S-2","severity":"warning","category":"missing-expectation","targets":["E1","E2","E3","E4"],"summary":"No experiment states the values or tolerances an evaluator should see; [Results] only says where outputs are written.","detail":"The only quantitative reference is the paper itself, which reports ranges such as 1.68–2.00× (insert) for Figure 3.","citations":[{"page":524,"quote":"in a table format similar to Table 5 in the paper"}]},{"id":"S-3","severity":"warning","category":"paper-inconsistency","targets":["C1","F4"],"summary":"The key-value store slowdown differs between the introduction (1.20–2.62×) and §6.2 (1.20–2.55×).","citations":[{"page":507,"quote":"reasonable performance overheads, e.g., 1.20 − 2.62× slowdown for the KV store"},{"page":516,"quote":"The respective values for SafePM are 1.20-2.55×."}]},{"id":"S-4","severity":"warning","category":"unsupported-claim","targets":["C4","S6.7"],"summary":"The two bug reports that back C4 are cited as GitHub issues whose URLs were never filled in.","citations":[{"page":520,"quote":"[11] 2021. GitHub issue on the btree overflow. XXX. Accessed 05-10-2021."},{"page":520,"quote":"[12] 2021. GitHub issue on the missing abort. XXX. Accessed 05-10-2021."}]},{"id":"S-5","severity":"warning","category":"missing-requirement","targets":["E1","F6"],"summary":"Figure 6 creates pools of up to 128 GB, but the hardware requirement asks for at least 64 GB of persistent memory.","detail":"Uncertain whether E1 scales pool sizes to the available space.","citations":[{"page":517,"quote":"various sizes ranging from 256MB to 128GB"},{"page":523,"quote":"with at least 64 GB available space"}]},{"id":"S-6","severity":"note","category":"naming","targets":["E3","T5"],"summary":"The script that prints Table 5 is named table_4.sh.","citations":[{"page":524,"quote":"$ ./table_4.sh"}]},{"id":"S-7","severity":"note","category":"naming","targets":["C2"],"summary":"C2 is labelled “Efficiency”, but the section it cites is titled “Effectiveness” and measures attack prevention, not cost.","citations":[{"page":518,"quote":"6.4 Effectiveness"}]},{"id":"S-8","severity":"note","category":"scope","targets":["C3","E4"],"summary":"The crash-consistency check runs with ASan disabled, so it exercises SafePM's wrappers without the instrumentation used elsewhere.","citations":[{"page":515,"quote":"ASan is disabled due to its incompatibility with Valgrind."}]},{"id":"S-9","severity":"note","category":"security-smell","targets":[],"summary":"Set-up makes the persistent-memory mount world-writable and clones the default branch without naming the evaluated ref.","detail":"examples.json records the evaluated ref as artifact_evaluation; the appendix clone command does not check it out.","citations":[{"page":523,"quote":"$ sudo chmod -R 777 /mnt/pmem0"}]},{"id":"S-10","severity":"note","category":"missing-expectation","targets":[],"summary":"DRAM emulation via /dev/shm is offered as a fallback without saying how performance results should then be judged.","citations":[{"page":523,"quote":"you can execute the experiments by emulating it with DRAM, e.g., with the /dev/shm/ directory"}]},{"id":"S-11","severity":"strength","category":"strength","targets":["E1","E2","E3","E4","E5"],"summary":"Every experiment separates human from compute time, lists preparation, execution and result steps, and runs in a pre-configured Docker image.","citations":[{"page":524,"quote":"[5 human-minutes + 6 compute-hours]"}]}],"provenance":{"source":"3492321.3519574.pdf, Appendix A (pp. 523–524) and paper body","method":"Appendix text extracted with pypdf 5.1.0 and checked against the rendered pages; links taken only from statements in the appendix.","date":"2026-09-15"},"derived":[{"code":"no-expected-result","message":"Experiments with no stated expected result","targets":["E1","E2"]},{"code":"evidence-unreached","message":"Paper results no experiment reproduces","targets":["T3","T4"]}],"stats":{"claims":4,"experiments":5,"evidence_total":10,"evidence_reached":8,"evidence_elided":0,"compute_seconds":43800,"human_seconds":1500,"findings":{"critical":0,"warning":5,"note":5,"strength":1}}},{"schema":"triple-a/claim-map@1","example_id":"eurosys2022-vmsh","paper":{"title":"VMSH: Hypervisor-agnostic Guest Overlays for VMs","short_title":"VMSH","authors":["Jörg Thalheim","Peter Okelmann","Harshavardhan Unnibhavi","Redha Gouicem","Pramod Bhatotia"],"venue":"EuroSys 2022","doi":"10.1145/3492321.3519589","local_pdf":"3492321.3519589.pdf","pages":{"first":678,"last":696},"references_pages":{"first":691,"last":694},"testbed":{"text":"We perform our experiments on a machine with an Intel Core i9-9900K CPU with 8 cores (16 hyperthreads, 16 MiB L3 cache), 64 GiB of DDR4 memory. All disk benchmarks are run on a dedicated Intel P4600 NVMe 2TB drive. The host OS is Linux version 5.12.14. For performance related benchmarks, we use QEMU with KVM as the hypervisor and start the VM with 8 GiB of RAM and 4 vCPUs.","section":"6","page":686}},"artifact":{"doi":"10.5281/zenodo.6337102","repository":"https://github.com/Mic92/vmsh","commit":"0bf900e4869d232f665f2c77518880662f2e86a5","badges":["available","functional","reproduced"],"award":"Distinguished Artifact Honorable Mention"},"appendix":{"form":"in-paper","standard":"EuroSys 2022 Artifact Appendix","pages":{"first":695,"last":696},"sections":[{"id":"A.1","title":"Abstract","present":true},{"id":"A.2.1","title":"How to access","present":true},{"id":"A.2.2","title":"Hardware dependencies","present":true},{"id":"A.2.3","title":"Software dependencies","present":true},{"id":"A.2.4","title":"Benchmarks","present":true},{"id":"A.3","title":"Set-up","present":true},{"id":"A.4.1","title":"Major Claims","present":true},{"id":"A.4.2","title":"Experiments","present":true},{"id":"A.5","title":"Notes on Reusability","present":false}],"access":"The latest source code of VMSH can be found on github [112]. The version used during the Artifact Evaluation has been also uploaded to zenodo [113] (git sha1 0bf900e4869d232f665f2c77518880662f2e86a5). This repository also contains most of the evaluation code and graph-generation scripts with two exceptions: In the evaluation of effectiveness (Section 6.4), we forked a QEMU-based hypervisor called runq (see [55]) and extended it with tracing functionality to measure which files are used in a container. In the same repo, we also put all the scripts needed to reproduce this part of the evaluation. For the use case of the serverless debug shell in Section 6.5, we have created a separate project page [86].","hardware":"VMSH requires commodity x86-CPUs with native hardware-virtualisation. For better reproduciblity, we provide information about the hardware we used to reproduce the same results in our repository evaluation documentation [110]. For measurements we used a dedicated NVME drive that was reseted and reformatted after each run.","software":"Operating system: Linux, compiled with the CONFIG_IKHEADERS=m kernel compile option, for better performance we also optionally use the ioregionfd patch [109]. Nix [84]: For reproducibility, we use the Nix package manager to download all the build dependencies. We have fixed the package versions to ensure reproducible evaluation. Docker [29] to evaluate Experiment E7. “VM size reduction”. Python 3.7 or newer for the script to reproduce the evaluation. To test the serverless use case we also require set up vHive [119] instance.","setup":"Install nix as described on its homepage [84]. The use-case ‘serverless debug shell’ from Section 6.5 is set up by including the nix module definitions from lambda-pirate [86] into your NixOS configuration. Those modules are already applied on the machines provided by us.","workflow":{"text":"The evaluation script tests/reproduce.py runs all the experiments. This script only depends on Python and Nix as referenced in the software requirements. All other dependencies will be loaded through Nix. If the script fails at any point it can be restarted—after the restart, it will continue with the incomplete builds or experiments. Each command it runs will be printed during the evaluation along with environment variable set.","commands":["python ./tests/reproduce.py"],"reference_data":null},"reusability":null},"evidence":[{"id":"S6.1","kind":"section","label":"§6.1 Robustness","caption":"xfstests “quick” group on vmsh-blk vs. qemu-blk: “Out of the 619 tests, all succeed natively. For both qemu-blk and vmsh-blk, three tests (0.5%) fail.”","section":"6.1","page":686},{"id":"T1","kind":"table","label":"Table 1","caption":"Hypervisor and kernel support.","section":"6.2","page":686},{"id":"F5","kind":"figure","label":"Figure 5","caption":"Relative performance of vmsh-blk for the Phoronix Test Suite compared to qemu-blk.","section":"6.3","page":687},{"id":"F6","kind":"figure","label":"Figure 6","caption":"fio with different configurations featuring qemu-blk and vmsh-blk with direct IO, and file IO with qemu-9p.","section":"6.3","page":688},{"id":"F7","kind":"figure","label":"Figure 7","caption":"VMSH-console responsiveness compared to SSH.","section":"6.3","page":689},{"id":"F8","kind":"figure","label":"Figure 8","caption":"VM size reduction for the top-40 Docker images (average reduction: 60%).","section":"6.4","page":689},{"id":"S6.5-1","kind":"section","label":"§6.5 Use-case #1","caption":"Serverless debug shell: VMSH integrated into vHive to attach an interactive shell to a faulty lambda's Firecracker VM.","section":"6.5","page":690},{"id":"S6.5-2","kind":"section","label":"§6.5 Use-case #2","caption":"VM rescue system: an agent-less recovery image containing chpasswd, attached while the VM is running.","section":"6.5","page":690},{"id":"S6.5-3","kind":"section","label":"§6.5 Use-case #3","caption":"Package security scanner: checks installed packages in Alpine Linux VMs against a vulnerability database.","section":"6.5","page":690}],"claims":[{"id":"C1","label":"Generality","page":695,"experiments":["E2","E3"],"cites":["T1"],"text":"VMSH supports a wide range of KVM-based hypervisors and guest kernel versions (see Section 6.2) listed in Table 1. This claim is confirmed by the unit tests of experiments (E2) and (E3)."},{"id":"C2","label":"Performance","page":695,"experiments":["E4","E5","E6"],"cites":["F5","F6"],"text":"Our main goal is to not affect the performance of applications running in a guest to which VMSH is connected. The performance of attached tools and services is secondary, but they must be usable. We claim that attached tools running through VMSH are on average 1.5× slower (see Figure 5, Section 6.3). The VM and devices not connected to VMSH experience no slowdown (see Figure 6, Section 6.3). Our performance claims are confirmed by the benchmarks and graphs generated by the experiments (E4-6)."},{"id":"C3","label":"Functionality","page":695,"experiments":["E1","E7","E8","E9","E10"],"cites":["S6.1","F8","S6.5-1","S6.5-2","S6.5-3"],"text":"VMSH has a correct and functional implementation. We evaluate its robustness in Section 6.1 (E1), measure the potential of VMSH to reduce the size of boot images in Section 6.4 (E7) and test the use-cases from Section 6.5 in (E8-10)."}],"experiments":[{"id":"E1","title":"Robustness (xfstests)","page":696,"evidence":["S6.1"],"time":{"text":"~2h","compute_seconds":7200},"description":"Section 6.1 Robustness (xfstests): This runs xfstests and reports how many tests pass per implementation.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E2","title":"Generality, hypervisors","page":696,"evidence":["T1"],"time":{"text":"5min","compute_seconds":300},"description":"Section 6.2 Generality, hypervisors: This is a unit test from VMSH itself, that tests attaching of VMSH against the tested hypervisors.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E3","title":"Generality, kernels","page":696,"evidence":["T1"],"time":{"text":"5min","compute_seconds":300},"description":"Section 6.2 Generality, kernels: A unit test that attaches VMSH to guests with different LTS kernel versions. The guests run in QEMU.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E4","title":"Phoronix vs. qemu-blk","page":696,"evidence":["F5"],"time":{"text":"~5h","compute_seconds":18000},"description":"Figure 5: Relative performance of vmsh-blk for the Phoronix Test Suite compared to qemu-blk.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E5","title":"fio configurations","page":696,"evidence":["F6"],"time":{"text":"~2h","compute_seconds":7200},"description":"Figure 6: fio with different configurations featuring qemu-blk and vmsh-blk with direct IO, and file IO with qemu-9p.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E6","title":"Console responsiveness","page":696,"evidence":["F7"],"time":{"text":"5min","compute_seconds":300},"description":"Figure 7: VMSH-console responsiveness compared to SSH.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E7","title":"VM size reduction","page":696,"evidence":["F8"],"time":{"text":"1h with Gigabit Ethernet","compute_seconds":3600},"description":"Figure 8: VM size reduction for the top-40 Docker images (average reduction: 60%).","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E8","title":"Serverless debug shell","page":696,"evidence":["S6.5-1"],"interactive":true,"time":{"text":"2min","compute_seconds":120},"description":"Section 6.5 Use-case #1, Serverless debug shell: This usecase is executed interactively following the instruction on its project page [86].","commands":[],"outputs":[],"expected":null},{"id":"E9","title":"VM rescue system","page":696,"evidence":["S6.5-2"],"time":{"text":"1min","compute_seconds":60},"description":"Section 6.5 Use-case #2, VM rescue system: A unittest that resets the password of a guest using VMSH.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null},{"id":"E10","title":"Package security scanner","page":696,"evidence":["S6.5-3"],"time":{"text":"1min","compute_seconds":60},"description":"Section 6.5 Use-case #3, Package security scanner: A unit test that scans installed alpine packages of a virtual machine using VMSH.","commands":["python ./tests/reproduce.py"],"outputs":[],"expected":null}],"findings":[{"id":"M-1","severity":"critical","category":"contradiction","targets":["C2","E5","F6"],"summary":"“No slowdown” for devices not connected to VMSH holds only with the ioregionfd kernel patch, which the appendix calls optional.","detail":"With the default wrap_syscall implementation, §6.3 reports a 1.5× read-throughput and 6× IOPS loss on qemu-blk. An evaluator on a stock kernel will see Figure 6 contradict C2. The abstract repeats the unconditional form.","citations":[{"page":695,"quote":"The VM and devices not connected to VMSH experience no slowdown (see Figure 6, Section 6.3)."},{"page":695,"quote":"for better performance we also optionally use the ioregionfd patch [109]"},{"page":688,"quote":"Read throughput is reduced by 1.5× and IOPS by 6×."},{"page":678,"quote":"VMSH adds no overhead for the applications running in the VM"}]},{"id":"M-2","severity":"warning","category":"missing-expectation","targets":["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10"],"summary":"No experiment states an expected outcome, output location or tolerance; all ten run through one script.","detail":"For E1 the paper gives a concrete pass criterion (619 tests; the same three fail on qemu-blk and vmsh-blk) that the appendix could have restated.","citations":[{"page":686,"quote":"Out of the 619 tests, all succeed natively. For both qemu-blk and vmsh-blk, three tests (0.5%) fail."}]},{"id":"M-3","severity":"warning","category":"missing-requirement","targets":["C1","E2","T1"],"summary":"Firecracker support in Table 1 depends on disabling its seccomp filter, a step the appendix never mentions.","citations":[{"page":687,"quote":"For now, we disable the seccomp filter for Firecracker as it interferes with our system call injection."}]},{"id":"M-4","severity":"warning","category":"paper-inconsistency","targets":["E7","F8"],"summary":"§6.4 says every image shrinks by at least 50%, then says three images shrink by less than 10%.","citations":[{"page":689,"quote":"Image sizes are reduced by between 50% and 97%, on average by 60%."},{"page":689,"quote":"Only 3 of the 40 containers are reduced by less than 10%."}]},{"id":"M-5","severity":"warning","category":"dataset-drift","targets":["E7","F8"],"summary":"E7 rebuilds its dataset from the current top-40 Docker Hub images, which change over time; no frozen image list is named.","citations":[{"page":689,"quote":"We analyse the top 40 most downloaded official container images from Docker Hub [28]."}]},{"id":"M-6","severity":"warning","category":"missing-requirement","targets":["E8","S6.5-1"],"summary":"E8 is interactive and needs a vHive instance on NixOS; set-up defers to machines the authors provided.","citations":[{"page":695,"quote":"Those modules are already applied on the machines provided by us."}]},{"id":"M-7","severity":"warning","category":"destructive-step","targets":["E4","E5"],"summary":"Disk measurements reset and reformat a dedicated NVMe drive, but the appendix does not name the device or how to configure it.","citations":[{"page":695,"quote":"For measurements we used a dedicated NVME drive that was reseted and reformatted after each run."}]},{"id":"M-8","severity":"note","category":"structure","targets":[],"summary":"The appendix has no A.5 Notes on Reusability section.","citations":[]},{"id":"M-9","severity":"strength","category":"strength","targets":[],"summary":"Dependencies are pinned through Nix, the evaluated commit is recorded, and the single reproduce script resumes after a failure.","citations":[{"page":695,"quote":"If the script fails at any point it can be restarted—after the restart, it will continue with the incomplete builds or experiments."}]}],"provenance":{"source":"3492321.3519589.pdf, Appendix A (pp. 695–696) and paper body","method":"Appendix text extracted with pypdf 5.1.0 and checked against the rendered pages; links taken only from statements in the appendix.","date":"2026-09-15"},"derived":[{"code":"no-expected-result","message":"Experiments with no stated expected result","targets":["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10"]},{"code":"appendix-section-missing","message":"Template sections absent from the appendix","targets":["A.5"]}],"stats":{"claims":3,"experiments":10,"evidence_total":9,"evidence_reached":9,"evidence_elided":0,"compute_seconds":37140,"human_seconds":0,"findings":{"critical":1,"warning":6,"note":1,"strength":1}}}]}</script>
+<script>
+(function () {
+  "use strict";
+
+  var SEVERITIES = ["critical", "warning", "note", "strength"];
+  var SEV_LABEL = { critical: "Critical", warning: "Warning", note: "Note", strength: "Strength" };
+  var BADGE_LABEL = { available: "Artifacts Available", functional: "Artifacts Evaluated \u2013 Functional", reproduced: "Results Reproduced" };
+  var KIND_LABEL = { figure: "Figure", table: "Table", section: "Section" };
+  var LOG_MAX = Math.log10(36000);
+
+  var payload;
+  try {
+    payload = JSON.parse(document.getElementById("claim-map-data").textContent);
+  } catch (err) {
+    document.getElementById("paper-head").textContent =
+      "No claim-map data is embedded. Render this template with claim_map.py render.";
+    return;
+  }
+  var maps = payload.maps || [];
+  if (!maps.length) return;
+
+  var state = { index: 0, selected: null, filter: "all" };
+  var model = null;
+
+  // ---------------------------------------------------------------- helpers
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        var value = attrs[key];
+        if (value === null || value === undefined || value === false) return;
+        if (key === "class") el.className = value;
+        else if (key === "text") el.textContent = value;
+        else if (key.slice(0, 2) === "on") el.addEventListener(key.slice(2), value);
+        else el.setAttribute(key, value === true ? "" : value);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, child) {
+    if (child === null || child === undefined || child === false) return;
+    if (Array.isArray(child)) { child.forEach(function (c) { append(el, c); }); return; }
+    el.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function firstSentence(text) {
+    var m = text.match(/^.*?[.!?](?=\s+[A-Z(])/);
+    return m ? m[0] : text;
+  }
+  function fmtDuration(s) {
+    if (!s) return "\u2013";
+    s = Math.round(s);
+    if (s < 60) return s + " s";
+    if (s < 3600) { var m = Math.floor(s / 60), r = s % 60; return r ? m + " min " + r + " s" : m + " min"; }
+    var hr = Math.floor(s / 3600), mn = Math.round((s % 3600) / 60);
+    return mn ? hr + " h " + mn + " min" : hr + " h";
+  }
+  function logPct(s) {
+    if (!s) return 0;
+    return Math.max(3, Math.min(100, (Math.log10(Math.max(s, 1)) / LOG_MAX) * 100));
+  }
+  function pageRange(p) { return p.first === p.last ? "p. " + p.first : "pp. " + p.first + "\u2013" + p.last; }
+  function sevChip(sev, text) { return h("span", { class: "sev sev-" + sev, text: text || SEV_LABEL[sev] }); }
+  function worst(findings) {
+    for (var i = 0; i < SEVERITIES.length; i++) {
+      for (var j = 0; j < findings.length; j++) if (findings[j].severity === SEVERITIES[i]) return SEVERITIES[i];
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ model
+  function buildModel(map) {
+    var m = { map: map, byId: {}, type: {}, claimsOfExp: {}, expsOfEv: {}, claimsCiting: {}, findingsOf: {}, edges: [], reached: {} };
+    map.claims.forEach(function (c) { m.byId[c.id] = c; m.type[c.id] = "claim"; });
+    map.experiments.forEach(function (e) { m.byId[e.id] = e; m.type[e.id] = "experiment"; m.claimsOfExp[e.id] = []; });
+    map.evidence.forEach(function (v) { m.byId[v.id] = v; m.type[v.id] = "evidence"; m.expsOfEv[v.id] = []; m.claimsCiting[v.id] = []; });
+    map.claims.forEach(function (c) {
+      c.experiments.forEach(function (x) { m.claimsOfExp[x].push(c.id); m.edges.push({ from: c.id, to: x }); });
+      c.cites.forEach(function (v) { m.claimsCiting[v].push(c.id); });
+    });
+    map.experiments.forEach(function (e) {
+      e.evidence.forEach(function (v) { m.expsOfEv[v].push(e.id); m.reached[v] = true; m.edges.push({ from: e.id, to: v }); });
+    });
+    map.findings.forEach(function (f) {
+      (f.targets || []).forEach(function (t) { (m.findingsOf[t] = m.findingsOf[t] || []).push(f); });
+    });
+    m.edges.forEach(function (edge) {
+      var shared = map.findings.filter(function (f) {
+        return (f.severity === "critical" || f.severity === "warning") &&
+          f.targets.indexOf(edge.from) !== -1 && f.targets.indexOf(edge.to) !== -1;
+      });
+      edge.flag = worst(shared);
+    });
+    return m;
+  }
+
+  function linkedSet(id) {
+    var set = {}, edges = {};
+    function add(x) { set[x] = true; }
+    function edge(a, b) { edges[a + ">" + b] = true; }
+    var t = model.type[id];
+    add(id);
+    if (t === "claim") {
+      var c = model.byId[id];
+      c.experiments.forEach(function (x) {
+        add(x); edge(id, x);
+        model.byId[x].evidence.forEach(function (v) { add(v); edge(x, v); });
+      });
+      c.cites.forEach(add);
+    } else if (t === "experiment") {
+      model.claimsOfExp[id].forEach(function (c) { add(c); edge(c, id); });
+      model.byId[id].evidence.forEach(function (v) { add(v); edge(id, v); });
+    } else {
+      model.expsOfEv[id].forEach(function (x) {
+        add(x); edge(x, id);
+        model.claimsOfExp[x].forEach(function (c) { add(c); edge(c, x); });
+      });
+      model.claimsCiting[id].forEach(add);
+    }
+    return { nodes: set, edges: edges };
+  }
+
+  // ------------------------------------------------------------ paper tabs
+  function renderTabs() {
+    var nav = document.getElementById("papers");
+    clear(nav);
+    maps.forEach(function (map, i) {
+      var s = map.stats.findings;
+      nav.appendChild(h("button", {
+        class: "paper-tab", role: "tab", id: "tab-" + map.example_id,
+        "aria-selected": i === state.index ? "true" : "false",
+        onclick: function () { selectPaper(i, null, true); }
+      },
+        h("span", { class: "tab-title", text: map.paper.short_title }),
+        h("span", { class: "tab-meta" },
+          h("span", { text: map.paper.venue }),
+          h("span", { class: "badges", "aria-label": "ACM badges: " + map.artifact.badges.map(function (b) { return BADGE_LABEL[b] || b; }).join(", ") },
+            map.artifact.badges.map(function (b) { return h("i", { class: "badge-dot " + b, title: BADGE_LABEL[b] || b }); })),
+          h("span", { class: "tab-counts" },
+            s.critical ? sevChip("critical", s.critical + " critical") : null,
+            s.warning ? sevChip("warning", s.warning + " warning" + (s.warning > 1 ? "s" : "")) : null)
+        )
+      ));
+    });
+  }
+
+  // ------------------------------------------------------------ paper head
+  function renderHead() {
+    var map = model.map, p = map.paper, a = map.artifact, st = map.stats;
+    var el = document.getElementById("paper-head");
+    clear(el);
+
+    el.appendChild(h("div", { class: "paper-title-row" },
+      h("p", { class: "eyebrow", text: p.venue + " \u00b7 " + (a.award || "Evaluated artifact") }),
+      h("h2", { text: p.title }),
+      h("p", { class: "authors", text: p.authors.join(", ") }),
+      h("p", { class: "paper-links" },
+        h("span", null, h("b", { text: "Paper" }), h("a", { href: "https://doi.org/" + p.doi, target: "_blank", rel: "noopener", text: p.doi })),
+        h("span", null, h("b", { text: "Artifact" }), h("a", { href: "https://doi.org/" + a.doi, target: "_blank", rel: "noopener", text: a.doi })),
+        a.repository ? h("span", null, h("b", { text: "Repository" }), h("a", { href: a.repository, target: "_blank", rel: "noopener", text: a.repository.replace(/^https?:\/\//, "") })) : null,
+        a.commit ? h("span", null, h("b", { text: "Commit" }), h("span", { class: "mono", text: a.commit.slice(0, 12) })) : null
+      )
+    ));
+
+    var f = st.findings;
+    var timeText = fmtDuration(st.compute_seconds);
+    el.appendChild(h("dl", { class: "stats" },
+      h("div", null, h("dt", { text: "Claims" }), h("dd", { text: String(st.claims) })),
+      h("div", null, h("dt", { text: "Experiments" }), h("dd", { text: String(st.experiments) })),
+      h("div", null, h("dt", { text: "Results with an experiment" }),
+        h("dd", null, st.evidence_reached + " of " + st.evidence_total,
+          st.evidence_elided ? h("small", { text: "+" + st.evidence_elided + " elided" }) : null)),
+      h("div", null, h("dt", { text: "Compute time stated" }),
+        h("dd", null, timeText, st.human_seconds ? h("small", { text: "+ " + fmtDuration(st.human_seconds) + " hands-on" }) : null)),
+      h("div", null, h("dt", { text: "Findings" }),
+        h("dd", null, h("span", { class: "tab-counts" },
+          SEVERITIES.map(function (sv) { return f[sv] ? sevChip(sv, f[sv] + " " + SEV_LABEL[sv].toLowerCase()) : null; }))))
+    ));
+
+    // Page strip: the printed proceedings pages.
+    var first = p.pages.first, last = p.pages.last, n = last - first + 1;
+    var byPage = {};
+    map.evidence.forEach(function (v) { (byPage[v.page] = byPage[v.page] || []).push(v); });
+    var strip = h("div", { class: "page-strip", style: "--n:" + n, role: "list" });
+    for (var pg = first; pg <= last; pg++) {
+      var isApx = pg >= map.appendix.pages.first && pg <= map.appendix.pages.last;
+      var isRefs = p.references_pages && pg >= p.references_pages.first && pg <= p.references_pages.last;
+      var items = byPage[pg] || [];
+      var cell = h("div", {
+        class: "page-cell" + (isApx ? " appendix" : isRefs ? " refs" : ""), role: "listitem",
+        title: "p. " + pg + (isApx ? " \u2014 artifact appendix" : isRefs ? " \u2014 references" : "")
+      },
+        h("span", { class: "page-marks" }, items.map(function (v) {
+          var status = v.elided ? "elided" : model.reached[v.id] ? "reached" : "unreached";
+          return h("button", {
+            class: "mark " + status, "data-mark": v.id, "aria-pressed": "false",
+            "aria-label": v.label + ", p. " + v.page + (status === "unreached" ? ", no experiment" : status === "elided" ? ", elided" : ""),
+            title: v.label + " (p. " + v.page + ")",
+            onclick: function (id) { return function () { select(id, true); }; }(v.id)
+          });
+        })),
+        h("span", { class: "pno", text: String(pg).slice(-2) })
+      );
+      strip.appendChild(cell);
+    }
+    el.appendChild(h("div", { class: "pages" },
+      h("div", { class: "pages-head" },
+        h("span", { class: "mono", text: "p. " + first }),
+        h("span", { text: "Printed proceedings pages, with the appendix on " + pageRange(map.appendix.pages) }),
+        h("span", { class: "mono", text: "p. " + last })),
+      strip,
+      h("div", { class: "pages-key" },
+        h("span", null, h("i", { class: "key-swatch" }), "Body"),
+        h("span", null, h("i", { class: "key-swatch refs" }), "References"),
+        h("span", null, h("i", { class: "key-swatch appendix" }), "Artifact appendix"),
+        h("span", null, h("i", { class: "mark reached" }), "Result with an experiment"),
+        h("span", null, h("i", { class: "mark unreached" }), "Result without one"),
+        h("span", null, h("i", { class: "mark elided" }), "Elided"))
+    ));
+  }
+
+  // ----------------------------------------------------------------- trace
+  function flagChips(id) {
+    var list = model.findingsOf[id] || [];
+    var crit = list.filter(function (f) { return f.severity === "critical"; }).length;
+    var warn = list.filter(function (f) { return f.severity === "warning"; }).length;
+    if (!crit && !warn) return null;
+    return h("span", { class: "flags" },
+      crit ? h("span", { class: "sev sev-critical", "aria-label": crit + " critical finding" + (crit > 1 ? "s" : ""), text: "!" + (crit > 1 ? crit : "") }) : null,
+      warn ? h("span", { class: "sev sev-warning", "aria-label": warn + " warning" + (warn > 1 ? "s" : ""), text: String(warn) }) : null);
+  }
+
+  function nodeButton(id, cls, children) {
+    return h("button", {
+      class: "node " + cls, "data-node": id, "aria-pressed": "false",
+      onclick: function () { select(id, false); }
+    }, children);
+  }
+
+  function renderTrace() {
+    var map = model.map;
+    ["col-claims", "col-experiments", "col-evidence"].forEach(function (colId) {
+      var col = document.getElementById(colId);
+      while (col.children.length > 1) col.removeChild(col.lastChild);
+    });
+
+    var colC = document.getElementById("col-claims");
+    map.claims.forEach(function (c) {
+      colC.appendChild(nodeButton(c.id, "claim", [
+        h("span", { class: "node-top" }, h("span", { class: "nid", text: c.id }), h("span", { class: "nlabel", text: c.label || "" }), flagChips(c.id)),
+        h("span", { class: "nquote", text: firstSentence(c.text) })
+      ]));
+    });
+
+    var colE = document.getElementById("col-experiments");
+    map.experiments.forEach(function (e) {
+      var t = e.time || {};
+      colE.appendChild(nodeButton(e.id, "experiment", [
+        h("span", { class: "node-top" }, h("span", { class: "nid", text: e.id }), h("span", { class: "nlabel", text: e.title }), flagChips(e.id)),
+        h("span", { class: "timebar", title: "Stated time: " + t.text },
+          h("span", { class: "track" },
+            h("span", { class: "fill", style: "width:" + logPct(t.compute_seconds) + "%" })),
+          h("span", { class: "ttext", text: t.text })),
+        (!e.expected || e.interactive) ? h("span", { class: "node-foot" },
+          !e.expected ? h("span", { class: "tag missing", text: "No expected result" }) : null,
+          e.interactive ? h("span", { class: "tag", text: "Interactive" }) : null) : null
+      ]));
+    });
+
+    var colV = document.getElementById("col-evidence");
+    map.evidence.slice().sort(function (a, b) { return a.page - b.page; }).forEach(function (v) {
+      var status = v.elided ? "elided" : model.reached[v.id] ? "reached" : "unreached";
+      var flags = flagChips(v.id);
+      colV.appendChild(nodeButton(v.id, "evidence " + status, [
+        h("span", { class: "node-top" },
+          h("span", { class: "nlabel", text: v.label }),
+          flags,
+          h("span", { class: "mono npage", style: "margin-left:" + (flags ? "0" : "auto"), text: "p. " + v.page })),
+        h("span", { class: "ncaption", text: v.caption }),
+        status !== "reached" ? h("span", { class: "node-foot" },
+          status === "unreached" ? h("span", { class: "tag unreached", text: "No experiment" }) : h("span", { class: "tag", text: "Elided in artifact" })) : null
+      ]));
+    });
+  }
+
+  function drawEdges() {
+    var trace = document.getElementById("trace");
+    var svg = document.getElementById("edges");
+    if (!trace.offsetWidth) return;
+    var box = trace.getBoundingClientRect();
+    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
+    svg.setAttribute("width", box.width);
+    svg.setAttribute("height", box.height);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var linked = state.selected ? linkedSet(state.selected) : null;
+    var ns = "http://www.w3.org/2000/svg";
+    model.edges.forEach(function (edge) {
+      var a = trace.querySelector('[data-node="' + cssEscape(edge.from) + '"]');
+      var b = trace.querySelector('[data-node="' + cssEscape(edge.to) + '"]');
+      if (!a || !b) return;
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      var x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top;
+      var x2 = rb.left - box.left, y2 = rb.top + rb.height / 2 - box.top;
+      var dx = (x2 - x1) * 0.55;
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M" + x1 + "," + y1 + " C" + (x1 + dx) + "," + y1 + " " + (x2 - dx) + "," + y2 + " " + x2 + "," + y2);
+      var cls = "edge";
+      if (edge.flag) cls += " flag-" + edge.flag;
+      if (linked && linked.edges[edge.from + ">" + edge.to]) cls += " active";
+      path.setAttribute("class", cls);
+      svg.appendChild(path);
+    });
+    // Draw active edges last so they sit on top.
+    Array.prototype.slice.call(svg.querySelectorAll(".edge.active")).forEach(function (p) { svg.appendChild(p); });
+  }
+  function cssEscape(s) { return window.CSS && CSS.escape ? CSS.escape(s) : s.replace(/["\\]/g, "\\$&"); }
+
+  // ---------------------------------------------------------------- detail
+  function refChip(id) {
+    var item = model.byId[id], t = model.type[id];
+    var label = t === "evidence" ? item.label : t === "experiment" ? item.title : (item.label || "");
+    return h("button", { class: "chip", onclick: function () { select(id, true); } },
+      t !== "evidence" ? h("span", { class: "nid", text: id }) : null,
+      h("span", { text: label }),
+      t === "evidence" ? h("span", { class: "mono", style: "font-size:var(--fs-xs);color:var(--muted)", text: "p. " + item.page }) : null);
+  }
+  function field(label, body) { return h("div", { class: "field" }, h("span", { class: "field-label", text: label }), body); }
+  function miniFindings(id) {
+    var list = model.findingsOf[id] || [];
+    if (!list.length) return null;
+    return field("Findings on this item", h("div", { class: "mini-findings" }, list.map(function (f) {
+      return h("div", { class: "mini-finding" },
+        h("div", { class: "mf-head" }, sevChip(f.severity), h("span", { class: "mono", style: "font-size:var(--fs-xs);color:var(--muted)", text: f.id })),
+        h("p", { text: f.summary }));
+    })));
+  }
+  function commandsBlock(cmds) {
+    var pre = h("pre", { class: "cmd" });
+    cmds.forEach(function (c, i) {
+      if (i) pre.appendChild(document.createTextNode("\n"));
+      pre.appendChild(h("span", { class: "prompt", text: "$ " }));
+      pre.appendChild(document.createTextNode(c));
+    });
+    return pre;
+  }
+
+  function renderDetail() {
+    var el = document.getElementById("detail");
+    clear(el);
+    var id = state.selected;
+    if (!id) return;
+    var item = model.byId[id], t = model.type[id];
+
+    if (t === "claim") {
+      el.appendChild(h("div", { class: "detail-kicker" }, h("span", { class: "nid", text: id }), h("span", { text: "Major claim \u00b7 appendix p. " + item.page })));
+      if (item.label) el.appendChild(h("h3", { text: item.label }));
+      el.appendChild(h("blockquote", { class: "source-quote claim", text: item.text }));
+      el.appendChild(field("Tested by", item.experiments.length
+        ? h("div", { class: "chips" }, item.experiments.map(refChip))
+        : h("div", { class: "callout crit", text: "The claim names no experiment." })));
+      el.appendChild(field("Cites in the paper", h("div", { class: "chips" }, item.cites.map(refChip))));
+    } else if (t === "experiment") {
+      var tm = item.time || {};
+      el.appendChild(h("div", { class: "detail-kicker" },
+        h("span", { class: "nid", text: id }), h("span", { text: "Experiment \u00b7 appendix p. " + item.page }),
+        item.interactive ? h("span", { class: "tag", text: "Interactive" }) : null));
+      el.appendChild(h("h3", { text: item.title }));
+      el.appendChild(h("div", { class: "timebar" },
+        h("span", { class: "track" }, h("span", { class: "fill", style: "width:" + logPct(tm.compute_seconds) + "%" })),
+        h("span", { class: "ttext", text: tm.text })));
+      el.appendChild(h("blockquote", { class: "source-quote", text: item.description }));
+      el.appendChild(field("Run", item.commands.length ? commandsBlock(item.commands)
+        : h("div", { class: "callout muted", text: "No command given; follow the instructions the appendix points to." })));
+      if (item.outputs && item.outputs.length) {
+        el.appendChild(field("Outputs", h("div", { class: "chips" }, item.outputs.map(function (o) { return h("span", { class: "chip static mono", style: "font-size:var(--fs-xs)", text: o }); }))));
+      }
+      el.appendChild(field("Expected result", item.expected
+        ? h("blockquote", { class: "source-quote", text: item.expected })
+        : h("div", { class: "callout warn" }, h("b", { text: "Not stated." }), " The appendix gives no values or tolerances for this experiment.")));
+      var claimsOf = model.claimsOfExp[id];
+      el.appendChild(field("Supports", claimsOf.length ? h("div", { class: "chips" }, claimsOf.map(refChip))
+        : h("div", { class: "callout warn", text: "No claim relies on this experiment." })));
+      el.appendChild(field("Produces", h("div", { class: "chips" }, item.evidence.map(refChip))));
+    } else {
+      el.appendChild(h("div", { class: "detail-kicker" },
+        h("span", { text: KIND_LABEL[item.kind] + " \u00b7 \u00a7" + item.section + " \u00b7 p. " + item.page })));
+      el.appendChild(h("h3", { text: item.label }));
+      el.appendChild(h("blockquote", { class: "source-quote", text: item.caption }));
+      if (item.elided) {
+        el.appendChild(h("div", { class: "callout muted" },
+          h("b", { text: "Elided by the authors (p. " + item.elided.page + ")." }),
+          h("q", { style: "font-family:var(--serif);font-style:italic", text: item.elided.quote })));
+      } else if (!model.reached[id]) {
+        el.appendChild(h("div", { class: "callout crit" }, h("b", { text: "No experiment reproduces this result." }), " The appendix never names it."));
+      } else {
+        el.appendChild(field("Reproduced by", h("div", { class: "chips" }, model.expsOfEv[id].map(refChip))));
+      }
+      var citing = model.claimsCiting[id];
+      if (citing.length) el.appendChild(field("Cited by", h("div", { class: "chips" }, citing.map(refChip))));
+    }
+    append(el, miniFindings(id));
+  }
+
+  // -------------------------------------------------------------- findings
+  function renderFilters() {
+    var el = document.getElementById("filters");
+    clear(el);
+    var counts = model.map.stats.findings;
+    var total = model.map.findings.length;
+    [["all", "All", total]].concat(SEVERITIES.map(function (s) { return [s, SEV_LABEL[s], counts[s]]; })).forEach(function (row) {
+      if (row[0] !== "all" && !row[2]) return;
+      el.appendChild(h("button", {
+        class: "filter", "aria-pressed": state.filter === row[0] ? "true" : "false",
+        onclick: function () { state.filter = row[0]; renderFilters(); renderFindings(); }
+      }, row[1], h("span", { class: "count", text: String(row[2]) })));
+    });
+  }
+
+  function renderFindings() {
+    var el = document.getElementById("findings");
+    clear(el);
+    var order = {}; SEVERITIES.forEach(function (s, i) { order[s] = i; });
+    var list = model.map.findings.filter(function (f) { return state.filter === "all" || f.severity === state.filter; })
+      .slice().sort(function (a, b) { return order[a.severity] - order[b.severity]; });
+    if (!list.length) { el.appendChild(h("p", { class: "empty", text: "No findings at this severity." })); return; }
+    list.forEach(function (f) {
+      el.appendChild(h("article", { class: "finding" },
+        h("div", { class: "finding-head" },
+          sevChip(f.severity), h("span", { class: "fid", text: f.id }), h("span", { class: "fcat", text: f.category }),
+          f.targets.length ? h("span", { class: "chips" }, f.targets.map(function (t) {
+            return h("button", { class: "chip", onclick: function () { select(t, true, true); } }, h("span", { class: "nid", text: model.type[t] === "evidence" ? model.byId[t].label : t }));
+          })) : null),
+        h("p", { class: "finding-summary", text: f.summary }),
+        f.detail ? h("p", { class: "finding-detail", text: f.detail }) : null,
+        f.citations && f.citations.length ? h("ul", { class: "citations" }, f.citations.map(function (c) {
+          return h("li", null, h("span", { class: "cpage", text: "p. " + c.page }), h("q", { text: c.quote }));
+        })) : null
+      ));
+    });
+  }
+
+  function renderDerived() {
+    var el = document.getElementById("derived");
+    clear(el);
+    var groups = model.map.derived || [];
+    if (!groups.length) { el.appendChild(h("p", { class: "empty", text: "Every claim, experiment and result is linked." })); return; }
+    groups.forEach(function (g) {
+      el.appendChild(h("div", { class: "derived-item" },
+        h("span", { class: "dmsg", text: g.message }),
+        h("span", { class: "dcode", text: g.code + " \u00b7 " + g.targets.length }),
+        h("span", { class: "chips" }, g.targets.map(function (t) {
+          var id = t.split("\u2192")[0];
+          if (model.byId[id]) {
+            return h("button", { class: "chip", onclick: function () { select(id, true, true); } },
+              h("span", { class: "nid", text: model.type[id] === "evidence" ? model.byId[id].label : t }));
+          }
+          return h("span", { class: "chip static mono", style: "font-size:var(--fs-xs)", text: t });
+        }))
+      ));
+    });
+  }
+
+  // -------------------------------------------------------------- appendix
+  function renderAppendix() {
+    var map = model.map, apx = map.appendix;
+    document.getElementById("appendix-sub").textContent =
+      map.paper.short_title + ", " + pageRange(apx.pages) + " \u00b7 " + (apx.standard || "artifact appendix") + " \u00b7 quoted from the paper";
+
+    var list = document.getElementById("checklist");
+    clear(list);
+    (apx.sections || []).forEach(function (s) {
+      list.appendChild(h("span", { class: s.present ? "" : "absent", title: s.present ? "Present" : "Missing from the appendix" },
+        h("span", { class: "mono", text: s.id }), s.title, s.present ? null : h("span", { class: "sr-only", text: " (missing)" })));
+    });
+
+    var grid = document.getElementById("appendix-grid");
+    clear(grid);
+    function block(title, meta, bodyChildren, open) {
+      return h("details", { class: "apx-block", open: open ? true : null },
+        h("summary", null, title, meta ? h("span", { class: "mono", text: meta }) : null),
+        h("div", { class: "apx-body" }, bodyChildren));
+    }
+    var wf = apx.workflow || {};
+    grid.appendChild(block("Evaluation workflow", "A.4", [
+      wf.text ? h("p", { text: wf.text }) : null,
+      wf.commands && wf.commands.length ? commandsBlock(wf.commands) : null,
+      wf.reference_data ? h("div", { class: "callout muted" }, h("b", { text: "Reference data: " }), h("span", { class: "mono", text: wf.reference_data })) : null
+    ], true));
+    grid.appendChild(block("Hardware dependencies", "A.2.2", [h("p", { text: apx.hardware || "Not stated." })], true));
+    grid.appendChild(block("Software dependencies", "A.2.3", [h("p", { text: apx.software || "Not stated." })]));
+    grid.appendChild(block("Set-up", "A.3", [h("p", { text: apx.setup || "Not stated." })]));
+    grid.appendChild(block("How to access", "A.2.1", [h("p", { text: apx.access || "Not stated." })]));
+    grid.appendChild(block("Notes on reusability", "A.5", [apx.reusability
+      ? h("p", { text: apx.reusability })
+      : h("div", { class: "callout warn", text: "The appendix has no reusability section." })]));
+    if (map.paper.testbed) {
+      grid.appendChild(block("Testbed described in the paper", "\u00a7" + map.paper.testbed.section + " \u00b7 p. " + map.paper.testbed.page,
+        [h("p", { text: map.paper.testbed.text })]));
+    }
+  }
+
+  function renderProvenance() {
+    var el = document.getElementById("prov");
+    clear(el);
+    var pv = model.map.provenance || {};
+    el.appendChild(h("p", null, h("b", { text: "Source: " }), pv.source || "\u2013"));
+    el.appendChild(h("p", null, h("b", { text: "Method: " }), pv.method || "\u2013",
+      " Evidence lists result-bearing figures, tables and sections; design diagrams are left out."));
+    el.appendChild(h("p", { class: "mono", text: "schema " + payload.schema + " \u00b7 extracted " + (pv.date || "\u2013") + " \u00b7 rendered " + payload.generated + " by claim_map.py" }));
+  }
+
+  // ------------------------------------------------------------- selection
+  function select(id, scroll, fromFindings) {
+    if (!model.byId[id]) return;
+    state.selected = id;
+    var trace = document.getElementById("trace");
+    var linked = linkedSet(id);
+    trace.classList.add("has-selection");
+    Array.prototype.forEach.call(trace.querySelectorAll(".node"), function (n) {
+      var nid = n.getAttribute("data-node");
+      n.classList.toggle("linked", !!linked.nodes[nid]);
+      n.setAttribute("aria-pressed", nid === id ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".mark[data-mark]"), function (m) {
+      m.setAttribute("aria-pressed", m.getAttribute("data-mark") === id ? "true" : "false");
+    });
+    renderDetail();
+    drawEdges();
+    writeHash();
+    if (scroll) {
+      var target = fromFindings ? document.getElementById("trace-section") : trace.querySelector('[data-node="' + cssEscape(id) + '"]');
+      if (target) {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ block: fromFindings ? "start" : "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  function selectPaper(i, nodeId, focusTab) {
+    state.index = i;
+    state.filter = "all";
+    model = buildModel(maps[i]);
+    renderTabs();
+    renderHead();
+    renderTrace();
+    renderFilters();
+    renderFindings();
+    renderDerived();
+    renderAppendix();
+    renderProvenance();
+    var initial = nodeId && model.byId[nodeId] ? nodeId : (model.map.claims[0] || {}).id;
+    if (initial) select(initial, false); else drawEdges();
+    if (focusTab) {
+      var tab = document.getElementById("tab-" + maps[i].example_id);
+      if (tab) tab.focus();
+    }
+  }
+
+  function writeHash() {
+    try {
+      var hash = "#" + maps[state.index].example_id + (state.selected ? "/" + state.selected : "");
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    } catch (e) { /* sandboxed history */ }
+  }
+  function readHash() {
+    var raw = "";
+    try { raw = decodeURIComponent((location.hash || "").slice(1)); } catch (e) { raw = ""; }
+    var parts = raw.split("/");
+    var idx = maps.findIndex(function (m) { return m.example_id === parts[0]; });
+    return { index: idx < 0 ? 0 : idx, node: parts[1] || null };
+  }
+
+  document.getElementById("papers").addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+    ev.preventDefault();
+    var next = (state.index + (ev.key === "ArrowRight" ? 1 : maps.length - 1)) % maps.length;
+    selectPaper(next, null, true);
+  });
+
+  var start = readHash();
+  selectPaper(start.index, start.node, false);
+
+  var raf = 0;
+  function schedule() { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawEdges); }
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(document.getElementById("trace"));
+  window.addEventListener("resize", schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
+</script>

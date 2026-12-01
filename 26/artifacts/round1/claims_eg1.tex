@@ -1,0 +1,41 @@
+% claims_eg1.tex -- claim markup for:
+%   Wanninger, Bowden, Shetty, Garg, Hale.
+%   "Isolating Functions at the Hardware Limit with Virtines". EuroSys'22.
+%   doi:10.1145/3492321.3519553
+% Assumes the artifact lives at github.com/timm/xxx. Evidence ids, make targets,
+% code paths and \cite keys are illustrative stand-ins for the authors' own.
+
+\artifact{https://github.com/timm/xxx}
+
+% ---- abstract: a sentence that restates a claim is tagged with \wording
+virtines can be applied in these scenarios with only a few lines of changes
+to existing codebases and with acceptable slowdowns\wording{C6}.
+
+% ---- §1 contributions
+\item \result{K1}{Virtines: functions that run in light-weight virtualized contexts.}
+\item \result{K2}{Wasp, an embeddable Type-II micro-hypervisor (Linux, Windows).}
+\item \result{K3}{C language extensions for virtines.}
+\item \result{K4}{A cost study of virtine execution environments.}
+\item \result{K5}{Virtines fit real scenarios (OpenSSL, JavaScript) with few changes.}
+
+% ---- §4 (Table 1, Fig 3)
+\claim{C1}{K4}{boot,modes}{a hardware-virtualized context starts in microseconds,
+  NOT the hundreds of milliseconds of a Linux VM under QEMU/KVM \cite{qemu}
+  BECAUSE boot cost is the guest software, NOT the virtualization mechanism
+  UNLESS the guest boots a full OS.\code{wasp/boot/boot.S}{1-120}}
+\claim{C2}{K4}{boot,modes}{paging setup dominates boot cost, so 16-bit virtines
+  start faster than 32/64-bit ones UNLESS the function runs longer than microseconds.}
+% ---- §6 (Fig 8, 11, 12)
+\claim{C3}{K1,K2}{create}{a pooled Wasp context starts within 4\% of a bare KVM\_RUN
+  AND faster than a pthread, unlike process- or container-based isolation \cite{firecracker}.
+  \code{wasp/src/pool.cpp}{1-80}}
+\claim{C4}{K2}{intensity}{the MORE work per call, the LESS the slowdown
+  (6.6x at fib(0), 1.03x at fib(25)) BECAUSE the isolation cost is fixed per call.}
+\claim{C5}{K2}{imgsize}{start-up grows linearly with image size above ~2MB
+  BECAUSE snapshot restore is a memcpy.\code{wasp/src/snapshot.cpp}{1-60}}
+% ---- §6.3-6.5 (Fig 13, 14, 15)
+\claim{C6}{K3,K5}{http,js}{an HTTP server AND a JavaScript engine \cite{duktape} run as
+  virtines with few code changes AND acceptable slowdown (12\% HTTP throughput)
+  UNLESS each call makes many hypercalls.}
+\claim{C7}{K5}{serverless}{virtine serverless functions answer bursty loads faster
+  than OpenWhisk containers \cite{openwhisk} UNLESS containers are reused or snapshotted.}

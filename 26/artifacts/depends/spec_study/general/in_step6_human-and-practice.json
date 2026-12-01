@@ -1,0 +1,84 @@
+[
+ {
+  "stem": "human-and-practice | population | scale",
+  "approach": "human-and-practice",
+  "papers": [
+   "developer_reactions_to_protestware_in_o",
+   "group_versus_individual_review_requests",
+   "hoareprompt_structural_reasoning_abo"
+  ],
+  "areas": [
+   "human",
+   "formal"
+  ],
+  "directions": {
+   "asserted": {
+    "papers": 1,
+    "n": 1
+   },
+   "parity": {
+    "papers": 1,
+    "n": 1
+   },
+   "less": {
+    "papers": 1,
+    "n": 1
+   }
+  },
+  "instances": [
+   {
+    "id": "human/developer_reactions_to_protestware_in_o:111",
+    "area": "human",
+    "technique": "artifact-corpus",
+    "dir": "asserted",
+    "measure": "popularity",
+    "object": "projects",
+    "raw": "popularity(dependents, Colors) ? vs Uaparser",
+    "loci": "§4.3 p16 l42-44",
+    "gloss": "\"compared to the ua-parser, ... the repositories affected by the protestware are relatively popular\"; the medians quoted as evidence are below ua-parser's for commits and stars",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": []
+   },
+   {
+    "id": "human/group_versus_individual_review_requests:43",
+    "area": "human",
+    "technique": "existing-practice",
+    "dir": "parity",
+    "measure": "reviewers",
+    "object": "reviews",
+    "raw": "reviewers(revision, completed, GroupReview) ≈ 1× vs Individual",
+    "loci": "§4.2.1 p7 l53-55",
+    "gloss": "mean 1.16 completed reviews for both; Mann-Whitney p = 1; reviewer count does not explain the group effect -- SPECFAIL:STATISTICS",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": []
+   },
+   {
+    "id": "formal/hoareprompt_structural_reasoning_abo:208",
+    "area": "formal",
+    "technique": "artifact-corpus",
+    "dir": "less",
+    "measure": "count",
+    "object": "datasets",
+    "raw": "count(dataset, correctness-classification, pairs, CoCoClaNeL) decreasing-in rating",
+    "loci": "fig10 p14 l35-40 c2 p15 l23-27 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     "solvers(problem) decreasing-in rating → submissions(sampled) decreasing-in rating → count(dataset, correctness-classification, pairs) decreasing-in rating"
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": []
+   }
+  ]
+ }
+]

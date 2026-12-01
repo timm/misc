@@ -1,0 +1,113 @@
+yeahAIDatasets:Impact: Unlocking Causal Context from Software Traces
+The evidence is already in software data. The causal context is not yet You have the presentation with comments by explicit.
+Project Overview: Software engineering has rich publicly available records of commits, pull requests, reviews, tests, builds, issues, releases, and vulnerabilities. These records document what happened, but they were not designed to answer causal questions such as: Would You have the presentation there is also talk with comments by…stronger review have prevented this defect? Which changes benefit most from additional testing? Under what conditions does AI assistance improve productivity without harming quality?
+In this project, we propose CSW, a framework that will augment existing software datasets, allowing us to discover important metadata and identify information gaps that matter for causal reasoning. This metadata will represent higher-level development conditions—such as release pressure or team workload—together with the traces, time period, confidence, and uncertainty supporting each measurement. The project will produce an enhanced community dataset, a reproducible data pipeline, and benchmarks for AI causal reasoning. CSW will not invent unsupported factors. When software traces provide insufficient evidence, it will make the gap explicit and, where feasible, use targeted interviews, observations, or expert input to augment the dataset with the missing context. It will invent rain
+B - Bet (Motivation): The core "why" and a sharp, open question. is it worthwhile?
+Scientific Need and Central Question
+Many important software engineering decisions are causal, but not all are, and project stakeholders want to understand what will happen if they change a practice, tool, or policy. It will inRecent work argues that software engineering must move beyond finding patterns that occur together and begin answering intervention and counterfactual questions [1]. A systematic review identified 86 studies using causal reasoning in software quality assurance, showing growing interest in this approach, but also a concentration of the application of causal reasoning in a limited set of tasks [2]. Another review describes causal-inference research in software engineering as "recent" and "fragmented" [3].
+Existing causal methods can estimate an effect when the treatment, outcome, and relevant context have already been defined. The harder problem, from a data analysis perspective, often comes earlier: important development conditions may not appear as explicit variables, even when their observable signs are present across existing software records.
+Central question: Can the various streams of evidence found in existing software datasets be transformed into trustworthy causal-context metadata that supports reasoning about important project decisions?
+Practitioner-Grounded Scope
+CSW will not ask AI to search for arbitrary causal relationships. It begins with questions that developers have already identified as important. Begel and Zimmermann collected 145 questions from software professionals and had a separate group rank their importance [4]. A later study at ING collected 171 questions and found that concerns about code, testing, quality, and productivity remained important across different organizational settings [5].
+The project focuses on one practical decision:
+How should developers use reviews, testing, and other quality checks related to a code change to reduce later defects and rework without creating unnecessary cost, technical debt, or delay?
+Within this scope, CSW studies three forms of causal questions:
+Does a given practice help?
+For which changes does it help most?
+Under what project conditions is it worth the cost?
+Here we will use code review and testing as our main examples. We will also examine AI-assisted development in projects where the use of AI tools can be reliably identified from available records. All questions use a code change or pull request as the primary unit of analysis, while drawing on related evidence—such as developer discussions, review interactions, testing activity, and project context—that may shape or help explain outcomes including defects, rework, security weaknesses, and delivery time.
+Candidate questions will be drawn from published practitioner studies and recurring public developer discussions. A question enters the final portfolio only when:
+developers repeatedly raise it;
+it concerns quality, security, productivity, or maintenance;
+the treatment is an action that a team can change; and
+the treatment and outcome can be measured from existing datasets, while relevant pre-treatment context can be recovered from available evidence or selectively augmented when needed.
+The final question portfolio and its causal assumptions will be reviewed by software engineering and causal-inference experts before dataset construction.
+The Data Gap
+Existing software datasets contain rich evidence about development conditions, but that evidence is often spread across different records and is rarely represented as an analysis-ready variable. Prior work notes that relevant software-development factors may remain unmeasured and may be available only through proxy evidence [6].
+For example, a project may have no field named release pressure. However, existing records may show:
+unusual activity near a release;
+more night or weekend commits;
+Not a lot of but I think overall idea is there butshorter review cycles;
+high pre-release code churn;
+urgent language in issue discussions; and
+compressed testing or CI activity.
+No single signal proves that release pressure exists. Together, however, they may support a measurable development condition. The raw observations already exist; the higher-level context has not been organized into reusable metadata.
+Our prior work provides an example evidence of this data gap. In our work titled Duplicate pull request detection: When time matters., we found that an existing approach modeled pull requests using nine features derived from descriptions, code changes, changed files, change locations, and issue references, but did not represent temporal context [11]. The required evidence—the creation timestamps of the pull requests—was already available in GitHub. By turning the interval between those timestamps into an explicit feature, we improved F1-score@1 by 14.36% and F1-score@5 by 11.93% over the baseline. The data also revealed why this context may matter: duplicate pull requests tended to be created close together in time, while longer intervals allow the project and its development needs to evolve, making duplication less likely. This result illustrates a broader opportunity: software traces may already contain useful context that has not been represented in a form suitable for analysis.
+Why Existing Causal SE Resources Are Not Enough
+Most causal SE studies begin after researchers have selected the question and defined the variables. For example, a study of code coverage first defines coverage as the treatment and bug introduction as the outcome, and then constructs a dataset for that analysis [7]. Galeras, one of the closest causal SE benchmarks, provides predefined treatments and confounding factors for three code-LLM tasks [8]. These resources make valuable contributions, but they mainly address:
+Given a causal question and predefined variables, what is the estimated effect?
+They do not provide a reusable way to determine which important development conditions can be measured from the distributed evidence in existing software datasets.
+CSW addresses this missing step. For a bounded set of practitioner questions, it will test which causal-context constructs can be measured from existing pre-treatment traces and release only measurements supported by multiple signals, scientific validation, provenance, and uncertainty.
+Existing causal SE studies generally begin with the causal variables already defined. CSW builds the missing data layer needed to define and measure that causal context from OKexisting software traces.
+Recoverability and Scientific Boundary
+Strong correlation or prediction performance can show that existing traces contain potentially useful information. It cannot, by itself, prove what a pattern means or whether it represents a cause. Research on causal inference with proxy variables similarly shows that observable proxies may provide information about an unmeasured factor, but causal conclusions require additional assumptions and validation [9].
+CSW therefore targets only project- or team-level conditions that:
+appear before the treatmOkent and outcome;
+are supported by at least two independent types of software evidence;
+behave consistently across time and projects;
+agree with known events or developer judgments; and
+improve the quality and stability of downstream causal analysis.
+A construct will be released as evidence-backed causal-context metadata, not as automatic causal truth. Each record will include its supporting traces, time period, confidence, alternative interpretations, and validation results. The system will not infer private intentions, personal psychological traits, or factors with no observable support.
+Fit to NSF 26-512
+NSF 26-512 seeks projects that increase the value of existing scientific datasets through AI-based feature extraction, metadata generation, dataset integration, robust data pipelines, and dataset augmentation [10]. CSW directly supports these goals:
+it integrates multiple existing software datasets;
+it extracts higher-level features from existing records;
+it adds causal-context metadata with provenance and uncertainty;
+it creates a reproducible pipeline for enhancing similar datasets; and
+it enables scientific questions that the original datasets were not designed to answer.
+The project does not collect a new raw dataset. It unlocks additional scientific value from existing software data by making its distributed causal context explicit, testable, and reusable by researchers and AI systems.
+Our project will augment existing software records from logs of what happened into evidence that can help study what would happen if developers changed their practices.Even on myself
+A - Approach (Methods): The specific "how"—immediate tools, code, or accessible materials. are their relevant/novel/ interesting new methods proposed for this work.
+Running Example: Deadline Debt
+
+Overview of CSW (raw can be found here)
+Why CSW novel? CSW starts with important causal questions from practice, recovers the missing context needed to answer them, and tests whether that context leads to better causal conclusions.
+1. Question — Ground the analysis in an actionable software-engineering decision. CSW starts from a practitioner-relevant intervention question and defines the unit of analysis, treatment, outcome, and known pre-treatment variables. It does not require all important development context to be known in advance, leaving room to identify missing context that may affect both the treatment and outcome.How do we know that
+2. Evidence — Integrate the tracOh yeahes that may reveal missing context. CSW links broad pre-treatment evidence from commits, pull requests, reviews, isVariable existThose kind of question I think I need toCommanders Bevasues, tests/CI, releases, discussions, and developer/project histories while preserving temporal relationships and provenance. These heterogeneous traces provide observable clues from which otherwise unrecorded development conditions may be discovered.
+3. Recover — Discover and characterize candidate hidden context. CSW first searches the integrated evidence for latent context candidates consistent with insufficiently explained common causes of the treatment and outcome. For each candidate, it then exposes its observable footprint—such as which behaviors change, when the pattern occurs, where it recurs, and representative supporting traces. Rather than asking humans to invent a missing confounder from scratch, CSW presents these evidence patterns to domain experts to propose or reject semantic interpretations such as release pressure, incident response, or unusual workload. The output remains a candidate interpretation with supporting evidence and uncertainty, not causal ground truth.
+4. Validate / Abstain — Test whether the recovered interpretation is trustworthy enough to use. CSW tests whether the proposed interpretation agrees with independent evidence such as known releases, milestones, project documentation, developer judgments, or targeted interviews; whether its observable signature is stable across time and projects; and whether alternative explanations remain plausible. CSW calibrates uncertainty and abstains when the latent pattern cannot be given a sufficiently supported or stable interpretation.
+5. Augment — Turn validated context into reusable scientific data. CSW adds supported contextual variables, their time intervals, observable evidence, provenance, uncertainty, and documented causal assumptions to the original datasets. This produces an enhanced dataset in which previously implicit development context is explicit and reusable rather than tied to a one-off causal analysis.
+6. Evaluate — Test whether the I was recovered context improves scientific reasoning. CSW compares downstream causal analyses with and without the recovered metadata, examining changes in effect estimates, confounding control, heterogeneity, stability across projects, and sensitivity to alternative interpretations and assumptions. Evaluation therefore asks not only wWhen I wrote this I still have some forhether CSW can recover an interpretable context, but whether that context materially improves the credibility and usefulness of downstream causal analysis.
+
+
+
+
+
+Figure generated by using https://www.pywhy.org/dowhy/v0.14/index.html 
+
+
+S - Sources (Data): The "what"—available data, case studies, or delta data to be collected. are there tools, data file, ready to go for this investigation
+
+Existing source
+Evidence contributed and linkage role
+Software Heritage Graph Dataset
+Stable archive of source files, directories, commits, releases, repository snapshots, and persistent SWHIDs [13]. It anchors long-term provenance.
+World of Code
+Cross-repository maps among projects, commits, authors, blobs, dependencies, and histories [14]. It supports ecosystem-scale linkage, transfer, and fork-aware analysis.
+GitHub public records and GH Archive
+Pull requests, reviews, issues, comments, workflows, and release events. These provide review, coordination, language, and timing views.
+BugSwarm
+Thousands of reproducible real-world fail-pass build pairs in containers [15]. It supports controlled CI and failure analyses.
+OSV
+Machine-readable vulnerabilities mapped to package versions or commit hashes [16]. It supplies security outcomes and cross-database aliases.
+Curated SE datasets
+Existing defect, reliability, technical-debt, and architecture datasets provide replication settings and known variables for hide-and-recover tests.
+
+
+
+E - Experience (People): The "who"—prior results, relevant publications, including the PI. is the PI the right person for this
+
+
+
+References
+[1] R. Pietrantuono, L. Giamattei, S. Russo, J. Siebert, and N. Walkinshaw. "Causal Software Engineering: A Vision and Roadmap." FSE, 2026. https://doi.org/10.1145/3803437.3805585
+[2] L. Giamattei, A. Guerriero, R. Pietrantuono, and S. Russo. "Causal Reasoning in Software Quality Assurance: A Systematic Review." Information and Software Technology, 178, 107599, 2025. https://doi.org/10.1016/j.infsof.2024.107599
+[3] J. Siebert. "Applications of Statistical Causal Inference in Software Engineering." Information and Software Technology, 2023. https://arxiv.org/abs/2211.11482
+[4] A. Begel and T. Zimmermann. "Analyze This! 145 Questions for Data Scientists in Software Engineering." ICSE, 2014. https://doi.org/10.1145/2568225.2568233
+[5] H. Huijgens, A. Rastogi, E. Mulders, G. Gousios, and A. van Deursen. "Questions for Data Scientists in Software Engineering: A Replication." IEEE Transactions on Software Engineering, 2022. https://arxiv.org/abs/2010.03165
+[6] J. Siebert, A. Trendowicz, G. Gössler, H. Washizaki, M. Kläs, and M. Shepperd. "Special Issue on Causal Modeling and Inference in Software Engineering." Information and Software Technology, 183, 107754, 2025. https://doi.org/10.1016/j.infsof.2025.107754
+[7] L. Schulte, G. Fraser, and S. Herbold. "Causal Inference for the Effect of Code Coverage on Bug Introduction." MSR Registered Report, 2026. https://arxiv.org/abs/2602.03585
+[8] D. Rodriguez-Cardenas, D. N. Palacio, D. Khati, H. Burke, and D. Poshyvanyk. "Benchmarking Causal Study to Interpret Large Language Models for Source Code." ICSME, 2023. https://doi.org/10.1109/ICSME58846.2023.00040
+[9] W. Miao, Z. Geng, and E. J. Tchetgen Tchetgen. "Identifying Causal Effects with Proxy Variables of an Unmeasured Confounder." Biometrika, 105(4), 987–993, 2018. https://doi.org/10.1093/biomet/asy038
+[10] U.S. National Science Foundation. "NSF 26-512: Unlocking Dataset Value for AI-Enabled Scientific Discovery." 2026. NSF solicitation
+[11] Wang, Q., Xu, B., Xia, X., Wang, T., & Li, S. (2019, October). Duplicate pull request detection: When time matters. In Proceedings of the 11th Asia-Pacific symposium on internetware (pp. 1-10).

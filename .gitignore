@@ -45,3 +45,8 @@ Sessionx.vim
 tags
 # Persistent undo
 [._]*.un~
+
+# personal travel receipts; other authors papers: keep off the public repo
+26/dagstuhl/
+26/artifacts/depends/pdfs/
+26/spetex/

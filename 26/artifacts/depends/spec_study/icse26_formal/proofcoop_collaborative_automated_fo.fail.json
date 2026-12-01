@@ -1,0 +1,60 @@
+{
+  "paper": "proofcoop_collaborative_automated_fo",
+  "kind": "deductive verification, multi-model Coq proof synthesis",
+  "n_claims": 107,
+  "n_expressible_clean": 102,
+  "fails": [
+    {
+      "claim": "Union tactic prediction theoretically subsumes every individual model's search: any single-model proof is made of tactics the combined search also tries",
+      "locus": "p1330 l55-63 c2",
+      "class": "OTHER",
+      "nearest_dsl": "subsumption(proof-synthesis, coq, collaboration, proofs, single-model, ProofCoop[union]) = theoretical @ §3.1.1 p1330 l55-63 c2 -- \"a proof found by any one of the models in its own search will be made up of tactics that the combined approach will also try\" -- SPECFAIL:OTHER",
+      "what_is_missing": "The claim is set containment between two systems' result sets (proofs(union) ⊇ proofs(any single model)), argued analytically; no relation states containment, and ≥ on counts would be weaker than what is claimed.",
+      "proposal": "Add a relation subsumes / ⊇ between two mexprs over result sets (e.g. proofs(X) ⊇ proofs(Y)), with a `by=argument|measured` marker for analytical versus empirical support."
+    },
+    {
+      "claim": "ProofCoop does not in fact prove all theorems of the Diva combination; the two are complementary",
+      "locus": "p1334 l41-49 c2",
+      "class": "OTHER",
+      "nearest_dsl": "! subsumption(proof-synthesis, coq, collaboration, proofs, diva, ProofCoop[union]) = partial vs Diva @ §4.3 p1334 l41-49 c2 -- \"ProofCoop does not in fact prove all of the theorems in that combination ... can be complimentary\"; how many are missed is not given -- SPECFAIL:OTHER",
+      "what_is_missing": "A negated containment (proofs(ProofCoop) ⊉ proofs(Diva)) and the resulting overlap/complementarity of two result sets has no relation; only the union count (4,091) can be written.",
+      "proposal": "With a ⊇ relation, allow its negation and an overlap measure (only-in(X, Y) count) so complementarity of two tools' solved sets is a first-class statement."
+    },
+    {
+      "claim": "Theoretically union tactic prediction should subsume all search paths subgoal sharing contributes, yet combining them proves 24.7% more",
+      "locus": "p1336 l42-50 c1",
+      "class": "OTHER",
+      "nearest_dsl": "subsumption(proof-synthesis, coq, test500, algorithmic, paths, sharing, pop=Test500, ProofCoop[union]) = theoretical @ p1336 l42-46 c1 -- \"theoretically, union tactic prediction should subsume all search paths that subgoal sharing would contribute\"; the 187 vs 150 result shows it does not in practice -- SPECFAIL:OTHER",
+      "what_is_missing": "Containment between two configurations' search-path sets, stated as theory and contradicted by a count, cannot be written as a relation between the two configurations.",
+      "proposal": "Same ⊇ relation between mexprs, so the theoretical line and its `!` empirical counter-line can sit together."
+    },
+    {
+      "claim": "A model trained on all CoqGym training projects does not subsume models trained on individual projects",
+      "locus": "p1337 l21-24 c2",
+      "class": "OTHER",
+      "nearest_dsl": "subsumption(proof-synthesis, coq, training-data, all-projects, Proverbot9001) = partial vs Proverbot9001[per-project] @ §5 p1337 l21-24 c2 -- \"a model trained on all CoqGym training projects does not subsume models trained on individual projects, and when the individual projects' models collaborate, they perform even better\"; no numbers -- SPECFAIL:OTHER",
+      "what_is_missing": "Non-containment of solved sets between two model variants has no relation; a word value 'partial' on an invented measure only gestures at it.",
+      "proposal": "Same ⊇ relation with negation (⊉) over result sets of two subjects."
+    },
+    {
+      "claim": "The best individual model proves only 2,604 (21.8%) of test theorems",
+      "locus": "p1327 l26-27 c1; fig5 p1334 l8 c2",
+      "class": "NO-SUBJECT",
+      "nearest_dsl": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, Proverbot9001[best]) = 2604 theorems @ abstract p1327 l26-27 c1 fig5 p1334 l8 c2 p1334 l33-35 c2 -- \"the best individual model\"; which of the five it is on the full test set is never said -- SPECFAIL:NO-SUBJECT",
+      "what_is_missing": "The subject is an argmax over five named component models whose identity the paper does not give; max{...} exists only as a vs ref, so the evidence line under a `vs max{…}` parent needs an invented config [best] and the checker's rule 5 does not accept it as the comparator.",
+      "proposal": "Allow max{A, B, …} (and min{…}) as a statement subject, and let rule 5 accept a child whose subject is max{…} or any member of the parent's max{…} comparator."
+    }
+  ],
+  "checker_warnings": [
+    "proofcoop_collaborative_automated_fo.dsl:87: system changes from ProofCoop to Proverbot9001"
+  ],
+  "new_measures_used": ["collaboration", "approaches", "proofs", "subsumption", "tradeoff", "dominance", "completeness", "theorems", "improvement", "steps", "nodes", "latency", "size", "scalability", "overhead", "time", "contribution", "diversity", "baseline", "applicability", "leakage", "gpu", "api", "availability", "effort", "failures"],
+  "new_verbs_wanted": [],
+  "v11_used": {"stat": 4, "set_subject": 3, "variadic_vs": 2, "family": 11, "pop": 4, "n": 0, "ns": 0, "coded": 0, "new_verb": 2, "new_relation": 1},
+  "v12_used": {"member_child": 2, "condition_vs": 1, "kofn": 0, "shown": 1, "key_subject": 71, "independent_of": 1, "novel": 1, "stat_new": 4},
+  "v13_used": {"hedge": 7, "cite_ref": 2, "best_of": 10, "mexpr_value": 1, "peaks_at": 0, "defines": 1, "cite_or_oracle": 4, "stat_v13": 0, "ordinal": 7, "goal_vs": 1},
+  "because": 14,
+  "unless": 6,
+  "assume": 3,
+  "notes": "v1.3 carries the paper: best-of max{} fits every 'more than the best individual model' comparison, pop=/set subjects fit test-set and combination claims, saturating-in/decreasing-in fit RQ3; the only gap is set containment (subsume/complementary, 4 claims) plus the unnamed best model as subject. Seven ! lines record paper-internal problems: the stack predictor is claimed (intro, findings) to beat Diva but proves 2,670 < 3,287; union is called an 'upper bound' though union+sharing (187 vs 150) and the all6 Diva (4,091) beat it; RQ3's 'improvement decreases with more models' does not hold for union (1.21, 1.16, 1.21, 1.24); abstract 27.5% vs §4.2 27.6%; prior-tool percentages fit a ~12,160 denominator not 11,911. 'Significantly' is used with no statistical test anywhere; 9.93e13 needs a 14-digit literal since numbers only take K/M."
+}

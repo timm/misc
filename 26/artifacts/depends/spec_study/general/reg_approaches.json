@@ -1,0 +1,7 @@
+{"note":"Second genus step: technique class -> broad approach, by the engine that does the work in these 40 papers.",
+ "approaches":{
+  "commercial-llm":"learning-based","llm-as-judge":"learning-based","llm-agent":"learning-based","llm-prompting":"learning-based","llm-confidence":"learning-based","llm-fine-tuning":"learning-based","model-editing":"learning-based","probing":"learning-based","proof-synthesis":"learning-based","translation":"learning-based","deobfuscation":"learning-based","test-generation":"learning-based","spec-inference":"learning-based","learned-ranking":"learning-based",
+  "greybox-fuzzing":"dynamic-testing","simulation-testing":"dynamic-testing","mutation-testing":"dynamic-testing","test-based-validation":"dynamic-testing",
+  "sat-solving":"analysis-and-verification","bounded-model-checking":"analysis-and-verification","symbolic-execution":"analysis-and-verification","runtime-verification":"analysis-and-verification","static-analysis":"analysis-and-verification","interactive-debugging":"analysis-and-verification",
+  "existing-practice":"human-and-practice","psychometric-instrument":"human-and-practice","artifact-corpus":"human-and-practice",
+  "none":"none"}}

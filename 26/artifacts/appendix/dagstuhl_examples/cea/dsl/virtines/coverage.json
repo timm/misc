@@ -1,0 +1,34 @@
+{
+  "paper_id": "eurosys2022-isolating-at-the-hardware-limit-with-virtines",
+  "policy": "Pair relation is decided on the A.4.1 claim-text atoms; A.4.2 experiment-expectation atoms (locus En) change the relation only where they disagree in value with a bob atom on the same measure/subject pair (C7, C8).",
+  "pairs": [
+    {"claim1": "C1", "bob": "C1", "relation": "⊨", "direction": "bob⊨claim1", "reason": "bob's latency(minimal-runtime) < 30K cycles | sum-of-component-minima and the Table 1 rows (28109, 3217) entail claim1's vague latency(minimal-runtime) = \"a few tens of thousands\" cycles; E1's <100K mean-total is also entailed."},
+    {"claim1": "C2", "bob": "C2", "relation": "⊨", "direction": "bob⊨claim1", "reason": "bob's latency(vs(16-bit mode, 64-bit mode)) ≈ -10K cycles | machine=tinker is one instance of claim1's latency(vs(16-bit mode, 32-bit mode, 64-bit mode)) < 0% | machine=\"some microarchitectures\"; E2's \"little difference on some machines\" atom is stated by neither body nor bob."},
+    {"claim1": "C3", "bob": "C3", "relation": "⊨", "direction": "bob⊨claim1", "reason": "bob's latency(echo-server) < 300 µs entails claim1's latency(echo-server) < 1 ms; E3's [100K, 500K] cycles (37–186 µs at 2.69 GHz) is consistent with both and tighter than bob."},
+    {"claim1": "C4", "bob": "C4", "relation": "⊨", "direction": "bob⊨claim1", "reason": "bob's latency(vs(Wasp+CA, vmrun)) ≤ +4% tightens claim1's vague latency(vs(Wasp+CA, vmrun)) = \"relatively close\"; bob's latency(vs(Wasp+C, Linux pthread)) < 0% matches claim1's pthread atoms; claim1's Wasp+C-vs-vmrun atom is covered only by inference."},
+    {"claim1": "C5", "bob": "C5", "relation": "⊭", "direction": "-", "reason": "amortization-work ≈ 100 µs is ≡ (bob attaches it to virtine+snap-fib); but claim1's amortization-work(vs(virtine+snap-fib, virtine-fib)) ≈ 0.1× (\"about 10×\") is an atom bob never states, and the closest body atom speedup(vs(virtine+snap-fib, virtine-fib)) = 2.5× | n=0 disagrees in magnitude."},
+    {"claim1": "C6", "bob": "C6", "relation": "⊭", "direction": "-", "reason": "bob's throughput(vs(virtine-halt, memcpy)) ≈ 0% | image-size=16MB is one point of claim1's ≈ 0% | image-size≥2MB, but claim1's knee-image-size(virtine-halt) ≈ 2 MB (and E6's [1,2] MB) is an atom the body never states; bob adds 2.3 ms and 6.7 GB/s the appendix never states."},
+    {"claim1": "C7", "bob": "C7", "relation": "⊭", "direction": "-", "reason": "bob's throughput(vs(virtine+snap-http, native-http)) = -12% entails claim1's throughput(vs(virtine-http, native-http)) > -20% (claim1 drops the snapshots=on condition), but E7's throughput(vs(virtine-http, native-http)) ≈ -50% (\"2× drop\") conflicts with -12% on the same measure/subject."},
+    {"claim1": "C8", "bob": "C9", "relation": "⊭", "direction": "-", "reason": "bob's derived slowdown(vs(virtine-js, native-js)) = 1.30× satisfies claim1's < 1.5× but conflicts with claim1's ≈ 2× and E8's ∈ [1.5, 2]×; claim1's latency(vs(virtine+snap-js, virtine-js)) < 0% is entailed by bob's overhead ≈ -50%."}
+  ],
+  "claim1_only": [],
+  "bob_only": ["C8", "C10"],
+  "vague_atoms": [
+    {"source": "claim1", "claim": "C1", "atom": "latency(minimal-runtime) = \"a few tens of thousands\" cycles"},
+    {"source": "claim1", "claim": "C1", "atom": "latency(minimal-runtime) = \"most expensive components\" | component∈{Paging identity mapping, Protected transition}"},
+    {"source": "claim1", "claim": "C2", "atom": "latency(vs(16-bit mode, 32-bit mode, 64-bit mode)) < 0% | machine=\"some microarchitectures\""},
+    {"source": "claim1", "claim": "C2", "atom": "latency(vs(16-bit mode, 32-bit mode, 64-bit mode)) ≈ 0% | machine=\"some machines\", value=\"little difference\""},
+    {"source": "claim1", "claim": "C4", "atom": "latency(vs(Wasp+C, vmrun)) = \"relatively close\""},
+    {"source": "claim1", "claim": "C4", "atom": "latency(vs(Wasp+CA, vmrun)) = \"relatively close\""},
+    {"source": "claim1", "claim": "C5", "atom": "latency(vs(virtine+snap-fib, virtine-fib)) < 0% | image-size=small, value=\"significantly\""},
+    {"source": "claim1", "claim": "C7", "atom": "throughput(vs(virtine+snap-http, virtine-http)) < 0% | machine=\"limited memory bandwidth\", hedge=may"},
+    {"source": "claim1", "claim": "C7", "atom": "overhead(virtine-http) = \"mostly hypercall interactions\""},
+    {"source": "claim1", "claim": "C8", "atom": "slowdown(vs(virtine-js, native-js)) = \"acceptable\""},
+    {"source": "claim1", "claim": "C8", "atom": "latency(vs(virtine+snap-js, virtine-js)) < 0% | value=\"a real effect\""},
+    {"source": "bob", "claim": "C2", "atom": "latency(vs(32-bit mode, 64-bit mode)) ≈ 0% | value=\"essentially the same\""},
+    {"source": "bob", "claim": "C4", "atom": "latency(vs(Wasp+C, Linux pthread)) < 0% | value=\"much lower\""},
+    {"source": "bob", "claim": "C10", "atom": "latency(Wasp) = \"similar\" | host=Hyper-V, baseline-host=KVM"}
+  ],
+  "summary": {"claim1_n": 8, "bob_n": 10, "equiv": 0, "entails": 4, "conflict": 4, "silent_claim1": 0, "silent_bob": 2},
+  "notes": "Appendix says what the body does not: the 10× amortization shift (C5), the ~2MB knee (C6), the 2× throughput drop / 2× latency rise for HTTP (E7), the 1.5–2× unoptimized JS slowdown (E8), the 100K–500K-cycle echo-server range (E3) and the <100K-cycle boot total (E1); it also contradicts itself in C8 (< 1.5× vs ∼2×). Body says what the appendix does not: the OpenSSL port (1 hour, 17× slowdown, bob C8), Windows/Hyper-V support (bob C10), the 16MB/2.3ms/6.7GB/s memcpy comparison, the 4% Wasp+CA-vs-vmrun figure, the 6.6×/1.03×/1.01× fib slowdowns, the 419µs/125µs/137µs JS numbers, and Figure 15 (Vespid vs OpenWhisk) which neither source claims. Body-internal: Table 1 rows sum to 36564 cycles although p648 l30 says '<30K cycles', and the 'Load 32-bit GDT' row (4118) exceeds 'Protected transition' (3217) although p648 l34 and E1 call the protected transition the second most expensive component."
+}

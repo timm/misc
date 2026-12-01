@@ -1,0 +1,10 @@
+icse26_human/developer_reactions_to_protestware_in_o.dsl: ? — 91 statements (74 quantified), 0 artifact details, 8 !, 4 unquantified, 0 none, depth 3
+icse26_human/from_gains_to_strains_modeling_develop.dsl: GenAI — 65 statements (49 quantified), 0 artifact details, 3 !, 2 unquantified, 0 none, depth 4
+icse26_human/group_versus_individual_review_requests.dsl: ? — 57 statements (39 quantified), 0 artifact details, 0 !, 11 unquantified, 0 none, depth 4
+icse26_human/improving_code_reviewer_recommendation.dsl: RevRecV2 — 83 statements (52 quantified), 0 artifact details, 4 !, 4 unquantified, 0 none, depth 2
+icse26_human/negativity_in_self_admitted_technical_d.dsl: ? — 43 statements (31 quantified), 0 artifact details, 3 !, 3 unquantified, 0 none, depth 4
+icse26_human/once_upon_a_team_investigating_bias_in.dsl: ? — 94 statements (73 quantified), 0 artifact details, 7 !, 8 unquantified, 0 none, depth 4
+icse26_human/practitioner_views_on_mobile_app_access.dsl: ? — 112 statements (96 quantified), 0 artifact details, 0 !, 5 unquantified, 0 none, depth 4
+icse26_human/staying_or_leaving_how_job_satisfaction.dsl: ? — 92 statements (80 quantified), 0 artifact details, 4 !, 2 unquantified, 0 none, depth 5
+icse26_human/the_software_infrastructure_attitude_sc.dsl: SIAS — 75 statements (60 quantified), 0 artifact details, 1 !, 5 unquantified, 0 none, depth 4
+icse26_human/toxicity_ahead_forecasting_conversation.dsl: LtM — 70 statements (58 quantified), 0 artifact details, 2 !, 1 unquantified, 0 none, depth 4

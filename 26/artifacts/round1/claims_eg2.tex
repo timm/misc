@@ -1,0 +1,45 @@
+% claims_eg2.tex -- claim markup for:
+%   Bozdogan, Stavrakakis, Behrens, Rosier, Bhatotia, et al.
+%   "SafePM: A Sanitizer for Persistent Memory". EuroSys'22.
+%   doi:10.1145/3492321.3519574
+% Assumes the artifact lives at github.com/timm/xxx. Evidence ids, make targets,
+% code paths and \cite keys are illustrative stand-ins for the authors' own.
+
+\artifact{https://github.com/timm/xxx}
+
+% ---- abstract
+SafePM overall incurs reasonable overheads while providing comprehensive
+memory safety\wording{C1}, and has uncovered real-world bugs in the
+widely-used PMDK library\wording{C8}.
+
+% ---- §1 contributions
+\item \result{K1}{SafePM: spatial AND temporal memory safety for PMDK applications.}
+\item \result{K2}{Shadow memory that keeps the PMDK programming model unchanged.}
+\item \result{K3}{Evaluation: overheads, effectiveness, crash consistency.}
+
+% ---- §6.2 (Fig 3, 4)
+\claim{C1}{K1,K3}{indices,pmemkv}{SafePM slows persistent indices AND pmemkv by
+  1.20--2.62x, within 1.2x of volatile ASan \cite{asan}
+  BECAUSE the inline access checks, NOT crash-consistent metadata, dominate.}
+\claim{C2}{K3}{pmemkv}{the MORE threads, the LESS the SafePM slowdown
+  BECAUSE instrumentation eases write contention.}
+% ---- §6.2 (Fig 5)
+\claim{C3}{K1}{ops}{alloc, realloc AND free slow by 1.85--7x BECAUSE shadow updates
+  force PMDK's atomic operations \cite{pmdk} into transactions.
+  \code{src/libpmemobj/pmalloc.c}{1-90}}
+% ---- §6.3 (Table 3, 4)
+\claim{C4}{K2,K3}{recovery,space}{space overhead is 12.5\% (the shadow array) AND
+  recovery adds under 0.3ms UNLESS allocator padding cannot absorb red zones.}
+% ---- §6.4 (Table 5)
+\claim{C5}{K1,K3}{ripe}{on the RIPE suite \cite{ripe}, SafePM stops the same attacks as
+  ASan on the system heap, whereas ASan on the PM pool leaves 92 more.
+  \code{src/libpmemobj/shadow.c}{1-120}}
+% ---- §6.5
+\claim{C6}{K1,K3}{crash}{SafePM stays crash consistent: pmemcheck \cite{pmemcheck}
+  finds no errors.}
+% ---- §6.6 (Fig 7)
+\claim{C7}{K2}{partial}{the MORE objects left unprotected, the LESS the overhead,
+  but NOT to zero BECAUSE PMDK's volatile malloc calls stay intercepted.}
+% ---- §6.7
+\claim{C8}{K1}{bugs}{SafePM found two memory safety bugs in PMDK \cite{pmdk}, which
+  volatile sanitizers miss BECAUSE they rebuild metadata at every restart.}

@@ -1,0 +1,2874 @@
+[
+ {
+  "key": "proof-synthesis | proposed | proofs | effectiveness | better",
+  "technique": "proof-synthesis",
+  "subjectRole": "proposed",
+  "objectClass": "proofs",
+  "family": "effectiveness",
+  "direction": "better",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 59,
+  "measures": [
+   "success-rate",
+   "wins",
+   "added-value",
+   "theorems-proved",
+   "improvement"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:65",
+    "raw": "success-rate(theorem, coq, pop=CoqGym100, Cobblestone) = 48% vs CoqHammer, Proverbot9001, ChainOfThought, LinearRegen",
+    "loci": "fig7 p8 l24 c1 p7 l38-39 c2 p2 l65-67 c1",
+    "gloss": "RQ1 headline",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "variation(prompt, context, chain-of-thought) = 4",
+       "diversity(proof, sample) increasing-in variation",
+       "success-rate(theorem, coq) increasing-in diversity"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:68",
+    "raw": "success-rate(theorem, coq, pop=Wigderson100, Cobblestone) = 38% vs CoqHammer, Proverbot9001, ChainOfThought, LinearRegen",
+    "loci": "fig7 p8 l24 c1 p7 l38-40 c2 p2 l67 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [
+     [
+      "leakage(pretraining, first-commit=after-cutoff) = none"
+     ]
+    ],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:71",
+    "raw": "success-rate(theorem, coq, pop=PnVRocqLib100, Cobblestone) = 44% vs CoqHammer, Proverbot9001, Tactician, ChainOfThought, LinearRegen",
+    "loci": "fig7 p8 l24 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:72",
+    "raw": "success-rate(theorem, coq, pop=BB5100, Cobblestone) = 43% vs CoqHammer, Proverbot9001, Tactician, ChainOfThought, LinearRegen",
+    "loci": "fig7 p8 l24 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:81",
+    "raw": "wins(theorem, coq, Cobblestone) = 4/4 vs {CoqHammer, Proverbot9001, Tactician}",
+    "loci": "fig7 p8 l11 c1 p7 l40-43 c2 abstract p1 l33-34 c1",
+    "gloss": "beats the union All non-LLM on every dataset: 48 vs 33, 38 vs 32, 44 vs 35, 43 vs 41",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:84",
+    "raw": "added-value(theorem, coq, pop=CoqGym100, Cobblestone) = 54.5% vs {CoqHammer, Proverbot9001, Tactician}",
+    "loci": "fig7 p8 l11 c1 p7 l43-44 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:85",
+    "raw": "added-value(theorem, coq, pop=Wigderson100, Cobblestone) = 25.0% vs {CoqHammer, Proverbot9001, Tactician}",
+    "loci": "fig7 p8 l11 c1 p7 l45 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:86",
+    "raw": "added-value(theorem, coq, pop=PnVRocqLib100, Cobblestone) = 40.0% vs {CoqHammer, Proverbot9001, Tactician}",
+    "loci": "fig7 p8 l11 c1 p7 l45 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:87",
+    "raw": "added-value(theorem, coq, pop=BB5100, Cobblestone) = 14.6% vs {CoqHammer, Proverbot9001, Tactician}",
+    "loci": "fig7 p8 l11 c1 p7 l46-47 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:91",
+    "raw": "wins(theorem, coq, Cobblestone) = 4/4 vs ChainOfThought, LinearRegen",
+    "loci": "fig7 p8 l13-14 c1 p7 l64-66 c2",
+    "gloss": "48/25/31, 38/19/21, 44/25/33, 43/31/22",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:94",
+    "raw": "wins(theorem, coq, Cobblestone) = 3/4 vs PALM[x15]",
+    "loci": "fig7 p8 l17 c1 p7 l83-86 c2 abstract p1 l34-36 c1",
+    "gloss": "\"on many benchmarks, outperforms them\"; loses on CoqGym100 (48 vs 52)",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:96",
+    "raw": "success-rate(theorem, coq, pop=Wigderson100, Cobblestone) = +8 points vs PALM[x15]",
+    "loci": "fig7 p8 l17 c1 p7 l85-87 c2",
+    "gloss": "38 vs 30",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:97",
+    "raw": "success-rate(theorem, coq, pop=PnVRocqLib100, Cobblestone) = +9 points vs PALM[x15]",
+    "loci": "fig7 p8 l17 c1 p7 l85-87 c2",
+    "gloss": "44 vs 35",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:98",
+    "raw": "success-rate(theorem, coq, pop=BB5100, Cobblestone) = +2 points vs PALM[x15]",
+    "loci": "fig7 p8 l17 c1 p7 l85-87 c2",
+    "gloss": "43 vs 41",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:99",
+    "raw": "wins(theorem, coq, Cobblestone) = 4/4 vs PALM[x1]",
+    "loci": "fig7 p8 l16 c1 p7 l83-84 c2",
+    "gloss": "48/34, 38/16, 44/16, 43/23",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:104",
+    "raw": "success-rate(theorem, coq, pop=BB5100, Cobblestone) = 43% vs Rango",
+    "loci": "fig7 p8 l20-24 c1 p8 l70-71 c1",
+    "gloss": "\"the same number of theorems as Rango\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:106",
+    "raw": "success-rate(theorem, coq, pop=PnVRocqLib100, Cobblestone) = 44% vs Rango",
+    "loci": "fig7 p8 l20-24 c1 p8 l70-71 c1",
+    "gloss": "\"significantly more\"; no test",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:114",
+    "raw": "success-rate(theorem, coq, llm=gpt35, pop=CoqGym100, Cobblestone) = 37% vs llm=gpt4",
+    "loci": "fig8 p8 l43 c1 p8 l42-44 c2",
+    "gloss": "GPT-3.5-turbo underperforms (gpt4 48%)",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:115",
+    "raw": "success-rate(theorem, coq, llm=gpt35, pop=Wigderson100, Cobblestone) = 33% vs llm=gpt4",
+    "loci": "fig8 p8 l53 c1",
+    "gloss": "gpt4 38%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:116",
+    "raw": "success-rate(theorem, coq, llm=claude3, pop=CoqGym100, Cobblestone) = 49% vs llm=gpt4",
+    "loci": "fig8 p8 l43 c1 p8 l44-45 c2",
+    "gloss": "\"mixed results in Cobblestone\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:117",
+    "raw": "success-rate(theorem, coq, llm=claude3, pop=Wigderson100, Cobblestone) = 32% vs llm=gpt4",
+    "loci": "fig8 p8 l53 c1",
+    "gloss": "gpt4 38%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:135",
+    "raw": "wins(tokens, theorem, coq, Cobblestone) = 4/4 vs LinearRegen",
+    "loci": "p7 l69-78 c2",
+    "gloss": "\"more token-efficient than LinearRegen\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:156",
+    "raw": "success-rate(theorem, coq, hammer, pop=CoqGym100, Cobblestone) = 48% vs Cobblestone[nohammer], Cobblestone[nohammer,withhammer]",
+    "loci": "fig9 p8 l17 c2 p8 l59-61 c2",
+    "gloss": "RQ2: \"CoqHammer plays an important role\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "size(goal, decomposed) < size(goal, original)",
+       "success-rate(hammer, goal) decreasing-in goal-size",
+       "success-rate(theorem, coq, hammer) increasing-in decomposition"
+      ]
+     },
+     {
+      "hedged": false,
+      "links": [
+       "hammer(proof-in-progress, admit) = replaced",
+       "share(goal, hammer-attempted) increasing-in recursion",
+       "success-rate(theorem, coq, hammer) increasing-in recursion"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:160",
+    "raw": "success-rate(theorem, coq, hammer, pop=Wigderson100, Cobblestone) = 38% vs Cobblestone[nohammer], Cobblestone[nohammer,withhammer]",
+    "loci": "fig9 p8 l17 c2 p8 l62 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:162",
+    "raw": "added-value(theorem, coq, hammer, pop=CoqGym100, Cobblestone) = 96.0% vs Cobblestone[nohammer]",
+    "loci": "fig9 p8 l17 c2 p8 l62-63 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:163",
+    "raw": "added-value(theorem, coq, hammer, pop=Wigderson100, Cobblestone) = 137.5% vs Cobblestone[nohammer]",
+    "loci": "fig9 p8 l17 c2 p8 l62-63 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:166",
+    "raw": "added-value(theorem, coq, hammer, pop=CoqGym100, Cobblestone[nohammer,withhammer]) = 52.0% vs Cobblestone[nohammer]",
+    "loci": "fig9 p8 l15 c2 p9 l47-48 c1",
+    "gloss": "vs Cobblestone's 96.0%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:167",
+    "raw": "added-value(theorem, coq, hammer, pop=Wigderson100, Cobblestone[nohammer,withhammer]) = 87.5% vs Cobblestone[nohammer]",
+    "loci": "fig9 p8 l15 c2 p9 l48-49 c1",
+    "gloss": "vs Cobblestone's 137.5%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:174",
+    "raw": "wins(theorem, coq, hammer, Cobblestone) = 2/2 vs ChainOfThought[withhammer]",
+    "loci": "fig9 p8 l11-17 c2 p8 l66-67 c2",
+    "gloss": "48 vs 37, 38 vs 31",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:175",
+    "raw": "added-value(theorem, coq, hammer, pop=CoqGym100, Cobblestone[nohammer]) = 7.7% vs {CoqHammer, ChainOfThought, Proverbot9001, Tactician}",
+    "loci": "fig10 p9 l12 c1 p9 l54-55 c1",
+    "gloss": "RA2 \"Even without CoqHammer, Cobblestone proves theorems other methods cannot\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:176",
+    "raw": "added-value(theorem, coq, hammer, pop=Wigderson100, Cobblestone[nohammer]) = 0.0% vs {CoqHammer, ChainOfThought, Proverbot9001, Tactician}",
+    "loci": "fig10 p9 l12 c1",
+    "gloss": "no theorem beyond All Prior Together on Wigderson100, against RA2's \"Even without CoqHammer\"",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:179",
+    "raw": "success-rate(theorem, coq, search, pop=CoqGym100, Cobblestone) = 48% vs TacticByTactic",
+    "loci": "fig10 p9 l14 c1 p9 l32-33 c2",
+    "gloss": "RQ3: whole-proof completions beat tactic-by-tactic search with the same number of samples",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:181",
+    "raw": "success-rate(theorem, coq, search, pop=Wigderson100, Cobblestone) = 38% vs TacticByTactic",
+    "loci": "fig10 p9 l14 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:183",
+    "raw": "added-value(theorem, coq, search, pop=CoqGym100, Cobblestone) = 30.8% vs {CoqHammer, ChainOfThought, Proverbot9001, Tactician}",
+    "loci": "fig10 p9 l14 c1",
+    "gloss": "TacticByTactic adds 20.5%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:184",
+    "raw": "added-value(theorem, coq, search, pop=Wigderson100, Cobblestone) = 17.6% vs {CoqHammer, ChainOfThought, Proverbot9001, Tactician}",
+    "loci": "fig10 p9 l14 c1",
+    "gloss": "TacticByTactic adds 11.8%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:202",
+    "raw": "success-rate(theorem, coq, oracle, pop=Wigderson100, Cobblestone[perfprems]) = 43% vs Cobblestone",
+    "loci": "fig13 p10 l6 c1 p10 l49-50 c1",
+    "gloss": "RQ4: \"outperforms Cobblestone on both datasets\"; added value 21.1%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:204",
+    "raw": "success-rate(theorem, coq, oracle, pop=CoqGym100, Cobblestone[perfprems]) = 50% vs Cobblestone",
+    "loci": "fig13 p10 l6 c1",
+    "gloss": "added value 12.5% (Cobblestone 48%)",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:205",
+    "raw": "success-rate(theorem, coq, oracle, pop=Wigderson100, Cobblestone[perfprems,perfdecomp]) = 52% vs Cobblestone",
+    "loci": "fig13 p10 l7 c1 p10 l50-51 c1",
+    "gloss": "\"sometimes does even better\"; added value 42.1%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:207",
+    "raw": "success-rate(theorem, coq, oracle, pop=CoqGym100, Cobblestone[perfprems,perfdecomp]) = 47% vs Cobblestone",
+    "loci": "fig13 p10 l7 c1 p10 l55-56 c1",
+    "gloss": "below Cobblestone's 48% yet added value 14.6%: \"does not always result in more theorems proven\"",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:208",
+    "raw": "success-rate(theorem, coq, oracle, pop=CoqGym100, Cobblestone[default,perfprems,perfdecomp]) = 58% vs Cobblestone",
+    "loci": "fig13 p10 l8 c1 abstract p1 l39-40 c1 p2 l9-12 c2",
+    "gloss": "union of all 3 Cobblestone versions; abstract \"up to 58%\"; added value 20.8% -- SPECFAIL:NO-SUBJECT",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [
+     [
+      "interaction(oracle, human) = real"
+     ]
+    ],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:210",
+    "raw": "success-rate(theorem, coq, oracle, pop=Wigderson100, Cobblestone[default,perfprems,perfdecomp]) = 55% vs Cobblestone",
+    "loci": "fig13 p10 l8 c1 p2 l11-12 c2",
+    "gloss": "union of all 3 versions; added value 44.7% -- SPECFAIL:NO-SUBJECT",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:81",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = +19.8 % vs Diva",
+    "loci": "abstract p1327 l27-33 c1 p1328 l4-7 c1 p1328 l44-47 c1 §4.3 p1334 l27-33 c2 p1333 l51-53 c2",
+    "gloss": "3,937 vs 3,287; \"19.8% more likely to prove a theorem\"; \"collaboration significantly increases synthesis success\" with no significance test",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 4
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:86",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = +51.2 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "p1328 l4-7 c1 p1328 l44-47 c1",
+    "gloss": "3,937 vs 2,604",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 2
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:89",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = 3937 vs max{ProofCoop[local], ProofCoop[sharing], ProofCoop[stack], ProofCoop[voting], ProofCoop[bidding]}",
+    "loci": "fig5 p1334 l13-18 c2 p1333 l51-53 c2 p1335 l17-19 c1",
+    "gloss": "\"provides an upper bound to the capabilities of model collaboration\"; next best local 3,451",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:90",
+    "raw": "theorems(proof-synthesis, coq, test500, pop=Test500, ProofCoop[union,sharing]) = +24.7 % vs ProofCoop[union]",
+    "loci": "fig7 p1336 l8 c1 p1336 l44-50 c1",
+    "gloss": "187 vs 150.0 (Fig 6): a combination beats the claimed upper bound, as does the all6 Diva combination (4,091 > 3,937, fig8)",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:92",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[union]) = +18.3 % vs Diva[automation]",
+    "loci": "§4.4 p1335 l60-61 c1 p1335 l17-18 c2",
+    "gloss": "3,937 vs 3,327: Diva plus a model using only ProofCoop's automated tactics",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:94",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, {Diva, ProofCoop}) = 4091 theorems vs Diva[eleven]",
+    "loci": "§4.3 p1334 l49-77 c2",
+    "gloss": "Diva of the original 5 models plus ProofCoop (34.3 %) vs a Diva of 11 models 3,586 (30.1 %); \"training fewer models and using them collaboratively is more effective than training more models\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:98",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[local]) = +5.0 % vs Diva",
+    "loci": "§4.4 p1335 l17-19 c1 p1335 l29-31 c1 p1333 l54-55 c2",
+    "gloss": "3,451 vs 3,287; \"more efficient subgoal sharing approaches still prove more theorems than a Diva combination\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:100",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[sharing]) = +1.2 % vs Diva",
+    "loci": "p1335 l31-32 c1",
+    "gloss": "3,328 vs 3,287",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [
+     [
+      "rounds(search, sharing) = 2"
+     ]
+    ],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:104",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[stack]) = 2670 theorems vs Diva",
+    "loci": "fig5 p1334 l18 c2 p1335 l43-47 c1",
+    "gloss": "below Diva's 3,287; §4.4 says \"The other collaboration strategies did not prove more theorems than Diva\"",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:105",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[stack]) = +2.5 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "p1335 l44-48 c1",
+    "gloss": "2,670 vs 2,604",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:107",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[voting]) = 2633 theorems vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "fig5 p1334 l17 c2 p1335 l48-50 c1 p1328 l33-35 c1 p1333 l56-58 c2 p1338 l29-33 c1",
+    "gloss": "best individual 2,604; \"outperform the best individual models, when controlling for running time\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:108",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[bidding]) = 2627 theorems vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "fig5 p1334 l16 c2 p1335 l48-50 c1",
+    "gloss": "best individual 2,604",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:109",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[voting,top3]) = +2.9 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "p1335 l55-59 c1",
+    "gloss": "2,679 theorems",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "certainty(prediction, bad-model) = high",
+       "tactics(poor, tried) increasing-in bad-models",
+       "theorems(proof-synthesis, coq, coqgym-test) decreasing-in bad-models"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:111",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[bidding,top3]) = +2.8 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "p1335 l55-59 c1",
+    "gloss": "2,676 theorems",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:157",
+    "raw": "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[union]) ≈ 1.2 × vs Diva",
+    "loci": "fig6 p1335 l4-8",
+    "gloss": "119.2/98.8, 127.9/110.2, 140.8/116.8, 150.0/121.0: no decrease for the union approach (1.21, 1.16, 1.21, 1.24)",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:159",
+    "raw": "theorems(proof-synthesis, coq, test500, pop=Test500, component-accuracy=low, ProofCoop[union,geocoq-drc]) = +30.4 % vs Diva[geocoq-drc]",
+    "loci": "p1328 l49-50 c1 p1335 l31-35 c2",
+    "gloss": "90 vs 69; \"up to 30.4%\" / \"over 30%\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 2
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:162",
+    "raw": "theorems(proof-synthesis, coq, test500, pop=Test500, component-accuracy=high, ProofCoop[union,vst-coq]) = +13 % vs Diva[vst-coq]",
+    "loci": "p1335 l39-43 c2",
+    "gloss": "126 vs 111 (recomputes to 13.5 %); VST 97, Coq 89 individually",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:179",
+    "raw": "theorems(proof-synthesis, coq, test500, algorithmic, pop=Test500, ProofCoop[union,sharing]) = +24.7 % vs ProofCoop[union]",
+    "loci": "fig7 p1336 l8 c1 p1336 l44-50 c1",
+    "gloss": "187 vs 150; \"with the same computational resources\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": true,
+      "links": [
+       "size(search-tree, union) = reduced-by-shared-subgoals",
+       "steps(search, union) = fewer",
+       "theorems(proof-synthesis, coq, test500, algorithmic) = increased"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "greybox-fuzzing | proposed | fuzzing | effectiveness | better",
+  "technique": "greybox-fuzzing",
+  "subjectRole": "proposed",
+  "objectClass": "fuzzing",
+  "family": "effectiveness",
+  "direction": "better",
+  "papers": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ],
+  "areas": [
+   "testing"
+  ],
+  "nInstances": 38,
+  "measures": [
+   "coverage",
+   "bugs-found"
+  ],
+  "instances": [
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:91",
+    "raw": "coverage(blocks, median, 96h, coverage-set, n=14, DyMAFuzz) > 0 % vs MultiFuzz",
+    "loci": "§6.2 table3 p9 l40-42",
+    "gloss": "\"an increase in coverage across the board, statistically significant in almost every case\": 12 of 14 at p<0.01; guitar-pedal p=0.12 and lwip-tcp-server p=0.08",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:92",
+    "raw": "coverage(blocks, median, 96h, coverage-set, gps-receiver, DyMAFuzz) = 44.1 % vs MultiFuzz, SEmu, MultiFuzzDICE",
+    "loci": "table3 p8 l11",
+    "gloss": "MultiFuzz 12.1%, SEmu 11.8%, MultiFuzzDICE 43.4% (min 35.2%, max 47.6%, memory corruption); p<0.01 against the first two, no test against MultiFuzzDICE -- SPECFAIL:STATISTICS",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:95",
+    "raw": "coverage(blocks, median, 96h, coverage-set, guitar-pedal, DyMAFuzz) = 27.3 % vs MultiFuzzDICE",
+    "loci": "table3 p8 l12",
+    "gloss": "MultiFuzzDICE 27.2%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:99",
+    "raw": "coverage(blocks, median, 96h, coverage-set, midi-synth, DyMAFuzz) = 46.8 % vs MultiFuzz, SEmu",
+    "loci": "table3 p8 l13",
+    "gloss": "MultiFuzz 29.6%, SEmu 20.6%; identical to MultiFuzzDICE",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:101",
+    "raw": "coverage(blocks, median, 96h, coverage-set, modbus, DyMAFuzz) = 58.9 % vs MultiFuzz",
+    "loci": "table3 p8 l16",
+    "gloss": "MultiFuzz 49.4%; identical to MultiFuzzDICE",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:103",
+    "raw": "coverage(blocks, median, 96h, coverage-set, oscilloscope, DyMAFuzz) = 27.5 % vs MultiFuzz, SEmu, MultiFuzzDICE",
+    "loci": "table3 p8 l17",
+    "gloss": "MultiFuzz 26.4%, SEmu 5.6%, MultiFuzzDICE 27.4%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:105",
+    "raw": "coverage(blocks, median, 96h, coverage-set, soldering-station, DyMAFuzz) = 51.1 % vs MultiFuzz, SEmu, MultiFuzzDICE",
+    "loci": "table3 p8 l18",
+    "gloss": "MultiFuzz 47.1%, SEmu 31.2%, MultiFuzzDICE 47.1%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:107",
+    "raw": "coverage(blocks, median, 96h, coverage-set, stepper-motor, DyMAFuzz) = 37.3 % vs MultiFuzz",
+    "loci": "table3 p8 l19",
+    "gloss": "MultiFuzz 26.3%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:111",
+    "raw": "coverage(blocks, median, 96h, coverage-set, lwip-tcp-client, DyMAFuzz) = 29.2 % vs MultiFuzz, MultiFuzzDICE",
+    "loci": "table3 p8 l20",
+    "gloss": "MultiFuzz 26.7%, MultiFuzzDICE 26.6%; max 34.4%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:113",
+    "raw": "coverage(blocks, median, 96h, coverage-set, lwip-tcp-server, DyMAFuzz) = 29.3 % vs SEmu, MultiFuzzDICE",
+    "loci": "table3 p8 l24",
+    "gloss": "SEmu 26.5%, MultiFuzzDICE 26.7%; max 35.1%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:117",
+    "raw": "coverage(blocks, median, 96h, coverage-set, lwip-udp-client, DyMAFuzz) = 34.9 % vs MultiFuzz, SEmu, MultiFuzzDICE",
+    "loci": "table3 p8 l25",
+    "gloss": "MultiFuzz 23.4%, SEmu 26.3%, MultiFuzzDICE 27.2%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:119",
+    "raw": "coverage(blocks, median, 96h, coverage-set, lwip-udp-server, DyMAFuzz) = 39.3 % vs MultiFuzz, SEmu, MultiFuzzDICE",
+    "loci": "table3 p8 l26",
+    "gloss": "MultiFuzz 20.2%, SEmu 22.2%, MultiFuzzDICE 20.2%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:121",
+    "raw": "coverage(blocks, median, 96h, coverage-set, contiki-hw, DyMAFuzz) = 46.1 % vs MultiFuzz, MultiFuzzDICE",
+    "loci": "table3 p8 l31",
+    "gloss": "both 25.0%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:123",
+    "raw": "coverage(blocks, median, 96h, coverage-set, contiki-snmp, DyMAFuzz) = 52.4 % vs MultiFuzz, MultiFuzzDICE",
+    "loci": "table3 p8 l32",
+    "gloss": "both 29.0%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:125",
+    "raw": "coverage(blocks, median, 96h, coverage-set, pinetime, DyMAFuzz) = 15.9 % vs MultiFuzz, MultiFuzzDICE",
+    "loci": "table3 p8 l33",
+    "gloss": "both 7.1%; the source of the abstract's \"up to 122%\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p<0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:134",
+    "raw": "coverage(blocks, median, 96h, lwip, DyMAFuzz) ≥ 0 % vs SEmu",
+    "loci": "§6.2 p9 l54-57",
+    "gloss": "\"similar or higher coverage compared to SEmu\"; SEmu beats MultiFuzz on all four LwIP binaries",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:135",
+    "raw": "coverage(blocks, median, 96h, lwip, lwip-tcp-client, DyMAFuzz) = 29.2 % vs SEmu",
+    "loci": "table3 p8 l20",
+    "gloss": "SEmu median 30.6% is higher (p=0.01, at the paper's 0.01 threshold); DyMA-Fuzz's max 34.4% vs 33.7%",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p=0.01 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:62",
+    "raw": "coverage(fuzzbench, 24h, MuoFuzz) > ? vs AFLpp, MOPT",
+    "loci": "abstract p1 l30-34 §1 p2 l31-32 §6.2 p8 l4-6 p8 l62-67 §9 p11 l28-30",
+    "gloss": "Finding 2 (RQ2): higher median branch coverage than AFL++ in 9/13 and than MOPT in 8/13 programs \"with statistical significance\" (one-sided Mann-Whitney U per program, 30 trials; the paper's own thresholds count p < 0.1 as significant, and 9/13 and 8/13 hold only at that level: 8/13 and 6/13 at p < 0.05); highest median in 10/13 programs (json a three-way tie) -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "probability(next-mutator, learned) ∝ interesting-inputs",
+       "sequences(mutator, interesting) = earlier",
+       "coverage(fuzzbench, 24h) > baseline"
+      ]
+     }
+    ],
+    "unless": [
+     [
+      "interaction(mutator-pair) = weak"
+     ],
+     [
+      "coverage(fuzzbench, 24h) = saturated"
+     ]
+    ],
+    "assume": [
+     [
+      "interaction(mutator-pair) = stable-over-campaign"
+     ],
+     [
+      "sequences(mutator, space) = same"
+     ]
+    ],
+    "stat": [
+     "test=mann-whitney n=30"
+    ],
+    "signs": 1
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:69",
+    "raw": "coverage(fuzzbench, 24h, strong-interaction, MuoFuzz) > ? vs AFLpp, MOPT",
+    "loci": "§6.2 p8 l51-54",
+    "gloss": "in every program with R2_adj > 0.8 (proj4, json, curl, re2) MuoFuzz beats both baselines \"with statistical significance, except for AFL++ in json\"; proj4 vs MOPT (p = 0.0559) and json vs MOPT (p = 0.0926) only at p < 0.1",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:70",
+    "raw": "coverage(fuzzbench, 24h, sqlite, MuoFuzz) = +0.9% vs AFLpp",
+    "loci": "table3 p8 l20",
+    "gloss": "20,091 vs 19,907 branches",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0003 effect=a12=0.76 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:72",
+    "raw": "coverage(fuzzbench, 24h, sqlite, MuoFuzz) = +6.0% vs MOPT",
+    "loci": "table3 p8 l20",
+    "gloss": "20,091 vs 18,954",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p<0.0001 effect=a12=0.97 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:74",
+    "raw": "coverage(fuzzbench, 24h, bloaty, MuoFuzz) = +0.6% vs AFLpp",
+    "loci": "table3 p8 l8",
+    "gloss": "6,028 vs 5,990",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0185 effect=a12=0.65 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:76",
+    "raw": "coverage(fuzzbench, 24h, bloaty, MuoFuzz) = +15.6% vs MOPT",
+    "loci": "table3 p8 l8",
+    "gloss": "6,028 vs 5,216, the largest gap in Table 3",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p<0.0001 effect=a12=0.99 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:78",
+    "raw": "coverage(fuzzbench, 24h, proj4, MuoFuzz) = +2.9% vs AFLpp",
+    "loci": "table3 p8 l18",
+    "gloss": "7,068 vs 6,872",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p<0.0001 effect=a12=0.78 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:80",
+    "raw": "coverage(fuzzbench, 24h, proj4, MuoFuzz) = +1.2% vs MOPT",
+    "loci": "table3 p8 l18",
+    "gloss": "7,068 vs 6,981; significant only at the paper's p < 0.1 level",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0559 effect=a12=0.59 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:82",
+    "raw": "coverage(fuzzbench, 24h, freetype, MuoFuzz) = +4.4% vs AFLpp",
+    "loci": "table3 p8 l10",
+    "gloss": "11,491 vs 11,006",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0006 effect=a12=0.73 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:86",
+    "raw": "coverage(fuzzbench, 24h, curl, MuoFuzz) = +0.4% vs AFLpp",
+    "loci": "table3 p8 l9 p8 l21-24",
+    "gloss": "10,912 vs 10,867 = +0.41%; the text calls the same increase \"0.9%\"",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0126 effect=a12=0.67 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:88",
+    "raw": "coverage(fuzzbench, 24h, curl, MuoFuzz) = +1.3% vs MOPT",
+    "loci": "table3 p8 l9",
+    "gloss": "10,912 vs 10,773",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p<0.0001 effect=a12=0.89 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:90",
+    "raw": "coverage(fuzzbench, 24h, re2, MuoFuzz) = +0.1% vs AFLpp",
+    "loci": "table3 p8 l19",
+    "gloss": "2,879 vs 2,876",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0022 effect=a12=0.68 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:92",
+    "raw": "coverage(fuzzbench, 24h, libpcap, MuoFuzz) = +1.4% vs AFLpp",
+    "loci": "table3 p8 l13",
+    "gloss": "2,840 vs 2,802",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0323 effect=a12=0.61 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:94",
+    "raw": "coverage(fuzzbench, 24h, openssl, MuoFuzz) = +0.2% vs AFLpp",
+    "loci": "table3 p8 l16",
+    "gloss": "5,827 vs 5,818",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p<0.0001 effect=a12=0.82 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:100",
+    "raw": "coverage(fuzzbench, 24h, php, MuoFuzz) = +0.2% vs MOPT",
+    "loci": "table3 p8 l17",
+    "gloss": "16,689 vs 16,653",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0147 effect=a12=0.69 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:102",
+    "raw": "coverage(fuzzbench, 24h, libpng, MuoFuzz) = +0.1% vs AFLpp",
+    "loci": "table3 p8 l14",
+    "gloss": "2,006 vs 2,004; p < 0.1 only",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.0781 effect=a12=0.59 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:127",
+    "raw": "bugs(magma, 24h, MuoFuzz) = +3 bugs vs AFLpp",
+    "loci": "abstract p1 l34-35 §1 p2 l32-35 §6.3 p9 l11-15 p9 l44 §9 p11 l30",
+    "gloss": "Finding 3 (RQ3): four bugs AFL++ never finds minus one MuoFuzz never finds, over eight programs and 20 trials; no per-bug test",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "n=20"
+    ],
+    "signs": 2
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:131",
+    "raw": "bugs(magma, 24h, MuoFuzz) = +0 bugs vs MOPT",
+    "loci": "§6.3 p9 l20-27 p9 l45-47",
+    "gloss": "same total number of bugs; each fuzzer finds one the other does not, \"MuoFuzz may trigger a different, unique behaviour\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 2
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:154",
+    "raw": "coverage(fuzzbench, ablation, 24h, bloaty, MuoFuzz[deflen]) = +5.2% vs MuoFuzz",
+    "loci": "table5 p10 l11",
+    "gloss": "6,341 vs 6,028, the largest gain any variation shows over the original",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:164",
+    "raw": "coverage(fuzzbench, ablation, 24h, shared-pattern, MuoFuzz[cross]) ≥ ? vs MuoFuzz[random]",
+    "loci": "§6.4.6 p10 l55-57 table5 p10 l4-21",
+    "gloss": "\"worse than MuoFuzz_random only in two programs\" of the nine that share freetype's pattern; by Table 5 cross is at or above random in all nine (json ties)",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:166",
+    "raw": "coverage(fuzzbench, ablation, 24h, freetype, MuoFuzz[cross]) = +0.3% vs MuoFuzz",
+    "loci": "table5 p10 l10 p10 l61-66",
+    "gloss": "11,520 vs 11,491: no training phase, so 24 h instead of 23 h of guided mutation; \"the training phase slows down MuoFuzz\"",
+    "hedged": false,
+    "conflict": true,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "training(phase) = disabled",
+       "time(guided-phase) = 24 h",
+       "coverage(fuzzbench, ablation, 24h) > original"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "greybox-fuzzing | proposed | fuzzing | effectiveness | worse",
+  "technique": "greybox-fuzzing",
+  "subjectRole": "proposed",
+  "objectClass": "fuzzing",
+  "family": "effectiveness",
+  "direction": "worse",
+  "papers": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ],
+  "areas": [
+   "testing"
+  ],
+  "nInstances": 15,
+  "measures": [
+   "coverage"
+  ],
+  "instances": [
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:90",
+    "raw": "coverage(blocks, median, 96h, coverage-set, DyMAFuzz) ≤ +122 % vs MultiFuzz, MultiFuzzDICE, SEmu",
+    "loci": "abstract p1 l36-39 p2 l90-93",
+    "gloss": "\"up to 122% higher code coverage\"; best case pinetime 7.1% → 15.9% median; an \"up to\" envelope whose low end (stepper-motor vs MultiFuzzDICE, ns) the abstract does not print, so it is written as a bound, which rule 3 reads as the wrong direction under increase -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:84",
+    "raw": "coverage(fuzzbench, 24h, freetype, MuoFuzz) = -1.6% vs MOPT",
+    "loci": "table3 p8 l10",
+    "gloss": "11,682 for MOPT, MuoFuzz second; one of the three programs where MuoFuzz is not the highest median",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.9987 effect=a12=0.31 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:148",
+    "raw": "coverage(fuzzbench, ablation, 24h, libxml, MuoFuzz[p2]) = -23.2% vs MuoFuzz",
+    "loci": "table5 p10 l13",
+    "gloss": "14,783 vs 19,256",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:149",
+    "raw": "coverage(fuzzbench, ablation, 24h, proj4, MuoFuzz[p2]) = -22.3% vs MuoFuzz",
+    "loci": "table5 p10 l8",
+    "gloss": "5,490 vs 7,068",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:150",
+    "raw": "coverage(fuzzbench, ablation, 24h, openssl, MuoFuzz[p2]) = -0.1% vs MuoFuzz",
+    "loci": "table5 p10 l17",
+    "gloss": "5,821 vs 5,827",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:152",
+    "raw": "coverage(fuzzbench, ablation, 24h, MuoFuzz[deflen]) ≤ ? vs MuoFuzz",
+    "loci": "§6.4.2 p9 l20-31 table5 p10 l4-21",
+    "gloss": "AFL++'s default length distribution is better than or equal to the original in 4/13 programs and below in 9/13, so the bandit-chosen length \"contributes to the performance\" -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:155",
+    "raw": "coverage(fuzzbench, ablation, 24h, MuoFuzz[weighted]) ≤ ? vs MuoFuzz",
+    "loci": "§6.4.3 p9 l32-51 table5 p10 l4-21",
+    "gloss": "uniform first mutator better than or equal to the weighted one in 10/13 programs; weighted ahead only in sqlite, libpcap, lcms -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "determinism(first-mutator, weighted) = higher",
+       "randomness(mutator-sequence) = lower",
+       "exploration(fuzzer) = lower",
+       "coverage(fuzzbench, ablation, 24h) ≤ original"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:158",
+    "raw": "coverage(fuzzbench, ablation, 24h, proj4, MuoFuzz[random]) = -29.4% vs MuoFuzz",
+    "loci": "table5 p10 l8",
+    "gloss": "4,991 vs 7,068",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:159",
+    "raw": "coverage(fuzzbench, ablation, 24h, lcms, MuoFuzz[random]) = -20.9% vs MuoFuzz",
+    "loci": "table5 p10 l18",
+    "gloss": "1,585 vs 2,004",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:160",
+    "raw": "coverage(fuzzbench, ablation, 24h, sqlite, MuoFuzz[random]) = -17.0% vs MuoFuzz",
+    "loci": "table5 p10 l14",
+    "gloss": "16,675 vs 20,091",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:161",
+    "raw": "coverage(fuzzbench, ablation, 24h, MuoFuzz[t2]) ≤ ? vs MuoFuzz",
+    "loci": "§6.4.5 p9 l64-66 p10 l25-36 table5 p10 l4-21",
+    "gloss": "1 h of training is at least as good as 2 h in 10/13 programs (t=2 ahead in sqlite, libpcap, re2) -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:162",
+    "raw": "coverage(fuzzbench, ablation, 24h, MuoFuzz[t05]) ≤ ? vs MuoFuzz",
+    "loci": "§6.4.5 p10 l32-36 table5 p10 l4-21",
+    "gloss": "1 h at least as good as 0.5 h in 11/13 programs; by Table 5's printed medians only sqlite is ahead, i.e. 12/13 -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:163",
+    "raw": "coverage(fuzzbench, ablation, 24h, different-pattern, MuoFuzz[cross]) ≤ ? vs MuoFuzz[random]",
+    "loci": "§6.4.6 p10 l53-55 table5 p10 l4-21",
+    "gloss": "\"in the four programs that exhibit a different pattern than freetype, the performance of MuoFuzz_cp is lower than or equal to MuoFuzz_random\"; Table 5 has cross above random in libpng (2,005 vs 1,977), libpcap (2,769 vs 2,307) and lcms (2,002 vs 1,585); only openssl (5,819 vs 5,822) agrees",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:165",
+    "raw": "coverage(fuzzbench, ablation, 24h, MuoFuzz[cross]) ≤ ? vs MuoFuzz",
+    "loci": "§6.4.6 p10 l39-60 table5 p10 l4-21",
+    "gloss": "guiding every program with freetype's probability: cross-program generalisation \"possible between some (not all) programs\", per-program training \"generally leads to better results\"; cross ahead only in freetype and sqlite",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:170",
+    "raw": "coverage(fuzzbench, ablation, training-shifted-1h, MuoFuzz) < ? vs MuoFuzz",
+    "loci": "§5.5 p7 l24-37",
+    "gloss": "moving the training phase one hour later gave \"a significant performance drop\" in initial experiments; no number, no table",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "greybox-fuzzing | proposed | fuzzing | cost | better",
+  "technique": "greybox-fuzzing",
+  "subjectRole": "proposed",
+  "objectClass": "fuzzing",
+  "family": "cost",
+  "direction": "better",
+  "papers": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ],
+  "areas": [
+   "testing"
+  ],
+  "nInstances": 11,
+  "measures": [
+   "time-to-coverage"
+  ],
+  "instances": [
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:139",
+    "raw": "time-to-coverage(blocks, 99pct-of-final, midi-synth, {DyMAFuzz, MultiFuzz, MultiFuzzDICE, SEmu}) < 15 min",
+    "loci": "fig5 p8 l75-77",
+    "gloss": "also oscilloscope; omitted from Fig 5 for that reason",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:114",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, MuoFuzz) = 15.0 h vs AFLpp",
+    "loci": "§6.2 table4 p8 l26-41 p8 l7-31 p8 l64-67",
+    "gloss": "median over the 13 programs of the median (30 trials) time MuoFuzz needs to reach AFL++'s own 24 h coverage; AFL++ first reaches it at 23.8 h median; delta 6.6 h. Motivated by the exponential cost of new branches (Böhme and Falk) -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:115",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, curl, MuoFuzz) = 15.8 h vs AFLpp",
+    "loci": "table4 p8 l29 p8 l21-27",
+    "gloss": "AFL++ reaches its own 10,867 only after 22.5 h; the paper's worked example",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:116",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, freetype, MuoFuzz) = 12.0 h vs AFLpp",
+    "loci": "table4 p8 l30",
+    "gloss": "AFL++ 23.8 h; delta 11.8 h, the largest",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:117",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, libpng, MuoFuzz) = 7.8 h vs AFLpp",
+    "loci": "table4 p8 l33",
+    "gloss": "AFL++ 17.2 h",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:118",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, php, MuoFuzz) = 23.8 h vs AFLpp",
+    "loci": "table4 p8 l37",
+    "gloss": "AFL++ reaches its final coverage at 22.0 h; MuoFuzz never does within 24 h (delta -1.8)",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:119",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, MuoFuzz) = 16.5 h vs MOPT",
+    "loci": "§6.2 table4 p8 l26-41 p8 l28-31 p8 l64-67",
+    "gloss": "median over the 13 programs; MOPT itself 23.3 h; delta 6.3 h -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:120",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, bloaty, MuoFuzz) = 1.5 h vs MOPT",
+    "loci": "table4 p8 l28",
+    "gloss": "MOPT 23.5 h; delta 22.0 h",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:121",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, sqlite, MuoFuzz) = 8.8 h vs MOPT",
+    "loci": "table4 p8 l40",
+    "gloss": "MOPT 22.0 h",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:122",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, freetype, MuoFuzz) = 23.8 h vs MOPT",
+    "loci": "table4 p8 l30",
+    "gloss": "MOPT 17.8 h; MuoFuzz never reaches MOPT's final coverage (delta -6.0)",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:123",
+    "raw": "time-to-coverage(fuzzbench, baseline-final, openssl, MuoFuzz) = 19.5 h vs MOPT",
+    "loci": "table4 p8 l35",
+    "gloss": "MOPT 18.2 h (delta -1.3)",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "greybox-fuzzing | proposed | fuzzing | effectiveness | null",
+  "technique": "greybox-fuzzing",
+  "subjectRole": "proposed",
+  "objectClass": "fuzzing",
+  "family": "effectiveness",
+  "direction": "null",
+  "papers": [
+   "dyma_fuzz_dynamic_direct_memory_acce",
+   "on_interaction_effects_in_greybox_fu"
+  ],
+  "areas": [
+   "testing"
+  ],
+  "nInstances": 8,
+  "measures": [
+   "coverage",
+   "bugs-found"
+  ],
+  "instances": [
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:97",
+    "raw": "coverage(blocks, median, 96h, coverage-set, guitar-pedal, DyMAFuzz) = ns vs MultiFuzz",
+    "loci": "table3 p8 l12",
+    "gloss": "27.3% vs 27.2%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p=0.12 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:109",
+    "raw": "coverage(blocks, median, 96h, coverage-set, stepper-motor, DyMAFuzz) = ns vs MultiFuzzDICE",
+    "loci": "table3 p8 l19",
+    "gloss": "37.3% vs 37.4%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p=0.17 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/dyma_fuzz_dynamic_direct_memory_acce:115",
+    "raw": "coverage(blocks, median, 96h, coverage-set, lwip-tcp-server, DyMAFuzz) = ns vs MultiFuzz",
+    "loci": "table3 p8 l24",
+    "gloss": "29.3% vs 29.1%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney-u p=0.08 n=10"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:96",
+    "raw": "coverage(fuzzbench, 24h, openssl, MuoFuzz) = ns vs MOPT",
+    "loci": "table3 p8 l16",
+    "gloss": "5,827 vs 5,828",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.8350 effect=a12=0.42 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:98",
+    "raw": "coverage(fuzzbench, 24h, php, MuoFuzz) = ns vs AFLpp",
+    "loci": "table3 p8 l17",
+    "gloss": "16,689 vs 16,712; AFL++ has the highest median",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.4923 effect=a12=0.50 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:104",
+    "raw": "coverage(fuzzbench, 24h, lcms, MuoFuzz) = ns vs AFLpp, MOPT",
+    "loci": "table3 p8 l12",
+    "gloss": "2,004 vs 1,956 and 2,002; first stat line vs AFL++, second vs MOPT -- SPECFAIL:STATISTICS",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.3482 effect=a12=0.52 n=30",
+     "test=mann-whitney p=0.9525 effect=a12=0.40 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:107",
+    "raw": "coverage(fuzzbench, 24h, libxml, MuoFuzz) = ns vs AFLpp, MOPT",
+    "loci": "table3 p8 l15",
+    "gloss": "19,256 vs 19,212 and 19,247",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney p=0.7313 effect=a12=0.46 n=30",
+     "test=mann-whitney p=0.2214 effect=a12=0.55 n=30"
+    ],
+    "signs": 0
+   },
+   {
+    "id": "testing/on_interaction_effects_in_greybox_fu:136",
+    "raw": "bugs(magma, 24h, unique, mean-per-trial, MuoFuzz) = ns vs AFLpp, MOPT",
+    "loci": "§6.3 p9 l28-34",
+    "gloss": "unique bugs per trial averaged over 20 trials: libsndfile 7 for every fuzzer in every trial; in the other seven programs MuoFuzz ranks first in four, MOPT in two, AFL++ in one; differences not significant",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [
+     "test=mann-whitney n=20"
+    ],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | proposed | proofs | effectiveness | worse",
+  "technique": "proof-synthesis",
+  "subjectRole": "proposed",
+  "objectClass": "proofs",
+  "family": "effectiveness",
+  "direction": "worse",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 8,
+  "measures": [
+   "added-value",
+   "improvement",
+   "theorems-proved"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:92",
+    "raw": "added-value(theorem, coq, Cobblestone) ≤ 100.0% vs ChainOfThought",
+    "loci": "fig7 p8 l13 c1 p7 l66-68 c2",
+    "gloss": "\"up to\"; maximum on Wigderson100",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:93",
+    "raw": "added-value(theorem, coq, Cobblestone) ≤ 104.8% vs LinearRegen",
+    "loci": "fig7 p8 l14 c1 p7 l68 c2",
+    "gloss": "\"up to\"; maximum on Wigderson100",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:153",
+    "raw": "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[stack]) decreasing-in models vs Diva",
+    "loci": "fig6 p1335 l4-8 §4.5 p1335 l25-28 c2",
+    "gloss": "\"For certain approaches\"; approaches unnamed; 85.7/98.8 … 97.0/121.0",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:154",
+    "raw": "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[voting]) decreasing-in models vs Diva",
+    "loci": "fig6 p1335 l4-8",
+    "gloss": "87.2/98.8 … 96.0/121.0",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:155",
+    "raw": "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[bidding]) decreasing-in models vs Diva",
+    "loci": "fig6 p1335 l4-8",
+    "gloss": "90.1/98.8 … 96.0/121.0",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:156",
+    "raw": "improvement(proof-synthesis, coq, test500, pop=Test500, models, ProofCoop[sharing]) decreasing-in models vs Diva",
+    "loci": "fig6 p1335 l4-8",
+    "gloss": "+1.0, +0.3, -0.2, 0.0 theorems",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:158",
+    "raw": "improvement(proof-synthesis, coq, test500, pop=Test500, component-accuracy, ProofCoop[union]) decreasing-in component-accuracy vs Diva",
+    "loci": "p1328 l47-50 c1 p1333 l61-62 c2 §4.5 p1335 l28-43 c2",
+    "gloss": "\"most beneficial in cases where component models themselves are not particularly accurate\"; two model pairs",
+    "hedged": true,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:181",
+    "raw": "theorems(proof-synthesis, coq, test500, algorithmic, pop=Test500, ProofCoop[union,local]) = -6.0 % vs ProofCoop[union]",
+    "loci": "fig7 p1336 l12 c1 p1336 l50-54 c1",
+    "gloss": "141 vs 150",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": true,
+      "links": [
+       "size(search-tree, union) increasing-in local-subtrees",
+       "errors(coq, proof-assistant) increasing-in size",
+       "theorems(proof-synthesis, coq, test500, algorithmic) = decreased"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | baseline | proofs | effectiveness | better",
+  "technique": "proof-synthesis",
+  "subjectRole": "baseline",
+  "objectClass": "proofs",
+  "family": "effectiveness",
+  "direction": "better",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 8,
+  "measures": [
+   "success-rate",
+   "wins",
+   "theorems-proved"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:119",
+    "raw": "success-rate(theorem, coq, llm=gpt35, pop=CoqGym100, ChainOfThought) = 13% vs llm=gpt4",
+    "loci": "fig8 p8 l39 c1",
+    "gloss": "gpt4 25%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:120",
+    "raw": "success-rate(theorem, coq, llm=claude3, pop=CoqGym100, ChainOfThought) = 28% vs llm=gpt4",
+    "loci": "fig8 p8 l39 c1 p8 l44-45 c2",
+    "gloss": "\"Claude 3 Opus overperforms in ChainOfThought\"; Wigderson100 22% vs 19%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:168",
+    "raw": "success-rate(theorem, coq, hammer, pop=CoqGym100, ChainOfThought[withhammer]) = 37% vs ChainOfThought",
+    "loci": "fig9 p8 l11 c2",
+    "gloss": "\"Even running CoqHammer once improves ChainOfThought's success rate\"; added value 48.0%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:170",
+    "raw": "success-rate(theorem, coq, hammer, pop=CoqGym100, ChainOfThought[withhammer]) = 36% vs ChainOfThought",
+    "loci": "p8 l64-66 c2",
+    "gloss": "text says \"from 22% to 36%\"; Figures 7, 8 and 9 give 25% to 37%",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:171",
+    "raw": "success-rate(theorem, coq, hammer, pop=Wigderson100, ChainOfThought[withhammer]) = 31% vs ChainOfThought",
+    "loci": "fig9 p8 l11 c2",
+    "gloss": "added value 63.2%",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:187",
+    "raw": "wins(theorem, coq, search, TacticByTactic) = 2/2 vs Cobblestone[nohammer]",
+    "loci": "fig10 p9 l12-13 c1 p9 l31-32 c2",
+    "gloss": "33 vs 16, 40 vs 25",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:192",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, method=term-length, pop=CoqGymTest, Diva) = +13.3 % vs Proverbot9001[best]",
+    "loci": "fig9 p1337 l4-6 c1 p1336 l41-43 c2",
+    "gloss": "2,879 vs 2,542; \"the largest increase over the best individual model\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:195",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, method=null-weights, pop=CoqGymTest, Diva) = +13.4 % vs Proverbot9001[best]",
+    "loci": "fig9 p1337 l8 c1 p1336 l41-43 c2",
+    "gloss": "2,792 vs 2,461",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | proposed | proofs | cost | better",
+  "technique": "proof-synthesis",
+  "subjectRole": "proposed",
+  "objectClass": "proofs",
+  "family": "cost",
+  "direction": "better",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 8,
+  "measures": [
+   "tokens",
+   "steps"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:136",
+    "raw": "tokens(theorem, coq, pop=CoqGym100, Cobblestone) = 59.3K vs LinearRegen",
+    "loci": "p7 l72-74 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:138",
+    "raw": "tokens(theorem, coq, pop=Wigderson100, Cobblestone) = 42.0K vs LinearRegen",
+    "loci": "p7 l74 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:140",
+    "raw": "tokens(theorem, coq, pop=PnVRocqLib100, Cobblestone) = 51.8K vs LinearRegen, PALM[x15]",
+    "loci": "p7 l76 c2 p8 l64-66 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:142",
+    "raw": "tokens(theorem, coq, pop=BB5100, Cobblestone) = 47.8K vs LinearRegen, PALM[x15]",
+    "loci": "p7 l78 c2 p8 l66-67 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:120",
+    "raw": "steps(proof-synthesis, coq, test500, per-proof, pop=Test500, ProofCoop[voting]) = -20.5 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "p1335 l49-52 c1 p1328 l33-35 c1 p1333 l56-58 c2",
+    "gloss": "184.0 vs 231.4 steps; \"the same efficiency as any individual search\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:122",
+    "raw": "steps(proof-synthesis, coq, test500, per-proof, pop=Test500, ProofCoop[bidding]) = -12.9 % vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "p1335 l49-52 c1",
+    "gloss": "201.6 vs 231.4",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 1
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:124",
+    "raw": "steps(proof-synthesis, coq, test500, per-proof, pop=Test500, ProofCoop[local]) = -13.3 % vs Diva",
+    "loci": "p1335 l28-31 c1",
+    "gloss": "265.2 vs 306.0, while proving 5.0 % more",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 2
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:127",
+    "raw": "steps(proof-synthesis, coq, test500, per-proof, pop=Test500, ProofCoop[stack]) = 229.5 steps vs max{Proverbot9001[compcert], Proverbot9001[geocoq], Proverbot9001[vst], Proverbot9001[coq], Proverbot9001[drc]}",
+    "loci": "fig5 p1334 l18 c2",
+    "gloss": "best individual 231.4",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | proposed | proofs | effectiveness | assoc",
+  "technique": "proof-synthesis",
+  "subjectRole": "proposed",
+  "objectClass": "proofs",
+  "family": "effectiveness",
+  "direction": "assoc",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 4,
+  "measures": [
+   "success-rate",
+   "component-contribution",
+   "theorems-proved"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:113",
+    "raw": "success-rate(theorem, coq, Cobblestone) depends-on llm",
+    "loci": "p8 l40-45 c2 fig8 p8 l33-53 c1",
+    "gloss": "\"LLM choice can affect performance relative to GPT-4\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:171",
+    "raw": "contribution(proof-synthesis, coq, coqgym-test, ablation, pop=CoqGymTest, ProofCoop[all6]) depends-on approach",
+    "loci": "§4.6 fig8 p1336 l4-15 c2 p1336 l34-37 c1",
+    "gloss": "\"the most impactful approach is union tactic prediction. Local subgoal proofs and subgoal sharing contribute a modest impact, while the preferential prediction methods contribute no visible impact\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 5
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:178",
+    "raw": "contribution(proof-synthesis, coq, test500, algorithmic, pop=Test500, ProofCoop) depends-on approach",
+    "loci": "§4.6 fig7 p1336 l4-15 c1 p1336 l26-29 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 2
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:187",
+    "raw": "theorems(proof-synthesis, coq, pop=Test500, ProofCoop[union]) correlates-with theorems(proof-synthesis, coq, Diva)",
+    "loci": "§4.7 p1336 l58-59 c1 p1336 l17-19 c2",
+    "gloss": "\"model combinations that are more effective in Diva combination also result in a more effective ProofCoop combination\"; no coefficient",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | proposed | proofs | effectiveness | asserted",
+  "technique": "proof-synthesis",
+  "subjectRole": "proposed",
+  "objectClass": "proofs",
+  "family": "effectiveness",
+  "direction": "asserted",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 4,
+  "measures": [
+   "success-rate",
+   "dominance",
+   "theorems-proved",
+   "failures-found"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:215",
+    "raw": "success-rate(theorem, coq, oracle, premise-selection, Cobblestone) ? vs Cobblestone",
+    "loci": "p11 l10-12 c2",
+    "gloss": "\"could benefit from a premise selection or a proof-script selection model in the same way it benefits from perfect premises\"",
+    "hedged": true,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:71",
+    "raw": "dominance(proof-synthesis, coq, collaboration, stacking, ProofCoop[stack]) ?",
+    "loci": "§3.1.4 p1332 l41-52 c1",
+    "gloss": "meta-model learns which component model suits the current proof state",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [
+     [
+      "similarity(goals, semantic) = recognisable-by-llm"
+     ]
+    ],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:103",
+    "raw": "theorems(proof-synthesis, coq, coqgym-test, pop=CoqGymTest, ProofCoop[stack]) ? vs Diva",
+    "loci": "p1328 l31-34 c1 p1333 l58-60 c2",
+    "gloss": "intro: stack prediction \"can synthesize more proofs than the union of those synthesized by all component models\"; findings: \"proves more theorems than a Diva combination within the same search space\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:146",
+    "raw": "failures(proof-synthesis, coq, search, crash, ProofCoop[union]) ?",
+    "loci": "§3.2.3 p1333 l44-68 c1",
+    "gloss": "stack overflow and timeouts; caches of 3-tactic failing sub-paths and of failed paths; up to 5 × #models reruns; \"reduces the chances that a search fails because of an error caused by a single model\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "cache(sub-paths, crashing) = kept",
+       "paths(crashing, reattempted) = none",
+       "failures(proof-synthesis, coq, search) = reduced"
+      ]
+     }
+    ],
+    "unless": [
+     [
+      "paths(failing) > attempts"
+     ]
+    ],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "none | none | reviews | design | asserted",
+  "technique": "none",
+  "subjectRole": "none",
+  "objectClass": "reviews",
+  "family": "design",
+  "direction": "asserted",
+  "papers": [
+   "group_versus_individual_review_requests",
+   "improving_code_reviewer_recommendation"
+  ],
+  "areas": [
+   "human"
+  ],
+  "nInstances": 3,
+  "measures": [
+   "novelty",
+   "recommendation",
+   "guardrail-metrics"
+  ],
+  "instances": [
+   {
+    "id": "human/group_versus_individual_review_requests:77",
+    "raw": "novelty(mozilla, review, post-2018) ?",
+    "loci": "§2.1 p3 l14-16",
+    "gloss": "no study of Mozilla code review since the 2018 move to Phabricator -- SPECFAIL:NO-VERB",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "human/group_versus_individual_review_requests:79",
+    "raw": "recommendation(group-review, industry) ?",
+    "loci": "§5.2 p10 l11-13",
+    "gloss": "\"organizations consider using group review requests, in addition to individual requests\"; prescriptive -- SPECFAIL:NO-VERB",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "human/improving_code_reviewer_recommendation:135",
+    "raw": "guardrail-metrics(reviewer-recommendation) ?",
+    "loci": "§4.1 table3 §10 p10 l34-44 p11 l23-51 p20 l37-40",
+    "gloss": "a goal/guardrail metric set (TopN accuracy, TimeInReview, TimeSpent, Latency, Clicks, Workload) offered as a reusable instrument, TimeSpent as the rubber-stamping check -- SPECFAIL:INSTRUMENT",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "mutation-testing | proposed | mutation | cost | parity",
+  "technique": "mutation-testing",
+  "subjectRole": "proposed",
+  "objectClass": "mutation",
+  "family": "cost",
+  "direction": "parity",
+  "papers": [
+   "hybrid_fault_driven_mutation_testing",
+   "mutdafny_a_mutation_based_approach_t"
+  ],
+  "areas": [
+   "testing"
+  ],
+  "nInstances": 2,
+  "measures": [
+   "time"
+  ],
+  "instances": [
+   {
+    "id": "testing/hybrid_fault_driven_mutation_testing:113",
+    "raw": "runtime(mutation, python, per-mutant, PyTation) ≈ 25.2 s/mutant vs CosmicRay",
+    "loci": "p10 l53-55",
+    "gloss": "CosmicRay 24.8 s/mutant; \"comparable\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/mutdafny_a_mutation_based_approach_t:159",
+    "raw": "runtime(mutation-testing, dafny, per-file, phase=generation, MutDafny) ≈ 1× vs MutDafny[analysis]",
+    "loci": "§6.3.3 p11 l36-42",
+    "gloss": "\"similar average runtimes ... approximately divided between mutant generation and verification\"; Figure 3's means are 358.9 s vs 972.7 s (0.37×), only the medians are close (141.2 s vs 162.7 s); a comparison between two phases of one system, which vs takes as a config -- SPECFAIL:OTHER",
+    "hedged": false,
+    "conflict": true,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "mutation-testing | proposed | mutation | cost | asserted",
+  "technique": "mutation-testing",
+  "subjectRole": "proposed",
+  "objectClass": "mutation",
+  "family": "cost",
+  "direction": "asserted",
+  "papers": [
+   "hybrid_fault_driven_mutation_testing",
+   "mutdafny_a_mutation_based_approach_t"
+  ],
+  "areas": [
+   "testing"
+  ],
+  "nInstances": 2,
+  "measures": [
+   "time"
+  ],
+  "instances": [
+   {
+    "id": "testing/hybrid_fault_driven_mutation_testing:116",
+    "raw": "runtime(mutation, python, parallel, {PyTation, CosmicRay}) ?",
+    "loci": "p10 l56-57",
+    "gloss": "both tools support parallel execution, said to mitigate runtime cost; not measured",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "testing/mutdafny_a_mutation_based_approach_t:162",
+    "raw": "runtime(mutation-testing, dafny, per-project, MutDafny) ?",
+    "loci": "§6.3.3 p10 l83-86",
+    "gloss": "per-file runtimes \"may be acceptable\" but \"raise scalability concerns for multi-file projects\"; no multi-file measurement",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [
+     [
+      "parallelism(scanner, mutator) = on"
+     ]
+    ],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | proposed | proofs | correctness | asserted",
+  "technique": "proof-synthesis",
+  "subjectRole": "proposed",
+  "objectClass": "proofs",
+  "family": "correctness",
+  "direction": "asserted",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 2,
+  "measures": [
+   "soundness",
+   "completeness"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:55",
+    "raw": "soundness(proof, coq, Cobblestone) ?",
+    "loci": "abstract p1 l29-31 c1",
+    "gloss": "\"a correct proof that is guaranteed to be sound, despite the reliance on unsound LLMs\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "check(proof, coq-itp) = every-candidate",
+       "soundness(proof, coq) = guaranteed"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:68",
+    "raw": "completeness(proof-synthesis, coq, consolidation, ProofCoop[union]) ?",
+    "loci": "§3.1.1 p1331 l38-48 c1",
+    "gloss": "duplicate tactics disallowed; tactic sets replaced by subsuming tactics \"so as not to prune any valid search paths\"",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "proof-synthesis | baseline | proofs | effectiveness | assoc",
+  "technique": "proof-synthesis",
+  "subjectRole": "baseline",
+  "objectClass": "proofs",
+  "family": "effectiveness",
+  "direction": "assoc",
+  "papers": [
+   "cobblestone_a_divide_and_conquer_app",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 2,
+  "measures": [
+   "success-rate",
+   "theorems-proved"
+  ],
+  "instances": [
+   {
+    "id": "formal/cobblestone_a_divide_and_conquer_app:118",
+    "raw": "success-rate(theorem, coq, ChainOfThought) depends-on llm",
+    "loci": "p8 l42-45 c2 fig8 p8 l39 c1 p8 l49 c1",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:151",
+    "raw": "theorems(proof-synthesis, coq, test500, pop=Test500, models, Diva) saturating-in models",
+    "loci": "fig6 p1335 l4-14 §4.5 p1335 l25-28 c2",
+    "gloss": "98.8, 110.2, 116.8, 121.0 for 2-5 models; \"the benefit of Diva combination itself decreases\"; each value is the mean over all C(5,X) model combinations",
+    "hedged": false,
+    "conflict": false,
+    "because": [
+     {
+      "hedged": false,
+      "links": [
+       "ability(models, usable-tactics) = ceiling",
+       "gain(added-model) decreasing-in models",
+       "theorems(proof-synthesis, coq, test500) saturating-in models"
+      ]
+     }
+    ],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   }
+  ]
+ },
+ {
+  "key": "none | none | proofs | cost | worse",
+  "technique": "none",
+  "subjectRole": "none",
+  "objectClass": "proofs",
+  "family": "cost",
+  "direction": "worse",
+  "papers": [
+   "do_unit_proofs_work_an_empirical_stu",
+   "proofcoop_collaborative_automated_fo"
+  ],
+  "areas": [
+   "formal"
+  ],
+  "nInstances": 2,
+  "measures": [
+   "cost",
+   "nodes"
+  ],
+  "instances": [
+   {
+    "id": "formal/do_unit_proofs_work_an_empirical_stu:49",
+    "raw": "cost(unit-proofing, memory-safety, strategy=top-down) > ? vs strategy=bottom-up",
+    "loci": "§4.2.1 p4 c2 l8-11",
+    "gloss": "top-down accurate models first \"depends on existing specifications or project-wide knowledge, increasing its potential cost\"; not measured",
+    "hedged": true,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 0
+   },
+   {
+    "id": "formal/proofcoop_collaborative_automated_fo:137",
+    "raw": "nodes(proof-synthesis, coq, search-tree, depth=10, width=5, models) increasing-in models",
+    "loci": "§3.1.1 p1330 l66-73 c2",
+    "gloss": "",
+    "hedged": false,
+    "conflict": false,
+    "because": [],
+    "unless": [],
+    "assume": [],
+    "stat": [],
+    "signs": 3
+   }
+  ]
+ }
+]

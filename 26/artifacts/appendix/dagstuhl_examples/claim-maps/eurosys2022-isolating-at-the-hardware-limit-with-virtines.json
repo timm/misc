@@ -1,0 +1,196 @@
+{
+  "schema": "triple-a/claim-map@1",
+  "example_id": "eurosys2022-isolating-at-the-hardware-limit-with-virtines",
+  "paper": {
+    "title": "Isolating Functions at the Hardware Limit with Virtines",
+    "short_title": "Virtines",
+    "authors": ["Nicholas C. Wanninger", "Joshua J. Bowden", "Kirtankumar Shetty", "Ayush Garg", "Kyle C. Hale"],
+    "venue": "EuroSys 2022",
+    "doi": "10.1145/3492321.3519553",
+    "local_pdf": "3492321.3519553.pdf",
+    "pages": { "first": 644, "last": 662 },
+    "references_pages": { "first": 658, "last": 660 },
+    "testbed": {
+      "text": "on tinker, an AMD EPYC 7281 (Naples; 16 cores; 2.69 GHz) machine with 32 GB DDR4 memory running stock Linux kernel version 5.9.12. [...] We used a Dell XPS 9500 with an Intel i7 10750H (Comet Lake; 6 cores) for SGX measurements. This machine has 32 GB DDR4 and runs stock Ubuntu 20.04 (kernel version 5.13.0-28). We used gcc 10.2.1 to compile Wasp (C/C++), clang 10.0.1 for our C-based virtine language extensions, and NASM v2.14 for assembly-only virtines.",
+      "section": "4.1",
+      "page": 647
+    }
+  },
+  "artifact": {
+    "doi": "10.5281/zenodo.6350453",
+    "repository": "https://github.com/virtines/wasp",
+    "badges": ["available", "functional", "reproduced"],
+    "award": "Distinguished Artifact"
+  },
+  "appendix": {
+    "form": "in-paper",
+    "standard": "EuroSys 2022 Artifact Appendix",
+    "pages": { "first": 661, "last": 662 },
+    "sections": [
+      { "id": "A.1", "title": "Abstract", "present": true },
+      { "id": "A.2.1", "title": "How to access", "present": true },
+      { "id": "A.2.2", "title": "Hardware dependencies", "present": true },
+      { "id": "A.2.3", "title": "Software dependencies", "present": true },
+      { "id": "A.2.4", "title": "Benchmarks", "present": true },
+      { "id": "A.3", "title": "Set-up", "present": true },
+      { "id": "A.4.1", "title": "Major Claims", "present": true },
+      { "id": "A.4.2", "title": "Experiments", "present": true },
+      { "id": "A.5", "title": "Notes on Reusability", "present": true }
+    ],
+    "access": "All code for virtines and Wasp is organized under the Virtines Github organization. This can be accessed at https://github.com/virtines. The primary repository that will be used for this Artifact is Wasp, which is at https://github.com/virtines/wasp. The DOI for our artifact is 10.5281/zenodo.6350453.",
+    "hardware": "Wasp currently supports x64 hardware, including AMD and Intel. Hardware virtualization extensions are a requirement (SVM on AMD, VT-x on Intel), so hardware from the last decade or so should work fine.",
+    "software": "The primary dependence is on a hosted hypervisor framework (namely, kvm on Linux). While early versions of Wasp ran on Hyper-V, the port of our compiler extensions and benchmarks is not yet complete, so for this artifact we focus on Linux. We also rely on the following packages and libraries: netwide assembler (nasm); curl development libraries (libcurl-dev on Debian-based distros); Clang C compiler (version 10 or newer); LLVM and development headers (llvm and llvm-dev); cmake; Virtual environments for Python3 (python3.8-venv). It is possible to run Wasp in a nested virtualization environment (as long as nested virtualization with kvm is enabled), but we recommend running on a bare-metal machine to get reasonable performance.",
+    "setup": "We recommend evaluators follow the guidance in our repo (README.md). To build Wasp, see the sections titled “Environment Setup,” “Prerequisites,” and “Building and Installing.” As described there, we recommend an environment like Cloudlab or Chameleon Cloud. We provide a Cloudlab profile and instructions for Chameleon in our README document.",
+    "workflow": {
+      "text": "To re-run all experiments, you can simply run make artifacts.tar as described in our README. This will take roughly five minutes to run to completion and generate data and plots, which can then be found in artifacts.tar. Once the results are generated, they can be compared with the data from the paper (which can be also be found in data_example/gold/). We have also provided data we have generated on many other machines. These can also be found in data_example/*; the machine and software environment descriptions can be found in data_example/README.md.",
+      "commands": ["make smoketest", "make artifacts.tar"],
+      "reference_data": "data_example/gold/"
+    },
+    "reusability": "If you would like to explore using embedded Wasp with your programs, we provide additional guidance in the “Embedding Wasp” section of our repo’s README. Developers can interact with the runtime library directly using our API or indirectly using our compiler extensions."
+  },
+  "evidence": [
+    { "id": "F2", "kind": "figure", "label": "Figure 2", "caption": "Lower bounds on execution context creation in cycles (measured with rdtsc).", "section": "4.2", "page": 647,
+      "elided": { "page": 661, "quote": "Note that we see Figure 2 as a subset of the results in Figure 8, so we elide it in the artifact." } },
+    { "id": "T1", "kind": "table", "label": "Table 1", "caption": "Boot time breakdown for our minimal runtime environment on KVM. These are minimum latencies observed per component, measured in cycles.", "section": "4.2", "page": 648 },
+    { "id": "F3", "kind": "figure", "label": "Figure 3", "caption": "Latency to run a function in the three classic operating modes on x86. Note the use of a false origin to highlight relative differences.", "section": "4.2", "page": 648 },
+    { "id": "F4", "kind": "figure", "label": "Figure 4", "caption": "Latency for echo server startup milestones in protected mode (no paging).", "section": "4.2", "page": 648 },
+    { "id": "F8", "kind": "figure", "label": "Figure 8", "caption": "Creation latencies for execution contexts on modern AMD and Intel platforms, including Wasp virtines and SGX where available. Note the log scale on the horizontal axis.", "section": "5.2", "page": 651 },
+    { "id": "F11", "kind": "figure", "label": "Figure 11", "caption": "Latency of virtines as computational intensity increases. Note the log scale on the vertical axis.", "section": "6.1", "page": 652 },
+    { "id": "T2", "kind": "table", "label": "Table 2", "caption": "Comparing costs of crossing isolation boundaries.", "section": "6.1", "page": 652 },
+    { "id": "F12", "kind": "figure", "label": "Figure 12", "caption": "Impact of image size on start-up latency.", "section": "6.2", "page": 652 },
+    { "id": "F13", "kind": "figure", "label": "Figure 13", "caption": "Mean response latency (a) and harmonic mean of throughput (b) for a simple HTTP server written in C, with each request handled natively and in a virtine (with and without snapshotting).", "section": "6.3", "page": 653 },
+    { "id": "S6.4", "kind": "section", "label": "§6.4 Integration with Library Code", "caption": "OpenSSL AES block cipher run in virtine context; “virtines only incur a 17× slowdown relative to native execution with snapshotting.”", "section": "6.4", "page": 653 },
+    { "id": "F14", "kind": "figure", "label": "Figure 14", "caption": "Slowdown of JavaScript virtines relative to native. The baseline latency is 419μs.", "section": "6.5", "page": 654 },
+    { "id": "F15", "kind": "figure", "label": "Figure 15", "caption": "Serverless virtine performance compared to OpenWhisk’s container-based platform.", "section": "7.1", "page": 655 }
+  ],
+  "claims": [
+    { "id": "C1", "label": "Boot components", "page": 661, "experiments": ["E1"], "cites": ["T1"],
+      "text": "The core components of virtual context creation comprise only a few tens of thousands of cycles. We show this in experiment (E1) described in Section 4.2, whose results are shown in Table 1." },
+    { "id": "C2", "label": "Processor modes", "page": 661, "experiments": ["E2"], "cites": ["F3"],
+      "text": "The latency to run a function in different processor modes can vary (e.g., 16-bit mode is cheaper on some microarchitectures), presenting an opportunity for optimization when building virtual contexts. We show this in experiment (E2) in Section 4.2 of the paper, whose results are depicted in Figure 3." },
+    { "id": "C3", "label": "Sub-millisecond server", "page": 661, "experiments": ["E3"], "cites": ["F4"],
+      "text": "A runtime system that boots a basic server in a minimal execution environment can achieve response times <1ms, even without optimizations. We show this in experiment (E3) in Section 4.2 of the paper, whose results are shown in Figure 4." },
+    { "id": "C4", "label": "Hardware limit", "page": 661, "experiments": ["E4"], "cites": ["F8"],
+      "text": "Virtual context creation latencies with Wasp approach the hardware limit of the vmrun/vmcall instruction by employing optimizations. We show this in experiment (E4) in Section 5.2 of the paper (Figure 8). Note that we see Figure 2 as a subset of the results in Figure 8, so we elide it in the artifact." },
+    { "id": "C5", "label": "Amortization", "page": 661, "experiments": ["E5"], "cites": ["F11"],
+      "text": "Virtine creation overheads can be amortized with roughly 100μs of work. In finer-grained scenarios, snapshotting can reduce overheads significantly, pushing the amortization point down by about 10×. We show this in experiment (E5) in Section 6.1 of the paper (Figure 11)." },
+    { "id": "C6", "label": "Image size", "page": 661, "experiments": ["E6"], "cites": ["F12"],
+      "text": "Once virtine image size reaches around 2MB, start-up latency becomes bottlenecked by memory bandwidth. We show this in experiment (E6) in Section 6.2 of the paper (Figure 12)." },
+    { "id": "C7", "label": "HTTP throughput", "page": 661, "experiments": ["E7"], "cites": ["F13"],
+      "text": "An HTTP server using our virtine compiler extensions experiences a less than 20% drop in throughput relative to a native environment. We show this in experiment (E7) in Section 6.3 of the paper (Figure 13)." },
+    { "id": "C8", "label": "JavaScript engine", "page": 661, "experiments": ["E8"], "cites": ["F14"],
+      "text": "Virtines can be integrated with an off-the-shelf Javascript engine, with acceptable (< 1.5×) slow-downs (∼2×). Snapshotting improves performance when environment setup in the virtual context is non-trival. We show this in experiment (E8) in Section 6.5 of the paper (Figure 14)." }
+  ],
+  "experiments": [
+    { "id": "E1", "title": "Boot Breakdown", "page": 662, "evaluates": ["C1"], "evidence": ["T1"],
+      "time": { "text": "1 sec.", "compute_seconds": 1 },
+      "description": "This experiment evaluates the various components that comprise booting a virtual context. Use this to evaluate claim (C1).",
+      "commands": ["make figure1_data"],
+      "outputs": ["data/figure1_data.csv"],
+      "expected": "The results will appear in data/figure1_data.csv. You should see that the total average cycle counts less than ∼100K cycles (ignoring the first run). The transition to protected mode (prot) and the identity mapping (id map) will be the most expensive components of the boot process." },
+    { "id": "E2", "title": "Mode latency", "page": 662, "evaluates": ["C2"], "evidence": ["F3"],
+      "time": { "text": "5 sec.", "compute_seconds": 5 },
+      "description": "This experiment evaluates the time to run a recursive implementation of fib(20) in 16-bit mode, 32-bit (protected) mode, and 64-bit (long) mode. Use this to evaluate claim (C2).",
+      "commands": ["make fig3.pdf"],
+      "outputs": ["fig3.pdf"],
+      "expected": "You can see the results in fig3.pdf. In most machines the time to run the function will vary with processor modes, but on some there is little difference. The point here is that there is room for a virtine compiler to leverage hardware knowledge to optimize code generated for virtine context." },
+    { "id": "E3", "title": "Echo server", "page": 662, "evaluates": ["C3"], "evidence": ["F4"],
+      "time": { "text": "5 sec.", "compute_seconds": 5 },
+      "description": "This experiment shows that with a minimal virtual exection context, an HTTP server can achieve response times <1ms. Use this to evaluate claim (C3).",
+      "commands": ["make fig4.pdf"],
+      "outputs": ["fig4.pdf"],
+      "expected": "You can see the results in fig4.pdf. You should see that the time to get an HTTP response should be somewhere between 100K and 500K cycles." },
+    { "id": "E4", "title": "Context creation", "page": 662, "evaluates": ["C4"], "evidence": ["F8"],
+      "time": { "text": "5 sec.", "compute_seconds": 5 },
+      "description": "This experiment shows that Wasp can achieve start-up latencies close to the hardware limit (the vmrun/vmcall instruction on x86 hardware). Use this to evaluate claim (C4).",
+      "commands": ["make fig8.pdf"],
+      "outputs": ["fig8.pdf"],
+      "expected": "You can see the results in fig8.pdf. You should see that the “Wasp+C” and “Wasp+CA” bars appear relatively close to the vmrun bar and outperform pthreads." },
+    { "id": "E5", "title": "Virtine overheads", "page": 662, "evaluates": ["C5"], "evidence": ["F11"],
+      "time": { "text": "30 sec.", "compute_seconds": 30 },
+      "description": "This experiment demonstrate how much computation is necessary to amortize virtine creation overheads. Use this to evaluate claim (C5).",
+      "commands": ["make fig11.pdf"],
+      "outputs": ["fig11.pdf"],
+      "expected": "You can see the results in fig11.pdf. You should see the bars even out in the 100μs range, indicating that 100μs of computation are necessary to amortize creation overheads. Snapshotting should significantly improve call latency for smaller image sizes." },
+    { "id": "E6", "title": "Image size impact", "page": 662, "evaluates": ["C6"], "evidence": ["F12"],
+      "time": { "text": "3 sec.", "compute_seconds": 3 },
+      "description": "This experiment demonstrates the impact of image size on virtine creation latency. Use this to evaluate claim (C6).",
+      "commands": ["make fig12.pdf"],
+      "outputs": ["fig12.pdf"],
+      "expected": "You can see the results in fig12.pdf. You should see a knee in the curve somewhere around 1-2MB. This is where virtine creation is becoming memory bandwidth bound. Where exactly the knee occurs depends on the memory copy bandwidth of the machine." },
+    { "id": "E7", "title": "HTTP server", "page": 662, "evaluates": ["C7"], "evidence": ["F13"],
+      "time": { "text": "1 min.", "compute_seconds": 60 },
+      "description": "This shows the latency and throughput of serving HTTP requests in a virtine (with and without snapshotting optimization) vs. native execution. Use this to evaluate claim (C7).",
+      "commands": ["make fig13_lat.pdf", "make fig13_tput.pdf"],
+      "outputs": ["fig13_lat.pdf", "fig13_tput.pdf"],
+      "expected": "You can see the results in fig13_lat.pdf and fig13_tput.pdf. Expect to see a little more than 2× increase in latency and 2× drop in throughput relative to native. Snapshotting may actually reduce performance on this experiment on machines with limited memory bandwidth. Most of the performance drop is caused by hypercall interactions." },
+    { "id": "E8", "title": "Javascript virtines", "page": 662, "evaluates": ["C8"], "evidence": ["F14"],
+      "time": { "text": "3 sec.", "compute_seconds": 3 },
+      "description": "This shows the slowdown of launching Javascript virtines with various optimizations. Use this to evaluate claim (C8).",
+      "commands": ["make fig14.pdf"],
+      "outputs": ["fig14.pdf"],
+      "expected": "You can see the results in fig14.pdf. You should see that snapshotting has a real effect given the amount of runtime initialization that takes place in the Duktape JavaScript engine. The slowdown for virtines without optimizations (the leftmost bar) should be in the 1.5–2× range." }
+  ],
+  "findings": [
+    { "id": "V-1", "severity": "critical", "category": "contradiction", "targets": ["C7", "E7", "F13"],
+      "summary": "The claim promises a throughput drop under 20%; the experiment tells evaluators to expect a 2× drop.",
+      "detail": "An evaluator who sees the 2× drop that E7 predicts cannot confirm C7 as written. The paper body reports 12% for the snapshotting variant only, so the claim also leaves unstated which variant it covers.",
+      "citations": [
+        { "page": 661, "quote": "experiences a less than 20% drop in throughput relative to a native environment" },
+        { "page": 662, "quote": "Expect to see a little more than 2× increase in latency and 2× drop in throughput relative to native." },
+        { "page": 653, "quote": "virtines with snapshots incur only a 12% decrease in throughput relative to the baseline" }
+      ] },
+    { "id": "V-2", "severity": "warning", "category": "unsupported-claim", "targets": ["C5", "F11"],
+      "summary": "The “about 10×” snapshotting gain in C5 does not appear in §6.1, which reports 2.5×.",
+      "detail": "E5's expected result only asks for bars that “even out in the 100μs range”, so nothing in the workflow tests the 10× figure.",
+      "citations": [
+        { "page": 661, "quote": "pushing the amortization point down by about 10×" },
+        { "page": 652, "quote": "producing an overall speedup of 2.5× relative to virtines without snapshotting for fib(0)" }
+      ] },
+    { "id": "V-3", "severity": "warning", "category": "contradiction", "targets": ["C8", "E8", "F14"],
+      "summary": "C8 gives two slowdown bounds at once (< 1.5× and ∼2×); E8 expects 1.5–2×; Figure 14 labels the unoptimized bar 543μs against a 419μs baseline.",
+      "detail": "543/419 ≈ 1.30×, which satisfies the claim's “< 1.5×” but falls outside E8's 1.5–2× expectation. The tolerance an evaluator should apply is ambiguous.",
+      "citations": [
+        { "page": 661, "quote": "with acceptable (< 1.5×) slow-downs (∼2×)" },
+        { "page": 662, "quote": "The slowdown for virtines without optimizations (the leftmost bar) should be in the 1.5–2× range." },
+        { "page": 654, "quote": "The baseline latency is 419μs." }
+      ] },
+    { "id": "V-4", "severity": "warning", "category": "coverage-gap", "targets": ["F15", "S6.4", "T2"],
+      "summary": "Three result-bearing parts of the paper have no claim or experiment: the OpenWhisk serverless comparison (Figure 15), the OpenSSL integration (§6.4) and the isolation-cost comparison (Table 2).",
+      "detail": "Table 2 mostly quotes published numbers, so its omission is defensible; Figure 15 and the 17× OpenSSL slowdown are measured results presented as evidence in the paper.",
+      "citations": [
+        { "page": 654, "quote": "virtines only incur a 17× slowdown relative to native execution with snapshotting" }
+      ] },
+    { "id": "V-5", "severity": "warning", "category": "missing-requirement", "targets": ["E4", "F8"],
+      "summary": "Half of Figure 8 is measured on an SGX-enabled Intel laptop, but A.2.2 lists only x64 with SVM or VT-x.",
+      "detail": "The appendix does not say whether E4 regenerates the SGX panel or what happens on hardware without SGX.",
+      "citations": [
+        { "page": 650, "quote": "We also measured these costs on a recent SGX-enabled Intel platform and observed similar behavior, as shown in the bottom half of Figure 8." }
+      ] },
+    { "id": "V-6", "severity": "note", "category": "missing-expectation", "targets": ["C3", "E3"],
+      "summary": "C3 is stated in milliseconds; E3's pass range is stated in cycles (100K–500K), with no conversion for the evaluator's CPU.",
+      "citations": [
+        { "page": 662, "quote": "the time to get an HTTP response should be somewhere between 100K and 500K cycles" }
+      ] },
+    { "id": "V-7", "severity": "note", "category": "naming", "targets": ["E1", "T1"],
+      "summary": "E1's make target and output are named figure1_data, but they reproduce Table 1.",
+      "citations": [
+        { "page": 662, "quote": "Run make figure1_data." }
+      ] },
+    { "id": "V-8", "severity": "note", "category": "pinning", "targets": [],
+      "summary": "Toolchain versions are open-ended (“version 10 or newer”), while §4.1 records gcc 10.2.1, clang 10.0.1, NASM v2.14 and Linux 5.9.12.",
+      "citations": [
+        { "page": 661, "quote": "Clang C compiler (version 10 or newer)" }
+      ] },
+    { "id": "V-9", "severity": "strength", "category": "strength", "targets": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"],
+      "summary": "Every experiment names one make target, its output file and a concrete expected result, and gold data ships for comparison.",
+      "citations": [
+        { "page": 662, "quote": "they can be compared with the data from the paper (which can be also be found in data_example/gold/)" }
+      ] }
+  ],
+  "provenance": {
+    "source": "3492321.3519553.pdf, Appendix A (pp. 661–662) and paper body",
+    "method": "Appendix text extracted with pypdf 5.1.0 and checked against the rendered pages; links taken only from statements in the appendix.",
+    "date": "2026-09-15"
+  }
+}

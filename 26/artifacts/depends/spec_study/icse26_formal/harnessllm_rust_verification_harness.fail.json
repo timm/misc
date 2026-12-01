@@ -1,0 +1,15 @@
+{"paper":"harnessllm_rust_verification_harness","kind":"Rust verification, LLM harness generation","n_claims":107,"n_expressible_clean":106,
+ "fails":[
+  {"claim":"Macros make up a small portion of most Rust codebases, so missing macro-generated functions in tracing has minimal impact on the results","locus":"p10 l16-24 c2","class":"OTHER","nearest_dsl":"precision(scenarios, preservation, HarnessLLM[gpt41]) independent-of macro-generated-functions @ p10 l16-24 c2 -- \"macros make up a small portion of most Rust codebases, so this limitation has minimal impact on the results\"; asserted, never measured, but the relation form reads as evidenced -- SPECFAIL:OTHER","what_is_missing":"`?` marks an asserted, unmeasured value but it takes the place of the relation, so a relational claim with no number (independent-of, depends-on) cannot be marked as asserted-only and reads the same as an evidenced null result; the nested quantifier 'small share in most codebases' is also lost. New class: an unevidenced relational claim.","proposal":"Allow `?` as a trailing marker after any relation (e.g. `f(X) independent-of m ?`) meaning 'asserted, not evidenced', so asserted trends and null effects are distinguishable from measured ones."}
+ ],
+ "checker_warnings":[],
+ "new_measures_used":["harness","workflow","phases","algorithm","prompts","checker","success-rate","attempts","time","cost","coverage","bounds","misuse","robustness"],
+ "new_verbs_wanted":[],
+ "v11_used":{"stat":2,"set_subject":0,"variadic_vs":1,"family":7,"pop":3,"n":0,"ns":0,"coded":0,"new_verb":3,"new_relation":0},
+ "v12_used":{"member_child":0,"condition_vs":2,"kofn":10,"shown":8,"key_subject":0,"independent_of":3,"novel":1,"stat_new":2},
+ "v13_used":{"hedge":2,"cite_ref":2,"best_of":6,"mexpr_value":0,"peaks_at":0,"defines":3,"cite_or_oracle":0,"stat_v13":0,"ordinal":2,"goal_vs":1},
+ "because":9,
+ "unless":4,
+ "assume":4,
+ "notes":"Checker clean. A tool paper with plain counts and rates and no statistics, so v1.0-v1.3 carries it: LLM backends and ablation prompts are configs, @Pass<=k is a rounds= key, best/worst LLM uses max{}/min{}, 'first work' uses novel vs [refs], asserted directional claims use `> ?`. Eight ! lines record internal inconsistencies: Table 2 scenarios sum to 293, not 294; the text names 3 fully preserved libraries, but Table 2 shows 4 (p256); non-preserved scenarios are said to be excluded, yet 294 harnesses (> 272 preserved) are reported; FULL @Pass=0 average 80.6 vs row mean 80.1 and Fig. 13's 80.06; Fig. 13 GPT-4.1 @Pass<=5 99.67 vs Table 3 97.8; SNG @Pass=0 average 23.1 vs row mean 24.9 (the other average cells match row means); #Generations average 46 vs 428/9 = 47.6. Also noted: 94.66% is an unweighted library mean (pooled 92.8%); the six 'memory safety bugs' are all panics (overflow, bounds, char boundary); arXiv version, not the camera-ready."
+}
