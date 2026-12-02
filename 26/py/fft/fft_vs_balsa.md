@@ -10,7 +10,11 @@ the immediate thing is
 
 ## Overall
 
-see fft\_vs\_balsa.pdf. Images from a (5 x 2) cross val.
+see fft\_vs\_balsa.pdf. Images from a (5 x 2) cross val on 62 moot
+data sets: 19 for regression; 20, 12 and 11 for optimization with 2, 3
+and 4+ goals. (that is every moot set with a numeric goal, at most 100
+columns, and not FFM* or Health*. regression also needs at most 10,000
+rows; optimization samples 1,024 rows so any size will do.)
 
 - code and data: https://github.com/timm/misc/tree/master/26/py/fft
 - the chart:
@@ -31,16 +35,18 @@ see fft\_vs\_balsa.pdf. Images from a (5 x 2) cross val.
 
 ### Plot 1, LHS, is single goal regression
 
-- uses all training data
+- uses every row of each set: half to train, half to test (blue and
+  green train on only 256 of those rows)
 - mae    = mean(abs(pred-actual))
 - y-axis = mae / mae of always predicting the training mean, i.e. 1.0
   = no better than the black line (just predict the mean)
 
-### Plots 2,3,4, RHS, are optimization
+### Plot 2, RHS, is optimization
 
-- plot2 = 2 goals
-- plot3 = 3 goals
-- plot4 = 4+ goals
+- all 43 multi-goal sets in one plot; each set's goal count is in
+  brackets after its name
+- sets sorted by the mean of all five lines (easy on the left, hard
+  on the right), which gives the smoothest lines
 - learn from 45 random examples from training data
 - build model on training
 - use model to guess sort order of the holdout test set.
@@ -53,14 +59,25 @@ see fft\_vs\_balsa.pdf. Images from a (5 x 2) cross val.
 
 ### Algorithms
 
+fft.py does two things, and every fft.py line is a mix of them:
+
+- grow(d, cap, bins) = build one tree, at most d deep, from at most
+  cap training rows, cutting numerics on bins pre-computed bins.
+- squash = turn that tree into ffts (at each level, one side becomes
+  a single leaf), keep the best one. an fft = grow + squash.
+
 - red    = balsa(30). a lightweight ensemble method i have been working
            on. extensively optimized. its models are 30 trees.
 - yellow = balsa(1). single tree (no ensemble).
-- blue   = fft. i.e. build a binary tree, then generate ffts by
-           collapsing any subtree to a leaf. pre-discretizes all
-           numerics prior to tree building.
-- green  = fft without pre-discretization.
+- blue   = grow(d=5, cap=256, bins=16) + squash. the fft.
+- green  = grow(d=5, cap=256, no bins) + squash. the fft without
+           pre-discretization.
+- light blue = grow(d=10, no cap, bins=16). no squash, so not an fft:
+           a plain tree (regression plot only; "fulltree" in the
+           code).
 - black  = straw man (just predict mean).
+- cap only bites in regression. in optimization everything trains on
+  the same 45 labels. balsa has no cap and uses its own defaults.
 
 ## Results
 
@@ -75,31 +92,26 @@ of times ranked #1 in these different treatments).
 
 ### Runtime
 
-balsa runs in LuaJIT; the FFTs are plain Python, run in PyPy. CPU
-seconds to bin, fit and predict, summed over every run (all 10 runs,
-all sets), one core:
+balsa runs in LuaJIT; fft.py is plain Python, run in PyPy. CPU seconds
+to bin, fit and predict, summed over every run (all 10 runs, all
+sets), one core:
 
-                 balsa(30)  balsa(1)  fft    fft, no bins
-    regression   7.9        1.5       0.7    0.7
-    optimization 3.0        1.3       0.5    0.5
+                 balsa(30)  balsa(1)  fft   fft, no bins  fulltree
+    regression   14.2       2.4       0.5   0.4           2.3
+    optimization 5.7        2.3       0.8   0.8
 
-the same fft, in other runtimes (identical predictions in all three):
+(read these as ratios: absolute seconds move by 2x with machine load.)
 
-                 CPython    PyPy      LuaJIT (fft.lua, hatched bar)
-    regression   1.2        0.7       0.7
-    optimization 1.1        0.5       0.8
-
-3.  blue is about 2x faster than yellow (2.0x regression, 2.6x
-    optimization), and about 6x (optimization) to 11x (regression)
-    faster than red. pre-discretization is a useful optimizer only in
-    CPython: there blue is 1.4x to 1.7x faster than green. in PyPy the
-    two run at the same speed.
-4.  blue is a single, unoptimized, plain Python tree, yet in PyPy it
-    runs faster than balsa(1) with all my "clever" optimization tricks
-    (in LuaJIT). PyPy is the cheapest speed-up found: no code change,
-    1.6x to 2x faster than CPython. a line-for-line LuaJIT port of blue
-    is no faster than PyPy (a tie on regression; PyPy wins
-    optimization).
+3.  optimization: blue is about 3x faster than yellow and 7x faster
+    than red. regression: light blue (every row, depth 10) costs the
+    same as yellow and is 5x faster than red; blue (256 rows, depth
+    5) is 5x faster again. pre-discretization makes no speed
+    difference on these small runs in PyPy (it did in CPython: 1.4x
+    to 1.7x).
+4.  blue, green and light blue are single, unoptimized, plain Python
+    trees, yet in PyPy they run as fast as balsa(1) with all my
+    "clever" optimization tricks (in LuaJIT). PyPy is the cheapest
+    speed-up found: no code change, 1.6x to 2x faster than CPython.
 
 ## Results by task
 
@@ -114,29 +126,43 @@ the same fft, in other runtimes (identical predictions in all three):
 7.  red better than blue/green. i.e. cutting off subtrees (as done in
     fft) not recommended for regression
 8.  the regression loss comes from making the tree an FFT, not from
-    dropping the ensemble: red to yellow costs 0.21 to 0.23 (see 6);
-    yellow to blue costs 0.23 to 0.44 (see 7).
+    dropping the ensemble: red to yellow costs 0.20 to 0.22 (see 6);
+    yellow to blue costs 0.22 to 0.45 (see 7). light blue shows it
+    directly: fft.py's own tree, not squashed into an fft, scores
+    0.20, the same as red, and is ranked #1 on 10 of 19 sets (red 7,
+    yellow 6). more rows and more depth do not rescue the fft (not on
+    the chart: on every row, 0.43 at depth 5, 0.42 at depth 10 and
+    15). an fft of depth d has only d+1 leaves; fulltree has about
+    230.
 
 ### Optimization
 
 9.  blue and green are nearly indistinguishable. i.e. for optimization
     ffts can be pre-discretized with minimal/no loss of performance.
-10. many treatments achieve similar results, especially for 2 and 3
-    goal problems
-11. red does best and after that, no method wins in the majority case
+10. many treatments achieve similar results: mean gap is 0.28 for
+    red, 0.33 yellow, 0.33 blue, 0.34 green (random: 0.54). on the
+    easy third of the sets all four are indistinguishable.
+11. red does best (ranked #1 on 32 of 43 sets) and after that, no
+    method wins in the majority case (yellow 19, blue 15, green 16)
 12. more goals is harder for everyone, and blue falls further behind:
-    blue's gap to red is 0.05 at 2 goals and 0.07 at 4+; random goes
-    from 0.49 to 0.64. (goal count is tangled with domain; 8 sets per
-    group.)
-13. everything beats the baselines by a wide margin: about 0.2 to 0.3
-    better than random, in every goal group.
+    blue's gap to red is 0.03 at 2 goals, 0.06 at 3 and 0.09 at 4+;
+    random goes from 0.50 to 0.64. a weak pattern: goal count is
+    tangled with domain, the groups are small (20, 12, 11 sets), and
+    in the plot sets of every goal count are spread along the whole
+    x axis. so this is not broken out on the chart.
+13. everything beats the baselines by a wide margin: about 0.2 better
+    than random, in every goal group.
 14. single runs are noisy: per-run sd is about 0.15 on optimization, so
     one 45-label run can land far from these means.
 
 ### Explanation
 
 15. the red results are deprecated for explanation (too many models),
-    which means that for regression, i'd go yellow (balsa(1))
+    which means that for regression, i'd go one tree: yellow
+    (balsa(1)) or light blue (fulltree), which is as accurate as red
+    here and comes from a 300 line code base (see 8). caveats: depth
+    10 was picked after looking at these sets, and 230 leaves is not
+    much of an explanation.
 16. but fft does well in optimization and its code base is very simple
     (unpolluted by optimization trivia). so for optimization and
     explanation, i'd go fft pre-discretized (add stability to the
@@ -145,8 +171,9 @@ the same fft, in other runtimes (identical predictions in all three):
 ## Tried, did not help
 
 Four variations on blue, all thrown away (code deleted, results kept).
-The numbers in 17 are from the same 5 x 2 runs as the chart; 18 to 20
-are from a rougher rig (128 moot sets, one split per seed).
+The numbers in 17 are from the chart's 5 x 2 rig, when regression
+still trained on at most 512 rows; 18 to 20 are from a rougher rig (128
+moot sets, one split per seed).
 
 17. equal-width bins (bin = (v - lo) / (hi - lo) * 16) instead of
     equal-frequency bins: worse for regression (0.51 vs 0.44), the same
