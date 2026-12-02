@@ -9,214 +9,241 @@ USAGE: python3 sa.py [--key=val ...]
 OPTIONS:
   --file   data file       = $MOOT/optimize/misc/auto93.csv
   --seed   random seed     = 1
-  --val    holdout labels  = 50
+  --val    holdout labels  = 10
   --pool   unlabelled cap  = 1000
   --budget new labels      = 30
   --temp   start temp      = 0.2
   --cool   cooling rate    = 0.9
   --how    sa | near | rand = sa
 
-Design: 50 labelled holdout rows seed a best/rest cache (best =
-top sqrt(n) by disty). SA mutates per x-column along the line
-from rest's mid to best's mid, mass near best; realizes the
-synthetic point as its nearest unlabelled pool row; scores it cheaply by the disty of its
-nearest labelled neighbour (distx); on SA-accept, spends one true
-label and feeds the cache. Returns the best row found.
+Design: val labelled rows seed a best/rest cache (best = top
+sqrt(n) by disty). SA walks: mutate current by extrapolating
+between pairs of best rows; realize as the nearest unlabelled
+pool row; accept on a cheap nearest-neighbour estimate; pay one
+true label per accepted step. The cache's best row is the answer.
+
+Layout tricks: `klass` makes one-line slotted classes, so every
+class shape sits together below. `x4y` moves each global `x4Y`
+function onto class Y as method x, so methods group by purpose
+(create, query, dist, mutate), not by class.
 """
 import os, re, sys, random
-from math import exp, sqrt
-from types import SimpleNamespace as o
+from math import exp, sqrt, log2
 from collections.abc import Iterator
 TINY = 1e-32
 rand = random.random
 any  = random.choice   # shadows builtin; csv() avoids it
 MOOT = os.environ.get("MOOT") or os.path.expanduser("~/gits/moot")
 
-#-- kernel (from xai.py) ----------------------------------------
-def thing(s) -> int|float|bool|str:
+#-- tricks ------------------------------------------------------
+def klass(name: str, **kw) -> type:
+  "Slotted class. Callable defaults are called; passed-in values stored."
+  def __init__(i, **d):
+    for k,v in (kw|d).items():
+      setattr(i, k, v() if callable(v) and k not in d else v)
+  def __repr__(i): return name + str({k:getattr(i,k) for k in kw})
+  return type(name, (), dict(__slots__=tuple(kw), __init__=__init__,
+                             __repr__=__repr__))
+
+def x4y(g: dict) -> None:
+  "Move each global `x4Y` function onto class Y as method x."
+  for name,f in list(g.items()):
+    x,_,y = name.rpartition("4")
+    if x and callable(f) and isinstance(g.get(y), type):
+      setattr(g[y], x, f); del g[name]
+
+#-- klasses -----------------------------------------------------
+Num   = klass("Num",   n=0, mu=0, m2=0)
+Sym   = klass("Sym",   has=dict)
+Tab   = klass("Tab",   names=list, cols=dict, x=list, y=list,
+                       goal=dict, rows=list, mids=None)
+Cache = klass("Cache", tbl=None, all=list, best=None, rest=None)
+
+#-- create ------------------------------------------------------
+def TAB(src) -> "Tab":
+  "Constructor: first row names and types the columns."
+  tbl = Tab()
+  tbl.names = next(src := iter(src))
+  for at,s in enumerate(tbl.names):
+    tbl.cols[at] = Num() if s[0].isupper() else Sym()
+    if s[-1] == "X": continue
+    if s[-1] in "+-": tbl.y += [at]; tbl.goal[at] = s[-1]=="+"
+    else:             tbl.x += [at]
+  for row in src: tbl.add(row)
+  return tbl
+
+def CACHE(tbl) -> "Cache":
+  "Constructor: best and rest are Tabs cloned from tbl's header."
+  return Cache(tbl=tbl, best=TAB([tbl.names]), rest=TAB([tbl.names]))
+
+def add4Num(i, v, inc=1) -> None:
+  if (n := i.n + inc) <= 0: i.n = i.mu = i.m2 = 0; return
+  i.n = n
+  d = v - i.mu; i.mu += inc * d / n
+  i.m2 = max(0, i.m2 + inc * d * (v - i.mu))
+
+def add4Sym(i, v, inc=1) -> None:
+  if (c := i.has.get(v,0) + inc) > 0: i.has[v] = c
+  else: i.has.pop(v, None)
+
+def add4Tab(i, row: list, inc=1) -> None:
+  i.mids = None
+  (i.rows.append if inc > 0 else i.rows.remove)(row)
+  for at,col in i.cols.items():
+    if row[at] != "?": col.add(row[at], inc)
+
+def add4Cache(i, row: list) -> None:
+  "Newcomers start in best; overflow demotes best's worst to rest"
+  i.all += [row]
+  i.best.add(row)
+  while len(i.best.rows) > (int(sqrt(len(i.all))) or 1):
+    doomed = max(i.best.rows, key=i.tbl.disty)
+    i.best.add(doomed, -1); i.rest.add(doomed)
+
+#-- query -------------------------------------------------------
+def div4Num(i) -> float:
+  "standard deviation"
+  return 0 if i.n < 2 else (i.m2/(i.n - 1))**.5
+
+def div4Sym(i) -> float:
+  "entropy"
+  N = sum(i.has.values()) or 1
+  return -sum(v/N * log2(v/N) for v in i.has.values() if v)
+
+def norm4Num(i, v) -> float|str:
+  if v == "?": return v
+  z = (v - i.mu) / (i.div() + TINY)
+  return 1 / (1 + exp(-1.7 * max(-3, min(3, z))))
+
+def mid4Num(i) -> float: return i.mu
+def mid4Sym(i): return max(i.has, key=i.has.get)
+
+def mid4Tab(i) -> list:
+  "Cached centroid, one mid per column; add invalidates"
+  i.mids = i.mids or [col.mid() for col in i.cols.values()]
+  return i.mids
+
+#-- dist --------------------------------------------------------
+def minkowski(vals, p=2) -> float:
+  tot = nn = 0
+  for v in vals: tot += v**p; nn += 1
+  return (tot / (nn or 1)) ** (1/p)
+
+def distx4Sym(i, u, v) -> float|bool:
+  return 1 if u == v == "?" else u != v
+
+def distx4Num(i, u, v) -> float:
+  if u == v == "?": return 1
+  u, v = i.norm(u), i.norm(v)
+  if u == "?": u = 1 if v < .5 else 0
+  if v == "?": v = 1 if u < .5 else 0
+  return abs(u - v)
+
+def disty4Tab(i, row: list) -> float:
+  return minkowski(abs(i.cols[a].norm(row[a]) - i.goal[a])
+                   for a in i.y if row[a] != "?")
+
+def distx4Tab(i, r1: list, r2: list) -> float:
+  return minkowski(i.cols[a].distx(r1[a], r2[a]) for a in i.x)
+
+def neary4Cache(i, row: list) -> float:
+  "disty of the labelled row nearest in x-space"
+  return i.tbl.disty(min(i.all, key=lambda r: i.tbl.distx(r, row)))
+
+#-- mutate ------------------------------------------------------
+def mutate4Cache(i, row: list, p=1.0) -> list:
+  """Walk step: copy of row where each x cell, with probability
+  p, is replaced by a value extrapolated between two best rows
+  (t in -.25..1.25); the cache hides in here and nowhere else."""
+  b1, b2 = any(i.best.rows), any(i.best.rows)
+  out = row[:]
+  for a in i.tbl.x:
+    u, v = b1[a], b2[a]
+    if rand() > p or u == v == "?": continue
+    if "?" in (u, v): out[a] = v if u == "?" else u
+    elif isinstance(i.tbl.cols[a], Sym): out[a] = u if rand() < .5 else v
+    else: out[a] = v + (rand()*1.5 - .25) * (u - v)
+  return out
+
+#-- lib ---------------------------------------------------------
+def thing(s: str) -> int|float|bool|str:
   if (s[1:] if s[:1]=="-" else s).isdigit(): return int(s)
   try: return float(s)
   except ValueError: return s=="True" or (s!="False" and s)
 
-def settings(doc) -> o:
+def settings(doc: str) -> type:
   pat = r"--(\w+)\s+[^=\n]*=\s*(\S+)"
-  return o(**{k: thing(v) for k,v in re.findall(pat, doc)})
+  return type("the", (), {k: thing(v) for k,v in re.findall(pat, doc)})
 
-def csv(file) -> Iterator[list]:
+def csv(file: str) -> Iterator[list]:
   file = os.path.expanduser(file.replace("$MOOT", MOOT, 1))
   with open(file, encoding="utf-8") as f:
     for line in f:
       row = [x.strip() for x in line.split(",")]
       if "".join(row): yield [thing(x) for x in row]
 
-Sym = dict
-def Num(n=0, mu=0, m2=0) -> tuple: return (n, mu, m2)
-def is_sym(i) -> bool: return isinstance(i, dict)
-def sd(num: tuple) -> float: n,_,m2=num; return 0 if n<2 else (max(0,m2)/(n-1))**.5
-
-def count(sym: dict, v, inc=1) -> dict:
-  if (c := sym.get(v,0) + inc) > 0: sym[v] = c
-  else: sym.pop(v, None)
-  return sym
-
-def welford(num: tuple, v, inc=1) -> tuple:
-  n, mu, m2 = num
-  if (n := n + inc) <= 0: return Num()
-  d = v - mu; mu += inc * d / n
-  return (n, mu, m2 + inc * d * (v - mu))
-
-def add(col: tuple|dict, v, inc=1) -> tuple|dict:
-  if v == "?": return col
-  return (count if is_sym(col) else welford)(col, v, inc=inc)
-
-def Tab(src) -> o:
-  def init(names):
-    cols,x,y,goal={},[],[],{}
-    for at, s in enumerate(names):
-      cols[at] = Num() if s[0].isupper() else Sym()
-      if s[-1] == "X": continue
-      if s[-1] in "+-": y += [at]; goal[at] = s[-1]=="+"
-      else:             x += [at]
-    return o(names=names,cols=cols,x=x,y=y,goal=goal,rows=[])
-
-  src = iter(src)
-  tbl = init(next(src))
-  for row in src: addRow(tbl, row)
-  return tbl
-
-def addRow(tbl: o, row: list, inc=1) -> None:
-  (tbl.rows.append if inc > 0 else tbl.rows.remove)(row)
-  for at in tbl.cols: tbl.cols[at] = add(tbl.cols[at], row[at], inc)
-
-def norm(num: tuple, v) -> float|str:
-  if v == "?": return v
-  z = (v - num[1]) / (sd(num) + TINY)
-  return 1 / (1 + exp(-1.7 * max(-3, min(3, z))))
-
-def minkowski(vals, p=2) -> float:
-  tot = nn = 0
-  for v in vals: tot += v**p; nn += 1
-  return (tot / (nn or 1)) ** (1/p)
-
-def gap(col: tuple|dict, u, v) -> float|bool:
-  if u == v == "?": return 1
-  if is_sym(col): return u != v
-  u, v = norm(col, u), norm(col, v)
-  if u == "?": u = 1 if v < .5 else 0
-  if v == "?": v = 1 if u < .5 else 0
-  return abs(u - v)
-
-def disty(tbl: o, row: list) -> float:
-  return minkowski(abs(norm(tbl.cols[a], row[a]) - tbl.goal[a])
-                   for a in tbl.y if row[a] != "?")
-
-def distx(tbl: o, r1: list, r2: list) -> float:
-  return minkowski(gap(tbl.cols[a], r1[a], r2[a]) for a in tbl.x)
-
-#-- best/rest cache ---------------------------------------------
-# Labelled rows sorted by y; best = ~top sqrt(n). Newcomers join
-# best; when best overflows, its worst is demoted to rest
-# (welford/count with inc=-1). Demotion is one-way: see push.
-
-def Cache(tbl: o) -> o:
-  return o(tbl=tbl, all=[], best=Tab([tbl.names]), rest=Tab([tbl.names]))
-
-def push(cache: o, row: list) -> None:
-  """Newcomers start in best; overflow demotes best's worst to rest.
-  (Approximate: a demotion is one-way, so when sqrt(n) grows the
-  boundary can lag one item. Good enough for a fuzzy sampler.)"""
-  cache.all += [row]
-  addRow(cache.best, row)
-  while len(cache.best.rows) > (int(sqrt(len(cache.all))) or 1):
-    doomed = max(cache.best.rows, key=lambda r: disty(cache.tbl, r))
-    addRow(cache.best, doomed, -1); addRow(cache.rest, doomed)
-
-def nearest_y(cache: o, row: list) -> float:
-  near = min(cache.all, key=lambda r: distx(cache.tbl, r, row))
-  return disty(cache.tbl, near)
-
-#-- sampling ----------------------------------------------------
-# Mutate along the rest->best centroid line, favoring best. Why
-# so coarse: best holds k=sqrt(n) rows, so its centroid is known
-# only to sd/k^.5 = sd/n^.25 (n=80 -> +-sd/3); structure finer
-# than that (spreads, interval boundaries) is mostly noise at
-# these budgets. Trust the direction mb-mr only when it exceeds
-# that resolution; do not schedule steps finer than it.
-
-def mutate(cache: o, row: list, p=1.0) -> list:
-  """Walk step: copy of row where each x cell, with probability
-  p, is replaced by a value extrapolated between two best rows
-  (t in -.25..1.25); the cache hides in here and nowhere else."""
-  b1, b2 = any(cache.best.rows), any(cache.best.rows)
-  out = row[:]
-  for a in cache.tbl.x:
-    u, v = b1[a], b2[a]
-    if rand() > p or u == v == "?": continue
-    if "?" in (u, v): out[a] = v if u == "?" else u
-    elif is_sym(cache.tbl.cols[a]): out[a] = u if rand() < .5 else v
-    else: out[a] = v + (rand()*1.5 - .25) * (u - v)
-  return out
-
-#-- baselines ---------------------------------------------------
-def rando(tbl: o) -> o:
+#-- optimizers --------------------------------------------------
+def rando(tbl) -> "Cache":
   "Baseline: spend the whole budget on random rows"
-  c = Cache(tbl)
+  c = CACHE(tbl)
   for row in random.sample(tbl.rows, the.val + the.budget):
-    push(c, row)
+    c.add(row)
   return c
 
-def near(tbl: o) -> o:
+def near(tbl) -> "Cache":
   """Baseline: classic acquire. Scan the pool; label the first
   item sitting nearer its best rows than its rest rows."""
   rows = random.sample(tbl.rows, len(tbl.rows))
   val, pool = rows[:the.val], rows[the.val:the.val+the.pool]
-  c = Cache(tbl)
-  for row in val: push(c, row)
-  d = lambda rs, r: min(distx(tbl, r1, r) for r1 in rs)
+  c = CACHE(tbl)
+  for row in val: c.add(row)
+  d = lambda rs, r: min(tbl.distx(r1, r) for r1 in rs)
   while len(c.all) - the.val < the.budget and pool:
-    row = next((r for r in pool
-                if d(c.best.rows, r) < d(c.rest.rows, r)), pool[0])
-    pool.remove(row); push(c, row)
+    row = pool[0]
+    for r in pool:
+      if d(c.best.rows, r) < d(c.rest.rows, r): row = r; break
+    pool.remove(row); c.add(row)
   return c
 
-#-- sa ----------------------------------------------------------
 def accept(y: float, ycur: float, t: float) -> bool:
   "The whole SA kernel: better, or lucky at this temperature"
   return y < ycur or rand() < exp(-(y - ycur)/(t + TINY))
 
-def sa(tbl: o) -> o:
+def sa(tbl) -> "Cache":
   rows = random.sample(tbl.rows, len(tbl.rows))
   val, pool = rows[:the.val], rows[the.val:the.val+the.pool]
-  c = Cache(tbl)
-  for row in val: push(c, row)                   # seed: holdout
-  cur   = min(c.all, key=lambda r: disty(tbl, r))
-  ycur, t = disty(tbl, cur), the.temp
+  c = CACHE(tbl)
+  for row in val: c.add(row)                    # seed: holdout
+  cur   = min(c.all, key=tbl.disty)
+  ycur, t = tbl.disty(cur), the.temp
   for _ in range(32 * the.budget):               # hard iteration cap
     if len(c.all) - the.val >= the.budget or not pool: break
-    synth = mutate(c, cur)
-    cand  = min(pool, key=lambda r: distx(tbl, synth, r))
-    if accept(nearest_y(c, cand), ycur, t):      # cheap estimate..
+    synth = c.mutate(cur)
+    cand  = min(pool, key=lambda r: tbl.distx(synth, r))
+    if accept(c.neary(cand), ycur, t):           # cheap estimate..
       pool.remove(cand)                          # ..then pay a label
-      push(c, cand)
-      cur, ycur = cand, disty(tbl, cand)
+      c.add(cand)
+      cur, ycur = cand, tbl.disty(cand)
     t *= the.cool
   return c
 
+#-- main --------------------------------------------------------
 def main() -> None:
   for arg in sys.argv[1:]:
     if arg[:2]=="--" and "=" in arg:
       k,v = arg[2:].split("=",1)
-      if k in vars(the): setattr(the, k, thing(v))
+      if hasattr(the, k): setattr(the, k, thing(v))
   random.seed(the.seed)
-  tbl = Tab(csv(the.file))
-  c = dict(sa=sa, near=near, rand=rando)[the.how](tbl)
-  base = sorted(disty(tbl,r) for r in tbl.rows)
-  best = min(c.best.rows, key=lambda r: disty(tbl,r))
-  y0   = disty(tbl, best)
+  tbl  = TAB(csv(the.file))
+  c    = dict(sa=sa, near=near, rand=rando)[the.how](tbl)
+  base = sorted(tbl.disty(r) for r in tbl.rows)
+  best = min(c.best.rows, key=tbl.disty)
   print("rows %s  labels %s+%s  best %.3f  (corpus best %.3f, median %.3f)"
-        % (len(tbl.rows), the.val, len(c.all) - the.val, y0, base[0], base[len(base)//2]))
+        % (len(tbl.rows), the.val, len(c.all) - the.val,
+           tbl.disty(best), base[0], base[len(base)//2]))
   print("  " + ", ".join("%s=%s" % (n,v)
         for n,v in zip(tbl.names, best) if n[-1] != "X"))
 
+x4y(globals())
 the = settings(__doc__)
 if __name__ == "__main__": main()
