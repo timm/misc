@@ -104,6 +104,7 @@ $(Tmp)/micro/settings.json: Makefile | $(Tmp)
 #vim: vim.opt.shiftwidth  = 2
 #vim: vim.opt.tabstop     = 2
 #vim: vim.opt.number      = true
+#vim: vim.opt.relativenumber = true
 #vim: vim.opt.wrap        = false
 #vim: vim.opt.ignorecase  = true
 #vim: vim.opt.smartcase   = true
@@ -117,7 +118,12 @@ $(Tmp)/micro/settings.json: Makefile | $(Tmp)
 #vim: vim.opt.statusline  = "%f %m %r %=%l:%c"
 #vim: vim.cmd [[autocmd BufReadPost * silent! normal! g`"]]  -- last spot
 #vim: vim.cmd [[syntax on]]
-#vim: vim.cmd [[colorscheme lunaperche]]
+#vim: -- richer colours: tree-sitter parsers (python etc) live in nvim's
+#vim: -- site dir, which --clean skips; add it back, start one per buffer
+#vim: vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/site")
+#vim: vim.api.nvim_create_autocmd("FileType", {
+#vim:   callback = function() pcall(vim.treesitter.start) end })
+#vim: vim.cmd [[colorscheme habamax]]
 
 #micro: {
 #micro:   "colorscheme":  "atom-dark",
