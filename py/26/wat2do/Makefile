@@ -123,7 +123,30 @@ $(Tmp)/micro/settings.json: Makefile | $(Tmp)
 #vim: vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/site")
 #vim: vim.api.nvim_create_autocmd("FileType", {
 #vim:   callback = function() pcall(vim.treesitter.start) end })
-#vim: vim.cmd [[colorscheme habamax]]
+#vim: -- colours: micro's atom-dark, by hand (bright on near-black)
+#vim: vim.opt.termguicolors = true
+#vim: vim.cmd [[colorscheme habamax]]   -- base for UI bits, then override
+#vim: local function hi(c, groups)
+#vim:   for _,g in ipairs(groups) do vim.api.nvim_set_hl(0, g, c) end end
+#vim: hi({fg="#C5C8C6", bg="#1D1F21"}, {"Normal"})
+#vim: hi({fg="#C5C8C6"}, {"Identifier", "@variable", "@variable.parameter",
+#vim:    "@variable.member", "@property", "@module", "@type", "Type",
+#vim:    "@type.builtin", "@function.builtin", "@constant.builtin",
+#vim:    "@operator", "Operator", "@punctuation", "Delimiter"})
+#vim: hi({fg="#7C7C7C", italic=true}, {"Comment", "@comment"})
+#vim: hi({fg="#96CBFE"}, {"Statement", "Keyword", "Conditional", "Repeat",
+#vim:    "Exception", "Include", "@keyword", "@keyword.function",
+#vim:    "@keyword.return", "@keyword.import", "@keyword.conditional",
+#vim:    "@keyword.repeat", "@keyword.exception", "@keyword.operator",
+#vim:    "@boolean", "Boolean"})
+#vim: hi({fg="#A8FF60"}, {"String", "@string", "@string.documentation"})
+#vim: hi({fg="#FF73FD"}, {"Number", "Float", "@number", "@number.float",
+#vim:    "@string.escape", "@string.regexp", "SpecialChar", "Constant"})
+#vim: hi({fg="#F9EE98"}, {"Function", "@function", "@function.call",
+#vim:    "@function.method", "@function.method.call", "@constructor"})
+#vim: hi({fg="#5C5C5C"}, {"LineNr"})
+#vim: hi({fg="#F9EE98"}, {"CursorLineNr"})
+#vim: hi({bg="#2A2C2E"}, {"ColorColumn"})
 
 #micro: {
 #micro:   "colorscheme":  "atom-dark",

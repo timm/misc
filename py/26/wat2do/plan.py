@@ -4,8 +4,43 @@
 from core import *
 import bisect
 
-the.bins, the.budget = 5, 45    # bins per numeric x; labels to buy
+the.bins = 5                    # bins per numeric x
+the.start, the.budget = 4, 45   # first random labels; all labels
+the.pool, the.check = 256, 5   # rows acquire looks at; top to check
 
+def acquire(tbl, rows=None):
+  rows = shuffle(rows or tbl.rows)
+  lab  = clone(tbl, rows[:the.start])
+  pool = rows[the.start:][:the.pool]
+  while True:
+    lab.rows.sort(key=lambda r: disty(lab,r))
+    if len(lab.rows) >= the.budget or not pool: return lab.rows
+    n    = int(sqrt(len(lab.rows)))
+    best = mid(clone(lab, lab.rows[:n]))
+    rest = mid(clone(lab, lab.rows[n:]))
+    pool.sort(key=lambda x: distx(lab,x,rest) - distx(lab,x,best))
+    add(lab, pool.pop())
+
+def win(tbl):
+  "Score rows on the whole table: 100 = its best row, 0 = average."
+  ys = [disty(tbl,r) for r in tbl.rows]
+  lo, mu = min(ys), mean(ys)
+  return lambda r: round(100*(1 - (disty(tbl,r) - lo)/(mu - lo + 1e-32)))
+
+def nearest(lab):
+  "Model: guess a row's y as that of its nearest labelled row."
+  return lambda r: disty(lab, min(lab.rows, key=lambda l: distx(lab,r,l)))
+
+def validate(tbl, model=nearest):
+  "Acquire labels from half the rows; model them; sort the other half"
+  "by the model's guess; label its top the.check; return the best."
+  train, test = halves(tbl)
+  lab = clone(tbl, acquire(tbl, train.rows))
+  top = sorted(test, key=model(lab))[:the.check]
+  lab = clone(tbl, lab.rows + top)
+  return min(top, key=lambda r: disty(lab,r))
+
+# -------------------------------------------------------------------
 def optimize(tbl, lab=None):
   lab  = lab or tbl.rows
   t    = clone(tbl, lab)                   
@@ -62,6 +97,11 @@ def test_optimize():
   for _,at,v in out: alts.setdefault(at, []).append(str(v))
   for at in list(alts)[:k]:
     print(t.cols.names[at], "=", " or ".join(alts[at]))
+  assert [s for s,_,_ in out] == sorted((s for s,_,_ in out), reverse=True)
+  for r in test:                            # plans only change x columns
+    new = plan(r,k)
+    assert len(new) == len(r)
+    assert all(new[at] == r[at] for at in t.cols.y)
   def gain(r):
     near = random.sample([s for s in test if s is not r],
                          min(128, len(test)-1))
@@ -69,5 +109,25 @@ def test_optimize():
     return (ref(r) - ref(plan(r,k))) / (mu - lo + 1e-32)
   g = mean(map(gain, random.sample(test, min(100, len(test)))))
   print(f"win gain {g:.2f}  (k={k}, labels={len(lab)})")
+
+def test_acquire():
+  "Win of validate's pick vs best of as many random labels, 20 repeats."
+  t = data(); w = win(t); n = the.budget + the.check
+  ours = sorted(w(validate(t)) for _ in range(20))
+  rand = sorted(w(max(random.sample(t.rows, n), key=w)) for _ in range(20))
+  print(f"win: validate {ours[10]}, random {rand[10]}",
+        f" (medians; {n} labels, {len(t.rows)} rows)")
+  assert max(map(w, t.rows)) == 100 and len(acquire(t)) == the.budget
+
+def test_lab():
+  "The acquired labels, best first: y as acquire saw it (from the labels"
+  "only), then y from the whole table, and the row."
+  t = data(); lab = acquire(t); ys = clone(t, lab)
+  print("lab y", "all y", *t.cols.names, sep="\t")
+  for r in lab[:3] + ["..."] + lab[-3:]:
+    if r == "...": print(r); continue
+    print(round(disty(ys,r),2), round(disty(t,r),2), *r, sep="\t")
+  assert len(set(map(id, lab))) == len(lab) == the.budget
+  assert [disty(ys,r) for r in lab] == sorted(disty(ys,r) for r in lab)
 
 if __name__ == "__main__": cli(sys.argv[1:], globals())

@@ -66,10 +66,15 @@ def show(node, names, lvl=0, txt=""):
 
 # -------------------------------------------------------------------
 def test_cuts():
-  t = data(); y = lambda r: disty(t,r); total = adds(t.rows, f=y)
+  t = data(); k = t.cols.klass
+  y  = (lambda r: disty(t,r)) if k is None else (lambda r: r[k])
+  mk = Sym if k is not None and type(t.cols.all[k]) is dict else Num
+  total = adds(t.rows, mk(), f=y)
   for at in t.cols.x:
-    print(t.cols.names[at],
-          [c for c,_,_ in cuts(t.cols.all[at], at, t.rows, y, total)])
+    cs = list(cuts(t.cols.all[at], at, t.rows, y, total, mk))
+    print(t.cols.names[at], [c for c,_,_ in cs])
+    for _,yes,no in cs:
+      assert size(yes) + size(no) <= size(total)  # "?"s go to neither
 
 def learn(t):
   "Tree for t: classify a symbolic '!', regress a numeric one, else disty."
@@ -82,6 +87,8 @@ def test_tree():
   t = data(); T, y = learn(t); r = t.rows[0]; show(T, t.cols.names)
   rnd = lambda x: round(x,2) if type(x) is float else x
   print(r, "leaf", rnd(mid(leaf(T,r).y)), "actual", rnd(y(r)))
+  leaves = lambda n: [n] if not n.cut else leaves(n.yes) + leaves(n.no)
+  assert T.n == len(t.rows) == sum(n.n for n in leaves(T))
 
 def fit(t, learn, y):
   train, test = halves(t); T = learn(train)
@@ -90,15 +97,22 @@ def fit(t, learn, y):
 
 def test_classify():
   t = data(); at = t.cols.klass; y = lambda r: r[at]
-  if at is None: return print("no class ('!') column in", the.file)
+  if at is None:
+    assert t.cols.klass is None
+    return print("no class ('!') column in", the.file)
   T, train, test = fit(t, classify, y)
   most = mid(adds(map(y, train), Sym()))
   print(f"accuracy {mean(mid(leaf(T,r).y) == y(r) for r in test):.3f}",
         f" (always '{most}': {mean(y(r) == most for r in test):.3f})")
+  # on its own training rows, leaf majorities never lose to the one
+  # majority over all rows
+  assert (mean(mid(leaf(T,r).y) == y(r) for r in train)
+          >= mean(y(r) == most for r in train))
 
 def test_regression():
   t = data(); at = t.cols.klass
   if at is not None and type(t.cols.all[at]) is dict:
+    assert type(t.cols.all[at]) is dict
     return print("class column is symbolic: use -classify")
   y = (lambda r: disty(t,r)) if at is None else (lambda r: r[at])
   T, train, test = fit(t, lambda tr: regression(tr, y), y)
@@ -106,5 +120,9 @@ def test_regression():
   err  = mean(abs(mid(leaf(T,r).y) - y(r)) for r in test)
   base = mean(abs(mu - y(r)) for r in test)
   print(f"mae {err:.3f}  (always mean {base:.3f}; ratio {err/base:.2f})")
+  # on its own training rows, leaf means never lose (squared error) to
+  # the one mean over all rows
+  sq = lambda f: mean((f(r) - y(r))**2 for r in train)
+  assert sq(lambda r: mid(leaf(T,r).y)) <= sq(lambda r: mu) + 1e-9
 
 if __name__ == "__main__": cli(sys.argv[1:], globals())

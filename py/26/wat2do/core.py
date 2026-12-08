@@ -3,6 +3,7 @@
 "core.py: tables, summaries, distances, and the command line."
 from types import SimpleNamespace as o
 import re, sys, random, os, math, traceback
+from math import sqrt
 
 the = o(p=2, seed=1234567891,
         file="~/gits/moot/optimize/misc/auto93.csv")
@@ -24,9 +25,11 @@ def data(): return TbL(csv(the.file))
 
 def mean(xs): xs = list(xs); return sum(xs) / len(xs)
 
+def shuffle(xs): xs = xs[:]; random.shuffle(xs); return xs  # a copy
+
 # -------------------------------------------------------------------
 Sym = dict
-Num = lambda: (0,0,0)
+Num = lambda: (0,0,0) # n,mu,m2
 
 def Col(s): return (Num if s[0].isupper() else Sym)()
 
@@ -36,16 +39,16 @@ def TbL(src):
   for row in src: add(i, row)
   return i
 
-def clone(tbl, rows=[]): return TbL([tbl.cols.names] + rows)
-
 def Cols(names):
   i = o(names=names, all=[], x={}, y={}, klass=None)
   for at,s in enumerate(names):
-    i.all.append(Col(s))
+    i.all += [Col(s)]
     if s[-1] not in "+-!X": i.x[at] = 1
     if s[-1]     in "+-"  : i.y[at] = s[-1] != "-"
     if s[-1] == "!"       : i.klass = at
   return i
+
+def clone(tbl, rows=[]): return TbL([tbl.cols.names] + rows)
 
 # -------------------------------------------------------------------
 def adds(xs, i=None, f=lambda x:x):
@@ -63,17 +66,6 @@ def add(i,v):
   return i
 
 def size(i): return i[0] if type(i) is tuple else sum(i.values())
-
-def fold(a,b,inc=1):
-  "a + b (inc=1) or a - b (inc=-1), for Num or Sym. Returns new."
-  if type(a) is dict:
-    return {k: n for k in a | b if (n := a.get(k,0) + inc*b.get(k,0)) > 0}
-  (na,ma,va),(nb,mb,vb) = a,b
-  n = na + inc*nb
-  if n <= 0: return (0,0,0)
-  mu = ma + inc*nb*(mb-ma)/n
-  d  = mb - (mu if inc<0 else ma)
-  return n, mu, max(0, va + inc*(vb + d*d*min(n,na)*nb/max(n,na)))
 
 def mid(i):
   match i:
@@ -95,7 +87,18 @@ def norm(i,v):
   z = (v - mid(i)) / (div(i) + 1e-32)
   return 1 / (1 + math.exp(-1.7 * max(-3, min(3, z))))
 
-# -------------------------------------------------------------------
+def fold(a,b,inc=1):
+  "a + b (inc=1) or a - b (inc=-1), for Num or Sym. Returns new."
+  if type(a) is dict:
+    return {k:n for k in a | b if (n := a.get(k,0) + inc*b.get(k,0)) > 0}
+  (na,ma,va),(nb,mb,vb) = a,b
+  n = na + inc*nb
+  if n <= 0: return (0,0,0)
+  mu = ma + inc*nb*(mb-ma)/n
+  d  = mb - (mu if inc<0 else ma)
+  return n, mu, max(0, va + inc*(vb + d*d*min(n,na)*nb/max(n,na)))
+
+# -------------------------------------------------------------------
 def minkowski(xs):
   n,d = 0,0
   for x in xs: n += 1; d += x**the.p
@@ -118,21 +121,13 @@ def dist1(col,a,b):
   return abs(a-b)
 
 def halves(t):
-  "Shuffle t's rows: a table of the first half, and the other half."
   rs = t.rows[:]; random.shuffle(rs); n = len(rs)//2
   return clone(t, rs[:n]), rs[n:]
 
-# -------------------------------------------------------------------
-def test_the(): print(the)
-
-def test_disty():
-  t = data(); y = lambda r: disty(t,r); rs = sorted(t.rows, key=y)
-  print(*t.cols.names, "score", sep="\t")
-  for r in rs[:3] + rs[-3:]: print(round(y(r),2), *r, sep="\t")
-
+# -------------------------------------------------------------------
 def test_all():
   "Run every test in the module run from the command line (so"
-  "./tree.py -all runs core's tests and tree's); reseed before each;"
+  "./core_eg.py -all runs core_eg's tests); reseed before each;"
   "on error, show the trace."
   bad = 0
   for k,fn in list(vars(sys.modules["__main__"]).items()):
