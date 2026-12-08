@@ -34,9 +34,11 @@ class Num:
   def __init__(i, txt="N", at=0):
     i.txt, i.at, i.n, i.mu, i.m2 = txt, at, 0, 0.0, 0.0
     i.w = 0 if txt.endswith("-") else 1
-  def add(i, v):
+  def fold(i, v, inc=1):                       # inc=1 adds, inc=-1 forgets
     if v == "?": return v
-    i.n += 1; d = v - i.mu; i.mu += d / i.n; i.m2 += d * (v - i.mu); return v
+    i.n += inc
+    if i.n < 1: i.n = 0; i.mu = i.m2 = 0.0; return v
+    d = v - i.mu; i.mu += inc * d / i.n; i.m2 += inc * d * (v - i.mu); return v
   def div(i): return 0 if i.n < 2 else (max(i.m2, 0) / (i.n - 1)) ** .5
   def norm(i, v):
     if v == "?": return v
@@ -49,8 +51,8 @@ class Sym:
   def __init__(i, txt="S", at=0):
     i.txt, i.at, i.n, i.has = txt, at, 0, {}
     i.w = 0 if txt.endswith("-") else 1
-  def add(i, v):
-    if v != "?": i.n += 1; i.has[v] = i.has.get(v, 0) + 1
+  def fold(i, v, inc=1):                       # inc=1 adds, inc=-1 forgets
+    if v != "?": i.n += inc; i.has[v] = i.has.get(v, 0) + inc
     return v
   def norm(i, v): return v
   def bin(i, v): return v
@@ -60,10 +62,11 @@ class Tab:
   def __init__(i, src):
     i.rows, i.cols = [], None
     for row in (csv(src) if isinstance(src, str) else src): i.add(row)
-  def add(i, row):
+  def add(i, row, inc=1):                       # append (inc=1) or drop (inc=-1) a row
     if i.cols is None: return i.head(row)
-    i.rows.append(row)
-    for col in i.cols: col.add(row[col.at])
+    if inc < 0: i.rows.remove(row)
+    else: i.rows.append(row)
+    for col in i.cols: col.fold(row[col.at], inc)
     return row
   def head(i, names):
     i.names, i.cols, i.x, i.y, i.klass = names, [], [], [], None
@@ -89,10 +92,10 @@ class Rmeans:
   def __init__(i, tab, rows, y):
     sub = tab.clone(rows)
     i.all, i.cols, i.has = Num(), sub.x, {}
-    for r in sub.rows: i.all.add(y(r))
+    for r in sub.rows: i.all.fold(y(r))
     for col in sub.x:
       bins = {}
-      for r in sub.rows: bins.setdefault(col.bin(r[col.at]), Num()).add(y(r))
+      for r in sub.rows: bins.setdefault(col.bin(r[col.at]), Num()).fold(y(r))
       cut = i.all.div() ** 2 - sum(v.n / i.all.n * v.div() ** 2 for v in bins.values())
       i.has[col.at] = (bins, max(cut, 0))
   def guess(i, row):
