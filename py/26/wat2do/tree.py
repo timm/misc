@@ -1,0 +1,110 @@
+#!/usr/bin/env -S python3 -B
+# vim: set et ts=2 sw=2 sts=2 cc=75 :
+"tree.py: classification and regression trees, cut at medians."
+from core import *
+
+the.leaf = 12                   # no node splits below 2*leaf rows
+
+def classify(tbl):
+  at = tbl.cols.klass
+  return Tree(tbl, y=lambda r: r[at], mk=Sym)
+
+def regression(tbl, y=None):
+  at = tbl.cols.klass
+  if y is None and at is not None: y = lambda r: r[at]
+  return Tree(tbl, y=y)
+
+def Tree(top, y=None, mk=Num):
+  ys = {id(r): disty(top,r) for r in top.rows} if y is None else {}
+  return grow(top, top.rows, y or (lambda r: ys[id(r)]), mk)
+
+def cuts(col, at, rows, y, total, mk=Num):
+  if type(col) is dict:                     
+    has = {}
+    for r in rows:
+      if (v := r[at]) != "?": has[v] = add(has.get(v) or mk(), y(r))
+    for v in sorted(has, key=str):
+      yield (at,v,True), has[v], fold(total,has[v],-1)
+  elif xs := sorted(r[at] for r in rows if r[at] != "?"):  # Num: median
+    med = next((x for x in xs[len(xs)//2:] if x > xs[0]), xs[0])
+    yes = adds((r for r in rows if (x := r[at]) != "?" and x < med),
+               mk(), f=y)
+    yield (at,med,False), yes, fold(total, yes, -1)
+
+def selects(cut,row):
+  at,v,sym = cut; x = row[at]
+  return x != "?" and (x == v if sym else x < v)
+
+def grow(top, rows, y, mk):
+  here = o(n=len(rows), y=adds(rows,mk(),f=y), cut=None)
+  best, least = None, div(here.y)
+  if len(rows) >= 2*the.leaf:
+    for at in top.cols.x:
+      for cut,yes,no in cuts(top.cols.all[at], at, rows, y, here.y, mk):
+        if size(yes) and size(no):
+          e = (size(yes)*div(yes) + size(no)*div(no)) / len(rows)
+          if e < least: best, least = cut, e
+  if best:
+    here.cut, yes, no = best, [], []
+    for r in rows: (yes if selects(best,r) else no).append(r)
+    here.yes, here.no = grow(top,yes,y,mk), grow(top,no,y,mk)
+  return here
+
+def leaf(node, row):
+  if not node.cut: return node
+  return leaf(node.yes if selects(node.cut,row) else node.no, row)
+
+def show(node, names, lvl=0, txt=""):
+  m = mid(node.y)
+  print(f"{m:8.2f}" if type(m) is float else f"{m!s:>15}",
+        f"{node.n:4}  {'|  '*(lvl-1)}{txt}".rstrip())
+  if node.cut:
+    at,v,sym = node.cut
+    for yes,kid in [(True,node.yes), (False,node.no)]:
+      op = ("!=","==")[yes] if sym else (">=","<")[yes]
+      show(kid, names, lvl+1, f"{names[at]} {op} {v}")
+
+# -------------------------------------------------------------------
+def test_cuts():
+  t = data(); y = lambda r: disty(t,r); total = adds(t.rows, f=y)
+  for at in t.cols.x:
+    print(t.cols.names[at],
+          [c for c,_,_ in cuts(t.cols.all[at], at, t.rows, y, total)])
+
+def learn(t):
+  "Tree for t: classify a symbolic '!', regress a numeric one, else disty."
+  at = t.cols.klass
+  if at is None: return Tree(t), lambda r: disty(t,r)
+  sym = type(t.cols.all[at]) is dict
+  return (classify if sym else regression)(t), lambda r: r[at]
+
+def test_tree():
+  t = data(); T, y = learn(t); r = t.rows[0]; show(T, t.cols.names)
+  rnd = lambda x: round(x,2) if type(x) is float else x
+  print(r, "leaf", rnd(mid(leaf(T,r).y)), "actual", rnd(y(r)))
+
+def fit(t, learn, y):
+  train, test = halves(t); T = learn(train)
+  show(T, t.cols.names)
+  return T, train.rows, [r for r in test if y(r) != "?"]
+
+def test_classify():
+  t = data(); at = t.cols.klass; y = lambda r: r[at]
+  if at is None: return print("no class ('!') column in", the.file)
+  T, train, test = fit(t, classify, y)
+  most = mid(adds(map(y, train), Sym()))
+  print(f"accuracy {mean(mid(leaf(T,r).y) == y(r) for r in test):.3f}",
+        f" (always '{most}': {mean(y(r) == most for r in test):.3f})")
+
+def test_regression():
+  t = data(); at = t.cols.klass
+  if at is not None and type(t.cols.all[at]) is dict:
+    return print("class column is symbolic: use -classify")
+  y = (lambda r: disty(t,r)) if at is None else (lambda r: r[at])
+  T, train, test = fit(t, lambda tr: regression(tr, y), y)
+  mu   = mean(map(y, train))
+  err  = mean(abs(mid(leaf(T,r).y) - y(r)) for r in test)
+  base = mean(abs(mu - y(r)) for r in test)
+  print(f"mae {err:.3f}  (always mean {base:.3f}; ratio {err/base:.2f})")
+
+if __name__ == "__main__": cli(sys.argv[1:], globals())
