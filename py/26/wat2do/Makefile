@@ -13,7 +13,8 @@ SHELL     := bash
 MAKEFLAGS += --no-print-directory
 .SILENT:
 export Tmp ?= $(HOME)/tmp/wat2do
-it ?= wat2do.py
+it ?= core.py
+Py := core.py core_eg.py tree.py plan.py knn.py # in pdf order
 
 help: ## show help
 	gawk "$$(sed -nE 's/^#help: ?//p' Makefile)" $(MAKEFILE_LIST)
@@ -30,15 +31,18 @@ vi: $(Tmp)/init.lua ## edit $(it) in nvim (make vi it=F)
 mi: $(Tmp)/micro/settings.json ## edit $(it) in micro (make mi it=F)
 	micro -config-dir $(Tmp)/micro $(it)
 
-pdf: ~/tmp/wat2do.pdf ## pretty print wat2do.py to ~/tmp/wat2do.pdf
+pdf: ~/tmp/wat2do.pdf ## pretty print all $(Py) to ~/tmp/wat2do.pdf
 
-~/tmp/%.pdf : %.py Makefile ## .py ==> 3-column pdf
-	mkdir -p ~/tmp
-	echo "pdf-ing $@ ... "
+~/tmp/wat2do.pdf: $(Py) Makefile
+	$(call a2pdf,$(Py))
+
+~/tmp/%.pdf : %.py Makefile ## one .py ==> 3-column pdf
+	$(call a2pdf,$<)
+
+a2pdf = mkdir -p ~/tmp; echo "pdf-ing $@ ... "; \
 	a2ps -Br --quiet --landscape --chars-per-line=80 --line-numbers=1 \
-	      --borders=no --pro=color --columns=3 -M letter -o - $< \
-	      | ps2pdf - $@
-	open $@
+	     --borders=no --pro=color --columns=3 -M letter -o - $(1) \
+	     | ps2pdf - $@; open $@
 
 # generated configs: copied out of the comments below, and rebuilt
 # whenever this Makefile changes

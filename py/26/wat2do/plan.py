@@ -1,14 +1,16 @@
 #!/usr/bin/env -S python3 -B
 # vim: set et ts=2 sw=2 sts=2 cc=75 :
-"plan.py: notbad, a planner from a handful of labels."
+"plan.py: from a handful of labels, seek (active search: find the best"
+"existing row) and treat (treatment learning: learn ranges that move a"
+"population to better rows)."
 from core import *
 import bisect
 
 the.bins = 5                    # bins per numeric x
 the.start, the.budget = 4, 45   # first random labels; all labels
-the.pool, the.check = 256, 5   # rows acquire looks at; top to check
+the.pool, the.check = 256, 5   # pool size; top to check
 
-def acquire(tbl, rows=None):
+def seek(tbl, rows=None):
   rows = shuffle(rows or tbl.rows)
   lab  = clone(tbl, rows[:the.start])
   pool = rows[the.start:][:the.pool]
@@ -35,13 +37,13 @@ def validate(tbl, model=nearest):
   "Acquire labels from half the rows; model them; sort the other half"
   "by the model's guess; label its top the.check; return the best."
   train, test = halves(tbl)
-  lab = clone(tbl, acquire(tbl, train.rows))
+  lab = clone(tbl, seek(tbl, train.rows))
   top = sorted(test, key=model(lab))[:the.check]
   lab = clone(tbl, lab.rows + top)
   return min(top, key=lambda r: disty(lab,r))
 
 # -------------------------------------------------------------------
-def optimize(tbl, lab=None):
+def treat(tbl, lab=None):
   lab  = lab or tbl.rows
   t    = clone(tbl, lab)                   
   y    = lambda r: disty(t,r)
@@ -87,11 +89,11 @@ def plan(row, rules, B, k):
   return new
 
 # -------------------------------------------------------------------
-def test_optimize():
+def test_treat():
   t = data(); y = lambda r: disty(t,r); train, test = halves(t)
   mu, lo = mean(map(y, t.rows)), min(map(y, t.rows))
   lab = random.sample(train.rows, min(the.budget, len(train.rows)))
-  out, plan = optimize(t, lab)
+  out, plan = treat(t, lab)
   k = 4 if len(t.cols.x) <= 11 else 8
   alts = {}                                 # attr -> its bins, best first
   for _,at,v in out: alts.setdefault(at, []).append(str(v))
@@ -110,23 +112,22 @@ def test_optimize():
   g = mean(map(gain, random.sample(test, min(100, len(test)))))
   print(f"win gain {g:.2f}  (k={k}, labels={len(lab)})")
 
-def test_acquire():
+def test_seek():
   "Win of validate's pick vs best of as many random labels, 20 repeats."
   t = data(); w = win(t); n = the.budget + the.check
   ours = sorted(w(validate(t)) for _ in range(20))
   rand = sorted(w(max(random.sample(t.rows, n), key=w)) for _ in range(20))
   print(f"win: validate {ours[10]}, random {rand[10]}",
         f" (medians; {n} labels, {len(t.rows)} rows)")
-  assert max(map(w, t.rows)) == 100 and len(acquire(t)) == the.budget
+  assert max(map(w, t.rows)) == 100
+  assert len(seek(t)) == the.budget
 
 def test_lab():
-  "The acquired labels, best first: y as acquire saw it (from the labels"
+  "The labels, best first: y as seek saw it (from the labels"
   "only), then y from the whole table, and the row."
-  t = data(); lab = acquire(t); ys = clone(t, lab)
+  t = data(); lab = seek(t); ys = clone(t, lab)
   print("lab y", "all y", *t.cols.names, sep="\t")
-  for r in lab[:3] + ["..."] + lab[-3:]:
-    if r == "...": print(r); continue
-    print(round(disty(ys,r),2), round(disty(t,r),2), *r, sep="\t")
+  showends(lab, lambda r: [round(disty(ys,r),2), round(disty(t,r),2)])
   assert len(set(map(id, lab))) == len(lab) == the.budget
   assert [disty(ys,r) for r in lab] == sorted(disty(ys,r) for r in lab)
 

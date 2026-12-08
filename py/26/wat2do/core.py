@@ -4,8 +4,9 @@
 from types import SimpleNamespace as o
 import re, sys, random, os, math, traceback
 from math import sqrt
+from bisect import bisect_left, bisect_right
 
-the = o(p=2, seed=1234567891,
+the = o(p=2, seed=1234567891, cliffs=0.195, ks=1.36, eps=0.01,
         file="~/gits/moot/optimize/misc/auto93.csv")
 
 def coerce(s):
@@ -21,7 +22,7 @@ def csv(f):
       line = re.sub(r'([\n\t\r"\' ]|#.*)', '', line)
       if line: yield [coerce(cell) for cell in line.split(",")]
 
-def data(): return TbL(csv(the.file))
+def data(f=None): return TbL(csv(f or the.file))
 
 def mean(xs): xs = list(xs); return sum(xs) / len(xs)
 
@@ -119,6 +120,90 @@ def dist1(col,a,b):
   a = a if a!="?" else (0 if b>.5 else 1)
   b = b if b!="?" else (0 if a>.5 else 1)
   return abs(a-b)
+
+# -------------------------------------------------------------------
+def cliffs(xs, ys):
+  "Cliff's delta, 0..1: 0 = neither list tends to be bigger. ys sorted."
+  m = len(ys)
+  gt = sum(bisect_left(ys, x)      for x in xs)
+  lt = sum(m - bisect_right(ys, x) for x in xs)
+  return abs(gt - lt) / (len(xs) * m)
+
+def ks(xs, ys):
+  "Kolmogorov-Smirnov: biggest CDF gap, over its 95% critical value"
+  "(so > the.ks means different). xs, ys sorted."
+  n, m = len(xs), len(ys)
+  gap = lambda v: abs(bisect_right(xs,v)/n - bisect_right(ys,v)/m)
+  return max(map(gap, xs + ys)) / sqrt((n + m) / (n * m))
+
+def same(xs, ys, eps=None):
+  "Indistinguishable: means within eps (a hard-wired 'too small to"
+  "matter'), or small effect (Cliff's) and same shape (KS)."
+  eps = the.eps if eps is None else eps
+  if abs(mid(adds(xs)) - mid(adds(ys))) <= eps: return True
+  xs, ys = sorted(xs), sorted(ys)          # cliffs and ks need sorted
+  return cliffs(xs, ys) <= the.cliffs and ks(xs, ys) <= the.ks
+
+def firsts(d, more=True, eps=None):
+  "rx -> nums. Rxs ranked 1st: best mean, plus any rx `same` as it."
+  best = (max if more else min)(d, key=lambda rx: mid(adds(d[rx])))
+  return {rx for rx in d if same(d[rx], d[best], eps)}
+
+def report(each, more=True, f=lambda x: f"{x:.3g}", eps=None, w=4):
+  "each() yields (data, {rx: nums}). As each arrives, print its line:"
+  "every rx's mean (formatted by f), '!' if ranked 1st. Each column is"
+  "as wide as its rx's name, but at least w."
+  "Rxs, in order, come from the first data's dict: columns follow the"
+  "order results were added. At the end, print and return the % of"
+  "data where each rx was 1st. eps: see same."
+  out = lambda cells, txt: print(*[f"{s:>{max(w, len(rx))}}" +
+                                   ("!" if top else ",")
+                                   for rx,(s,top) in zip(rxs, cells)],
+                                 txt, flush=True)
+  rxs, wins, n = None, {}, 0
+  for data, got in each():
+    if rxs is None:
+      rxs = list(got); wins = {rx: 0 for rx in rxs}
+      out([(rx, False) for rx in rxs], "data")
+    one = firsts({rx: got[rx] for rx in rxs if rx in got}, more, eps)
+    for rx in one: wins[rx] += 1
+    n += 1
+    out([(str(f(mid(adds(got[rx])))) if rx in got else "?", rx in one)
+         for rx in rxs], data)
+  wins = {rx: round(100*k/n) for rx,k in wins.items()}
+  out([(str(wins[rx]), False) for rx in rxs], "totals")
+  return wins
+
+def abcd(pairs):
+  "(got, want) pairs -> per class: tp fp fn tn, pd pf prec acc."
+  pairs = list(pairs); out = {}
+  p = lambda x, y: x / (y or 1e-32)
+  for k in {v for pair in pairs for v in pair}:
+    tp = fp = fn = tn = 0
+    for got,want in pairs:
+      if want == k: tp += got == k; fn += got != k
+      else:         fp += got == k; tn += got != k
+    out[k] = o(tp=tp, fp=fp, fn=fn, tn=tn,
+               pd=p(tp, tp+fn), pf=p(fp, fp+tn), prec=p(tp, tp+fp),
+               acc=p(tp+tn, tp+fp+fn+tn))
+  return out
+
+def auc(pts):
+  "ROC area under (pf, pd) points, joined to (0,0) and (1,1)."
+  pts = sorted([(0,0)] + list(pts) + [(1,1)])
+  return sum((x2-x1)*(y1+y2)/2 for (x1,y1),(x2,y2) in zip(pts, pts[1:]))
+
+def xval(rows, m=5, n=5):
+  "m times: shuffle, cut n ways, yield each (train, test). 5x5 = 25."
+  for _ in range(m):
+    rs = shuffle(rows)
+    for i in range(n):
+      yield [r for j,r in enumerate(rs) if j % n != i], rs[i::n]
+
+def showends(rows, cells, n=3):
+  "Print the first and last n rows, each after cells(row); '...' between."
+  for r in rows[:n] + ["..."] + rows[-n:]:
+    print(r) if r == "..." else print(*cells(r), *r, sep="\t")
 
 def halves(t):
   rs = t.rows[:]; random.shuffle(rs); n = len(rs)//2
